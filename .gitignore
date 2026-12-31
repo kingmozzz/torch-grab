@@ -44,3 +44,27 @@ scratch/
 Thumbs.db
 .tmp_audit_chrome_*/
 .tmp_*/
+# Private environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+data/
+Myro-Owner-Records/
+.owner_backup_key
+
+# Browser profiles and private evidence
+evidence/_chrome_v5_profile/
+evidence/_chrome_v6_profile/
+
+# Local dependencies
+node_modules/
+.netlify/
+
