@@ -1,0 +1,39 @@
+{
+  "name": "myro-education-platform",
+  "version": "1.0.0",
+  "description": "Torch Grab — Kenyan CBC Education & School Academic Management Platform (Grades 1 to 12)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build_netlify_release.js --in-place",
+    "build:netlify": "node scripts/build_netlify_release.js",
+    "verify:release-gates": "node scripts/run_release_gates.js",
+    "verify:release-gates:offline": "node scripts/run_release_gates.js --offline",
+    "verify:deploy": "node scripts/verify_deployment_gate.js",
+    "verify:cert": "node scripts/verify_full_platform_certification.js",
+    "verify:live-parity": "node scripts/verify_live_parity.js",
+    "verify:db-email-parity": "node scripts/verify_database_and_email_parity.js",
+    "verify:redteam": "node scripts/verify_adversarial_resilience.js",
+    "verify:all": "node scripts/verify_release_blockers.js",
+    "backup:create": "node scripts/backup_and_restore.js --backup",
+    "backup:verify-restore": "node scripts/backup_and_restore.js --verify-restore",
+    "db:hygiene": "node scripts/db_hygiene.js",
+    "test": "node test_production_release_journeys.js",
+    "test:parity": "node test_parity_reproduction_and_fix.js",
+    "test:integrity": "node test_authoritative_integrity_and_revocation.js",
+    "test:concurrency": "node test_concurrency_and_scalability.js",
+    "test:serverless": "node test_full_serverless_resilience.js",
+    "test:netlify": "node test_netlify_function.js",
+    "test:accounts": "node test_independent_account_creation_flows.js",
+    "test:classrooms": "node test_independent_classrooms_assignments_revision.js",
+    "test:academic": "node test_academic_management_system.js",
+    "test:mobile": "node test_mobile_responsiveness_audit.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "private": true
+}

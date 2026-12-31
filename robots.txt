@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Allow: /why-torch-grab
+Allow: /learning-areas
+Allow: /our-impact
+Allow: /pricing
+Allow: /trial
+Allow: /privacy
+Allow: /privacy-policy
+Allow: /terms
+Disallow: /app
+Disallow: /independent
+Disallow: /teacher
+Disallow: /parent
+Disallow: /admin
+Disallow: /owner
+Disallow: /dev/
+Disallow: /api/
+
+Sitemap: http://localhost:3030/sitemap.xml

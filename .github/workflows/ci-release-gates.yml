@@ -1,0 +1,43 @@
+name: Myro Release Gates & Regression CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  release-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Run Offline Static, Curriculum, Unit & Security Release Gates
+        run: node scripts/run_release_gates.js --offline
+
+      - name: Start Isolated CI Server & Verify Live HTTP/RBAC/Performance Gates
+        env:
+          PORT: '3030'
+          NODE_ENV: 'development'
+          DEVELOPMENT_EMAIL_VERIFICATION_BYPASS: 'false'
+          MYRO_TESTING_MODE: 'false'
+        run: |
+          node server.js &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3030/api/health > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/run_release_gates.js
+          STATUS=$?
+          kill $SERVER_PID || true
+          exit $STATUS

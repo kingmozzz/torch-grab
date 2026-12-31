@@ -1,0 +1,259 @@
+{
+  "totalTests": 36,
+  "passedTests": 36,
+  "failedTests": 0,
+  "results": [
+    {
+      "page": "Landing Homepage",
+      "viewport": "320px (iPhone SE 1st gen)",
+      "width": 320,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Landing Homepage",
+      "viewport": "375px (iPhone SE 2nd gen / 8)",
+      "width": 375,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Landing Homepage",
+      "viewport": "390px (iPhone 12 / 13 / 14)",
+      "width": 390,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Landing Homepage",
+      "viewport": "430px (iPhone 14 / 15 Pro Max)",
+      "width": 430,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Landing Homepage",
+      "viewport": "768px (iPad Mini / Portrait)",
+      "width": 768,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Landing Homepage",
+      "viewport": "1280px (Standard Desktop)",
+      "width": 1280,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Portal Selection",
+      "viewport": "320px (iPhone SE 1st gen)",
+      "width": 320,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Portal Selection",
+      "viewport": "375px (iPhone SE 2nd gen / 8)",
+      "width": 375,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Portal Selection",
+      "viewport": "390px (iPhone 12 / 13 / 14)",
+      "width": 390,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Portal Selection",
+      "viewport": "430px (iPhone 14 / 15 Pro Max)",
+      "width": 430,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Portal Selection",
+      "viewport": "768px (iPad Mini / Portrait)",
+      "width": 768,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Portal Selection",
+      "viewport": "1280px (Standard Desktop)",
+      "width": 1280,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "School Student Portal",
+      "viewport": "320px (iPhone SE 1st gen)",
+      "width": 320,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "School Student Portal",
+      "viewport": "375px (iPhone SE 2nd gen / 8)",
+      "width": 375,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "School Student Portal",
+      "viewport": "390px (iPhone 12 / 13 / 14)",
+      "width": 390,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "School Student Portal",
+      "viewport": "430px (iPhone 14 / 15 Pro Max)",
+      "width": 430,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "School Student Portal",
+      "viewport": "768px (iPad Mini / Portrait)",
+      "width": 768,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "School Student Portal",
+      "viewport": "1280px (Standard Desktop)",
+      "width": 1280,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Teacher Portal",
+      "viewport": "320px (iPhone SE 1st gen)",
+      "width": 320,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Teacher Portal",
+      "viewport": "375px (iPhone SE 2nd gen / 8)",
+      "width": 375,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Teacher Portal",
+      "viewport": "390px (iPhone 12 / 13 / 14)",
+      "width": 390,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Teacher Portal",
+      "viewport": "430px (iPhone 14 / 15 Pro Max)",
+      "width": 430,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Teacher Portal",
+      "viewport": "768px (iPad Mini / Portrait)",
+      "width": 768,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Teacher Portal",
+      "viewport": "1280px (Standard Desktop)",
+      "width": 1280,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Independent Learner Portal",
+      "viewport": "320px (iPhone SE 1st gen)",
+      "width": 320,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Independent Learner Portal",
+      "viewport": "375px (iPhone SE 2nd gen / 8)",
+      "width": 375,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Independent Learner Portal",
+      "viewport": "390px (iPhone 12 / 13 / 14)",
+      "width": 390,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Independent Learner Portal",
+      "viewport": "430px (iPhone 14 / 15 Pro Max)",
+      "width": 430,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Independent Learner Portal",
+      "viewport": "768px (iPad Mini / Portrait)",
+      "width": 768,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Independent Learner Portal",
+      "viewport": "1280px (Standard Desktop)",
+      "width": 1280,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Parent Portal",
+      "viewport": "320px (iPhone SE 1st gen)",
+      "width": 320,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Parent Portal",
+      "viewport": "375px (iPhone SE 2nd gen / 8)",
+      "width": 375,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Parent Portal",
+      "viewport": "390px (iPhone 12 / 13 / 14)",
+      "width": 390,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Parent Portal",
+      "viewport": "430px (iPhone 14 / 15 Pro Max)",
+      "width": 430,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Parent Portal",
+      "viewport": "768px (iPad Mini / Portrait)",
+      "width": 768,
+      "passed": true,
+      "details": "OK"
+    },
+    {
+      "page": "Parent Portal",
+      "viewport": "1280px (Standard Desktop)",
+      "width": 1280,
+      "passed": true,
+      "details": "OK"
+    }
+  ]
+}

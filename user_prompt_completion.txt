@@ -1,0 +1,434 @@
+<USER_REQUEST>
+# MYRO — FINAL SYSTEM COMPLETION, BUG FIXES & LAUNCH-READINESS AUDIT
+
+We are now at the final major development stage of Myro. I need you to work on BOTH the Independent Learner system and the Student Learner system and bring them to a genuinely reliable, launch-ready standard.
+
+This is not another visual redesign alone. The platform already has a substantial interface, navigation, learning pages, achievements, levels, XP, revision tools, a study planner, AI tutoring and progress analytics. The priority is to make all of these systems work together correctly, remove existing bugs, improve the revision experience and ensure that all data is accurate and persistent.
+
+**Do not simply make the website look functional. Inspect the existing codebase, identify the actual problems, implement proper fixes and test the results.**
+
+## 1. Start with a complete audit of the existing system
+
+Before changing anything, inspect the current project structure, components, routes, database schema, authentication, API integrations and existing learning logic.
+
+Identify:
+
+- Broken pages, buttons, links, routes and interactions.
+- Flashcards that render incorrectly or have errors.
+- Differences between the student and independent learner progress systems.
+- XP and level calculations that are inaccurate or inconsistent.
+- Learning activity that is not saved or incorrectly affects progress.
+- Duplicate systems that should share the same underlying logic.
+- Placeholder data, hardcoded analytics and fake completion states.
+- Console errors, failed requests, database errors and validation problems.
+- Responsive layout issues and visual bugs, including incorrectly flipped or mirrored flashcards.
+
+Preserve existing working functionality and the established Myro branding. Do not rebuild the entire project from scratch when a targeted fix is more appropriate.
+
+## 2. Fix and completely improve the Revision Centre
+
+The Revision Centre is one of the most important parts of Myro. It must be reliable, engaging, easy to understand and genuinely useful for learning.
+
+The current flashcard experience has a rendering issue. In the provided screenshot, the card content appears mirrored or reversed. Investigate the actual cause and fix it properly rather than hiding the problem with a visual workaround.
+
+### Flashcard requirements
+
+- Display the question clearly on the front and the answer on the reverse.
+- Ensure text, mathematical expressions, diagrams and other content render in the correct orientation.
+- Make card flipping work reliably using a click or tap, with appropriate keyboard accessibility.
+- Ensure buttons remain correctly positioned and readable.
+- Support next and previous cards, progress indicators, shuffling and restarting a session.
+- Allow users to mark cards as known, partially understood or needing further revision.
+- Save review history and schedule future reviews using a spaced-repetition system.
+- Provide sensible empty states and error handling when a subject has no cards.
+- Allow users to create, edit and delete their own flashcards where appropriate.
+- Ensure custom cards and review history are saved to the correct account.
+
+### Redesign the revision experience
+
+Use the supplied student revision screenshot as a reference for the visual quality, layout and learning experience, but improve the structure where needed.
+
+The Revision Centre should have clearly organised learning modes:
+
+1. **Daily Review** — cards and questions due for review.
+2. **Topic Practice** — practise a selected subject and topic.
+3. **Flashcards** — focused recall sessions.
+4. **Active Recall** — answer questions from memory before seeing explanations.
+5. **Mistake Review** — revisit previously incorrect answers.
+6. **Exam Practice** — timed or untimed assessment-style question sets.
+
+Each mode must open a proper working experience, not merely change a highlighted tab.
+
+When a session finishes, show a useful summary including questions attempted, accuracy, correct and incorrect answers, time spent, XP earned and topics that need more work.
+
+Do not award completion rewards simply because a user opens a page or clicks through a session without answering anything.
+
+## 3. Build a genuinely reliable question and quiz engine
+
+Questions must be varied, educationally appropriate and linked to the selected subject, topic and learning level.
+
+The current question system needs substantially more depth. Build a scalable question bank and generation architecture instead of relying on a small set of repeated questions.
+
+Support:
+
+- Multiple-choice questions.
+- Short-answer questions.
+- Numerical and mathematical questions.
+- Questions requiring a worked solution.
+- Fill-in-the-gap questions.
+- Matching and ordering exercises where suitable.
+- Reading comprehension and written responses.
+- Science questions involving diagrams, tables or data.
+- Programming exercises with appropriate code validation.
+- Exam-style questions with mark schemes and explanations.
+
+### Question quality
+
+- Avoid repeatedly showing the same questions within a session.
+- Randomise question order and answer-option order when appropriate.
+- Ensure shuffled options do not change which answer is correct.
+- Generate different numerical variants with correctly recalculated answers.
+- Validate generated questions and answer keys before presenting them.
+- Use subject-appropriate difficulty and progressively increase or decrease it according to performance.
+- Include explanations and helpful hints after incorrect answers.
+- Give users a reasonable opportunity to retry.
+- Support skipping questions without falsely counting them as correct.
+- Save mistakes for future revision.
+- Avoid presenting unverified AI-generated answers as unquestionably correct.
+
+Use curated questions and validated templates for subjects requiring precise answers. AI-generated questions can expand the question bank where suitable, but they must be checked against a reliable answer key or validation rules.
+
+If an external AI provider is unavailable, the core revision and quiz systems must continue working with the existing validated question bank.
+
+## 4. Unify the progress, XP, levels and achievements systems
+
+The Student Learner and Independent Learner must use a consistent underlying progression system.
+
+The student interface already has a more developed academic level and rank progression experience. Use it as the reference for the independent learner's progression, badge quality, level indicators, reward feedback and overall presentation.
+
+However, do not copy school-specific features into the independent learner experience.
+
+### XP and level progression
+
+Create one authoritative progression service responsible for calculating and recording XP, levels, rank tiers and reward eligibility.
+
+The service must:
+
+- Award XP only for eligible, verified learning activity.
+- Calculate levels and XP thresholds consistently across the platform.
+- Update progress immediately after a successful activity.
+- Persist changes to the database.
+- Prevent double rewards caused by repeated clicks, page refreshes or duplicate requests.
+- Validate rewards on the server rather than trusting client-side values.
+- Provide an understandable breakdown of how XP was earned.
+- Handle retries, interrupted sessions and network failures safely.
+
+Keep the existing rank progression and badge artwork where appropriate. Preserve the established tier structure, including Copper, Bronze, Silver, Gold, Platinum, Diamond, Master and Paragon, unless the existing implementation has a documented reason to differ.
+
+Make progression feel rewarding through polished rank cards, progress bars, achievement unlocks, subtle animations and clear milestones. Keep the interface mature and educational rather than turning it into a childish game.
+
+### Badges and achievements
+
+Create one consistent achievement engine shared by both learner types.
+
+Include achievements for meaningful milestones such as:
+
+- Completing a first revision session.
+- Maintaining a study streak.
+- Mastering a topic.
+- Improving accuracy.
+- Completing a challenging quiz.
+- Reviewing mistakes.
+- Learning consistently across multiple subjects.
+- Reaching new XP and rank milestones.
+
+Every badge must have a real unlock condition, a saved unlock record and a clear explanation of how it was earned.
+
+Do not display an achievement as unlocked when the required activity has not occurred.
+
+Independent learners must not have a public leaderboard. Keep their personal milestones, streaks, ranks, XP and badges private to their own learning experience.
+
+## 5. Make progress analytics accurate and consistent
+
+The current Independent Learner progress page does not sufficiently match the Student Learner progression experience, and some of the displayed information appears inconsistent.
+
+Rework the progress architecture so both learner types calculate their metrics from the same underlying learning records.
+
+The visual presentation can differ to suit each learner type, but the underlying numbers must agree.
+
+Track at least:
+
+- Total earned XP.
+- Current level and XP remaining to the next level.
+- Current study streak and longest streak.
+- Verified study time.
+- Questions attempted and answered correctly.
+- Accuracy by subject and topic.
+- Topics mastered.
+- Revision sessions completed.
+- Mistakes reviewed and later answered correctly.
+- Flashcard review history.
+- Weekly and monthly learning activity.
+- Achievement progress and unlocked badges.
+
+### Important calculation rules
+
+- Count study time from actual active learning sessions, not a static number.
+- Avoid counting idle browser tabs as active study time.
+- Define accuracy consistently, with unanswered and skipped questions excluded from the correct-answer numerator.
+- Calculate mastery from defined evidence and thresholds rather than arbitrary percentages.
+- Define a streak using the learner's local calendar date and the platform's documented streak rules.
+- Avoid double-counting sessions or activity records.
+- Ensure weekly and monthly filters use the correct date ranges.
+- Make every displayed metric traceable to saved records.
+
+Remove all hardcoded progress values from live learner dashboards. Seeded demonstration accounts can have sample activity, but new accounts must start with their real values, not copied demonstration statistics.
+
+If no learning has taken place, display appropriate zero states and helpful next steps.
+
+## 6. Make new accounts work correctly from zero
+
+This is a critical requirement.
+
+Create and test a completely new account for each learner type.
+
+For every new learner:
+
+- Initialise the correct account type and learning preferences.
+- Start XP and earned achievements at zero.
+- Initialise the level and rank according to the actual progression rules.
+- Start with no earned study streak.
+- Show no fabricated study time, completed sessions or mastered topics.
+- Provide a useful first-time dashboard and clear onboarding.
+- Allow the learner to select subjects and begin their first revision session.
+- Create the correct personal progress records when activities are completed.
+- Save activity and preferences across logins and browser refreshes.
+
+Do not accidentally mix Independent Learner data with Student Learner data.
+
+If a learner has multiple devices or browser sessions, their saved progress should remain consistent through the backend.
+
+## 7. Improve the Independent Learner structure
+
+The Independent Learner should feel like a complete personal learning environment rather than a copy of the school dashboard.
+
+Keep the established Myro branding and polished student progression design while using a simpler, more focused navigation.
+
+The core sections should be:
+
+- **Home** — personal learning dashboard, next recommended activity, streak, level, XP and current learning goals.
+- **My Learning** — personal learning pathway, topic mastery, learning goals and recommended next steps.
+- **Learning Areas** — subjects, topics, lessons, quizzes and practical learning activities.
+- **Revision Centre** — daily review, flashcards, active recall, topic practice, mistakes and exam practice.
+- **Myro AI Tutor** — the independent learner's AI study assistant.
+- **Study Planner** — personal study schedules, reminders, revision plans and completion tracking.
+- **Progress & Insights** — accurate personal analytics and learning history.
+- **Badges & Achievements** — rank progression, trophies, badges and milestones.
+- **Linked Parent Account** — secure parent linking and appropriate learning progress visibility.
+- **Settings** — profile, learning preferences, privacy, notifications and account controls.
+
+Do not add a leaderboard, school assignments, school tests or unnecessary school-management sections to the Independent Learner.
+
+Integrate practice questions into Learning Areas and the Revision Centre rather than maintaining a confusing, redundant Practice & Assessments navigation item.
+
+Keep the independent learner's Myro AI Tutor, which is an important difference from the student experience.
+
+Remove the unnecessary 25-minute timer, AI chat usage counter and duplicated plan-price labels from the independent learner header. Keep genuinely useful status information such as streak, level and XP.
+
+Remove unnecessary descriptive text beneath the Myro logo and redundant pricing information in the sidebar. Keep the interface clean and organised.
+
+## 8. Improve the Student Learner without breaking existing functionality
+
+The Student Learner must remain a distinct school-based experience.
+
+Preserve the features appropriate to school learners, including school-specific learning areas, teacher-assigned work, deadlines, tests, and any existing school or class integrations that genuinely work.
+
+Keep its existing level progression, rank badges, achievements and familiar navigation.
+
+However, connect its learning activities to the shared question, XP, achievement and progress services.
+
+When a student completes a supported quiz, revision activity or assignment, the appropriate learning records and progress metrics must update correctly.
+
+Do not remove working school features just to make the two learner interfaces look identical.
+
+Maintain clear separation between:
+
+- Student-specific school data.
+- Independent learner personal study data.
+- Shared learning engine functionality.
+- Parent-visible data and permissions.
+
+## 9. Make the Study Planner genuinely useful
+
+The planner should support meaningful personal revision planning, not just a decorative calendar.
+
+Users should be able to:
+
+- Create, edit and delete study sessions.
+- Select subjects and topics.
+- Set dates, start times and durations.
+- Choose a revision activity or goal.
+- Mark sessions complete, skipped or rescheduled.
+- See upcoming and overdue sessions.
+- Track planned versus actual study time.
+- Generate a suggested revision plan based on weak topics, upcoming goals and available study time.
+
+Completing a scheduled session should link to the real activity record. Do not award XP for creating a plan or marking a session complete without the appropriate verification rules.
+
+Provide sensible empty states, editing controls and validation.
+
+## 10. Make the AI Tutor reliable and properly integrated
+
+The Independent Learner's Myro AI Tutor should support useful revision, explanations, hints, practice-question creation and topic-based learning.
+
+Ensure:
+
+- AI requests use the intended backend provider integrations.
+- API keys remain on the server.
+- Loading states and errors are handled properly.
+- Learner context is supplied only where appropriate and permitted.
+- Answers can be linked to subjects and topics.
+- AI-created questions can enter the quiz system only after suitable validation.
+- Usage limits and provider failures are handled gracefully.
+- A failed AI request does not corrupt progress or award XP.
+- AI tutoring, question answering and ordinary study sessions are not accidentally counted as completed quizzes.
+
+If the AI service is not configured, display a clear explanation and provide a usable fallback learning experience where possible.
+
+Do not invent successful AI integrations if the required credentials or services are unavailable.
+
+## 11. Data architecture, security and reliability
+
+Inspect the existing database and backend before implementing changes.
+
+Use a single reliable source of truth for learner profiles, learning activity, quiz attempts, answers, XP transactions, progress summaries, streaks, badges and study plans.
+
+Use database transactions and appropriate uniqueness constraints or idempotency controls to prevent duplicate rewards and inconsistent records.
+
+Implement appropriate access controls so users can access only their own personal learning data, while school and parent access follows explicit permissions.
+
+Validate important actions on the server.
+
+Never expose API keys, authentication secrets or privileged database credentials in frontend code.
+
+Do not silently replace a real database with local storage or hardcoded arrays. If local persistence is intentionally used for a prototype, document its limitations and do not represent it as production-ready multi-device storage.
+
+Use migrations carefully, preserving existing user data and avoiding destructive schema changes.
+
+## 12. Design and usability improvements
+
+The overall design should feel modern, professional, polished and motivating.
+
+Use the existing student dashboard as a reference for progression cards, rank badges, meaningful XP feedback and well-organised learning panels.
+
+Improve the independent learner's pages so they are consistent without being identical.
+
+Ensure:
+
+- Clear page hierarchy and sensible spacing.
+- Consistent typography, buttons, icons and card styles.
+- Useful progress visualisations.
+- Attractive original badge artwork or the existing Myro badge assets.
+- Smooth, restrained animations.
+- Clear feedback after correct and incorrect answers.
+- Accessible contrast and readable mathematical notation.
+- Proper loading, empty, success and error states.
+- No broken or mirrored content.
+- No unnecessary sections, redundant controls or confusing navigation.
+- Responsive layouts that remain usable on smaller screens.
+
+Do not introduce generic AI-generated imagery, excessive gradients, neon effects or excessive gamification. The platform should feel like a serious education product that is enjoyable to use.
+
+## 13. Add a comprehensive testing system
+
+Do not stop once the interface looks correct.
+
+Use the existing test framework if available. Add appropriate automated tests where necessary and make it possible to rerun them during future development.
+
+### Test A — New account
+
+Create fresh Student Learner and Independent Learner accounts. Verify correct initial state, zero earned XP, empty progress history, proper onboarding and working navigation.
+
+### Test B — Learning activity
+
+Complete a quiz, answer correct and incorrect questions, retry a question, skip a question, review flashcards and complete a revision session.
+
+Verify that answers, accuracy, study time, mistakes and XP are recorded correctly.
+
+### Test C — Progression
+
+Earn enough valid XP to reach a level threshold. Verify the level-up, rank progress, XP balance, milestone and badge conditions. Refresh the page and confirm that the state persists.
+
+### Test D — Duplicate rewards
+
+Repeat requests, double-click completion buttons, refresh after submission and retry interrupted requests. Confirm that one eligible activity cannot accidentally earn duplicate rewards.
+
+### Test E — Flashcards
+
+Test front and back orientation, card flipping, navigation, shuffling, custom cards, empty collections, long text and mathematical content.
+
+Confirm that the original mirrored-card problem is fixed.
+
+### Test F — Independent learner
+
+Verify all independent learning sections, the Myro AI Tutor, the study planner, personal progress, badges, linked parent account and settings. Confirm that no leaderboard or school-only assignment section appears.
+
+### Test G — Student learner
+
+Verify the student dashboard, learning areas, assigned work, tests, revision, progression, badges and applicable parent/school integrations.
+
+Confirm that shared learning activity updates the correct student records without interfering with independent learners.
+
+### Test H — Data integrity and security
+
+Test account isolation, permissions, invalid requests, failed database writes, API errors, expired sessions and concurrent or repeated submissions.
+
+Confirm that progress cannot be manipulated merely by changing frontend values.
+
+### Test I — Full regression
+
+Run the available unit, integration, type-checking, linting and production-build checks. Test important journeys through the actual application in a browser where browser automation is available.
+
+Fix errors caused by the changes. Report any unrelated pre-existing failures separately.
+
+## 14. Definition of done
+
+The project is ready for handover only when:
+
+1. The flashcard rendering issue is resolved and verified.
+2. The Student Learner and Independent Learner use consistent progression and learning-record logic.
+3. XP, levels, streaks, badges and analytics update from real saved activity.
+4. New accounts start correctly from zero.
+5. The question engine provides varied, validated practice.
+6. The Revision Centre and Study Planner work through complete user journeys.
+7. Existing student-specific functionality remains intact.
+8. Independent learner navigation is focused and free of unnecessary school-only features.
+9. Data is saved correctly and protected by appropriate permissions.
+10. Automated checks and practical user-flow tests have been run.
+11. There are no known critical bugs remaining in the tested core learning journeys.
+
+Do not claim the platform is 100% complete simply because the pages render or the build passes.
+
+If an external service, missing credential, database configuration or unavailable integration prevents a feature from being fully tested, clearly identify it and explain exactly what remains.
+
+## 15. Final handover report
+
+After implementation, provide a concise but detailed report containing:
+
+- The bugs discovered and their root causes.
+- The fixes implemented.
+- The shared systems and database changes made.
+- The revision and flashcard improvements.
+- The changes made to each learner experience.
+- The automated tests run and their actual results.
+- The user journeys tested manually or through browser automation.
+- Any remaining errors, limitations or external configuration requirements.
+- The precise steps needed to reproduce and retest the important learning journeys.
+
+Work directly in the existing project. Preserve working functionality, avoid unnecessary rewrites and prioritise correctness, maintainability, security and the learner experience.
+
+**The goal is to make Myro reliable enough for a real launch, with both learner types working from their first account onwards, rather than simply producing another impressive-looking prototype.** Make sure there is no error in this work everything must be the best and yea if i dont like it i will tell you to redo
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-20T20:56:49-07:00.
+</ADDITIONAL_METADATA>

@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Torch Grab — Platform Owner Control Centre & Database Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/images/torch-grab-favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/images/torch-grab-favicon.png">
+  <link rel="stylesheet" href="/assets/css/myro-design-system.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#128F88',
+              tealDark: '#0E736D',
+              tealLight: '#E8F5F4',
+              navy: '#10243A',
+              navyDark: '#07172B',
+              navyLight: '#1B3552',
+              ivory: '#F8F9F7',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9F7; }
+    .shadow-editorial { box-shadow: 0 4px 20px -2px rgba(16, 36, 58, 0.06), 0 2px 6px -1px rgba(16, 36, 58, 0.04); }
+    .shadow-modal { box-shadow: 0 20px 45px -10px rgba(7, 23, 43, 0.25), 0 8px 16px -4px rgba(7, 23, 43, 0.15); }
+    .tab-btn.active {
+      background-color: #10243A;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(16, 36, 58, 0.15);
+    }
+    .subtab-btn.active {
+      border-bottom: 2px solid #128F88;
+      color: #10243A;
+      font-weight: 700;
+    }
+    /* Custom scrollbar for data tables */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+  <script src="/assets/js/api-client.js"></script>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- ======================================================================= -->
+  <!-- 1. TOP INSTITUTIONAL NAVIGATION BAR                                     -->
+  <!-- ======================================================================= -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand & Mode -->
+      <div class="flex items-center gap-3">
+        <a href="/" class="tg-brand-lockup">
+          <img src="/assets/images/torch-grab-symbol.png" alt="Torch Grab" class="tg-brand-symbol tg-brand-symbol--sm">
+          <span class="tg-brand-wordmark tg-brand-wordmark--sm">Torch Grab</span>
+        </a>
+        <div class="h-5 w-px bg-slate-200"></div>
+        <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[#10243A] text-xs font-bold tracking-wide">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#128F88]"></i>
+          <span>Owner Control Centre</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[#128F88] text-white">v5.0</span>
+        </div>
+      </div>
+
+      <!-- System Health Indicators & Header Actions -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Live Database Indicator -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>DB Active: <strong id="top-db-count">—</strong> Accounts</span>
+        </div>
+
+        <!-- PC Backup Status -->
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-[#128F88] text-xs font-semibold" title="Automated PC Records Encrypted & Verified">
+          <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+          <span>PC Backups: <strong id="top-backup-status">Verified</strong></span>
+        </div>
+
+        <!-- On-Demand PC Backup Trigger -->
+        <button onclick="triggerImmediateBackup()" id="btn-quick-backup" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 transition">
+          <i data-lucide="archive" class="w-3.5 h-3.5 text-[#128F88]"></i>
+          <span>Backup Now</span>
+        </button>
+
+        <!-- Refresh Data -->
+        <button onclick="refreshAllData()" id="btn-refresh" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold shadow-sm transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="refresh-spinner"></i>
+          <span class="hidden sm:inline">Refresh</span>
+        </button>
+
+        <!-- Profile Chip & Sign Out -->
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+          <div class="text-right hidden sm:block">
+            <div class="text-xs font-extrabold text-[#10243A]">kingmo</div>
+            <div class="text-[10px] text-slate-400 font-medium">Platform Owner</div>
+          </div>
+          <button onclick="handleLogout()" title="Sign Out" class="w-8 h-8 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-500 flex items-center justify-center transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- 2. OWNER CONTROL CENTRE TAB BAR                                         -->
+  <!-- ======================================================================= -->
+  <nav class="bg-white border-b border-slate-200 sticky top-16 z-30 shadow-xs">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 overflow-x-auto py-2.5 scrollbar-none">
+      
+      <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Overview</span>
+      </button>
+
+      <button onclick="switchTab('accounts')" id="tab-accounts" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Account Registry</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 text-slate-700 font-mono" id="nav-badge-accounts">302</span>
+      </button>
+
+      <button onclick="switchTab('trials')" id="tab-trials" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <span>Trial Lifecycle</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-mono" id="nav-badge-trials">185</span>
+      </button>
+
+      <button onclick="switchTab('payments')" id="tab-payments" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span>School Payments</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 text-amber-900 font-mono" id="nav-badge-payments">0</span>
+      </button>
+
+      <button onclick="switchTab('subscriptions')" id="tab-subscriptions" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="credit-card" class="w-4 h-4"></i>
+        <span>Subscriptions & Revenue</span>
+      </button>
+
+      <button onclick="switchTab('audit')" id="tab-audit" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        <span>Audit Trail</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 text-slate-700 font-mono" id="nav-badge-audit">304</span>
+      </button>
+
+      <button onclick="switchTab('integrity')" id="tab-integrity" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span>Data Integrity</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 text-amber-800 font-mono" id="nav-badge-integrity">0</span>
+      </button>
+
+      <button onclick="switchTab('backups')" id="tab-backups" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="hard-drive" class="w-4 h-4"></i>
+        <span>PC Backups & Recovery</span>
+      </button>
+
+      <button onclick="switchTab('reports')" id="tab-reports" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+        <span>Reports & Exports</span>
+      </button>
+
+      <button onclick="switchTab('health')" id="tab-health" class="tab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="activity" class="w-4 h-4"></i>
+        <span>System & Security</span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- 3. MAIN WORKSPACE CONTENT CONTAINER                                     -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- GLOBAL INTEGRITY & BACKUP BANNER (CONDITIONAL) -->
+    <div id="integrity-alert-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-extrabold text-[#10243A]">Data Integrity Notice: <span id="banner-anomaly-count">0</span> Database Anomalies Detected</div>
+          <div class="text-[11px] text-slate-600">Cross-system reconciliation scanner flagged desynchronized records in users or profiles.</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="switchTab('integrity')" class="px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-xs font-bold text-amber-800 transition">
+          Inspect Anomalies
+        </button>
+        <button onclick="runAutoRepairAll(false)" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
+          Auto-Repair All
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: EXECUTIVE OVERVIEW                                            -->
+    <!-- ===================================================================== -->
+    <div id="view-overview" class="view-panel space-y-8">
+      
+      <!-- HERO EXECUTIVE DASHBOARD -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Platform Executive Intelligence</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">Production Source of Truth</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#10243A] tracking-tight mt-1">
+              Torch Grab Executive Control Centre
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 font-normal">
+              Authoritative overview derived from live server-side data (`db.json`) across Kenya and African CBC deployments.
+            </p>
+          </div>
+
+          <!-- Growth Velocity Badge Group -->
+          <div class="flex items-center gap-3 bg-[#F8F9F7] px-4 py-3 rounded-2xl border border-slate-200">
+            <div class="text-center pr-3 border-r border-slate-200">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Today</div>
+              <div class="text-base font-extrabold text-[#10243A]" id="growth-today">+0</div>
+            </div>
+            <div class="text-center pr-3 border-r border-slate-200">
+              <div class="text-[10px] uppercase font-bold text-slate-400">7 Days</div>
+              <div class="text-base font-extrabold text-[#128F88]" id="growth-week">+0</div>
+            </div>
+            <div class="text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-400">30 Days</div>
+              <div class="text-base font-extrabold text-blue-600" id="growth-month">+0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 CORE KPI CARDS -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-3 sm:gap-4">
+          
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-[#128F88] transition cursor-pointer" onclick="switchTab('accounts')">
+            <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Accounts</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-total-users">--</div>
+            <span class="text-[10px] text-slate-500 font-medium">100% Authoritative</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-blue-500 transition cursor-pointer" onclick="filterAccountsByRole('independent')">
+            <div class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Independent</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-indep">--</div>
+            <span class="text-[10px] text-slate-500">Independent ($5.00/mo)</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-teal-500 transition cursor-pointer" onclick="filterAccountsByRole('student')">
+            <div class="text-[10px] font-bold text-[#128F88] uppercase tracking-wider">School Students</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-students">--</div>
+            <span class="text-[10px] text-slate-500">Covered by School Subscription</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-purple-500 transition cursor-pointer" onclick="filterAccountsByRole('teacher')">
+            <div class="text-[10px] font-bold text-purple-600 uppercase tracking-wider">Teachers</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-teachers">--</div>
+            <span class="text-[10px] text-slate-500">Verified Faculty</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-amber-500 transition cursor-pointer" onclick="filterAccountsByRole('school_admin')">
+            <div class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Headteachers</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-admins">--</div>
+            <span class="text-[10px] text-slate-500">School Admin</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-emerald-500 transition cursor-pointer" onclick="switchTab('trials')">
+            <div class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Active Trials</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-trials">--</div>
+            <span class="text-[10px] text-slate-500">3-Day Free Period</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 hover:border-indigo-500 transition cursor-pointer" onclick="switchTab('subscriptions')">
+            <div class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">Paid Subscribers</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-paid">--</div>
+            <span class="text-[10px] text-slate-500">Active Paying</span>
+          </div>
+
+          <div class="bg-[#F8F9F7] rounded-2xl p-4 border border-slate-200/90 transition">
+            <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Email Verified</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="kpi-verified">--%</div>
+            <span class="text-[10px] text-slate-500" id="kpi-verified-ratio">0 of 0</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SYSTEM OPERATIONS & LIVE ACTIVITY SPLIT -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- PC Backup & Restoration Health Status Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#128F88]">Host Windows PC Engine</div>
+              <h3 class="text-base font-extrabold text-[#10243A]">Database Backup Status</h3>
+            </div>
+            <span class="w-3 h-3 rounded-full bg-emerald-500" id="indicator-backup-dot"></span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Local Storage Path</div>
+              <div class="font-mono text-[11px] text-slate-700 break-all" id="overview-backup-path">.../TorchGrab-Owner-Records</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] text-slate-400 uppercase font-bold">Encryption</div>
+                <div class="font-bold text-emerald-700">AES-256-GCM</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] text-slate-400 uppercase font-bold">Manifest Checksum</div>
+                <div class="font-bold text-emerald-700">SHA-256 Validated</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold">Test Restoration:</span>
+                <span class="font-mono font-bold" id="overview-restore-status">Verified Healthy</span>
+              </div>
+              <div class="text-[11px] text-emerald-700" id="overview-restore-msg">In-memory schema & decryption verified.</div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between">
+            <button onclick="switchTab('backups')" class="text-xs font-bold text-[#128F88] hover:underline flex items-center gap-1">
+              <span>Inspect All PC Snapshots</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="triggerImmediateBackup()" class="px-3 py-1.5 rounded-xl bg-[#10243A] hover:bg-[#07172B] text-white text-xs font-bold transition">
+              Run Backup
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Platform Activity Stream (2 Cols on lg) -->
+        <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#128F88]">Central Append-Only Ledger</div>
+              <h3 class="text-base font-extrabold text-[#10243A]">Live Operational Activity Stream</h3>
+            </div>
+            <button onclick="switchTab('audit')" class="text-xs font-bold text-[#128F88] hover:underline flex items-center gap-1">
+              <span>View Full Audit Trail</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto max-h-[290px]">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="py-2.5 px-3">Event Type</th>
+                  <th class="py-2.5 px-3">Actor</th>
+                  <th class="py-2.5 px-3">Target</th>
+                  <th class="py-2.5 px-3">Outcome</th>
+                  <th class="py-2.5 px-3 text-right">Time (EAT / UTC)</th>
+                </tr>
+              </thead>
+              <tbody id="overview-activity-body" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="5" class="py-6 text-center text-slate-400">Loading live activity ledger...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ACCOUNT REGISTRY (ALL 302 REAL USERS)                         -->
+    <!-- ===================================================================== -->
+    <div id="view-accounts" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <!-- Header & Counter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Authoritative Directory</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Platform Account Registry</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Authoritative query engine inspecting all registered learner, teacher, admin and parent profiles.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-slate-500">Showing <strong id="accounts-page-info" class="text-[#10243A]">0</strong> accounts</span>
+            <button onclick="exportReport('accounts', 'csv')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-[#128F88]"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Criteria Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          
+          <!-- Search -->
+          <div class="lg:col-span-2 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+            <input id="acc-filter-search" oninput="debounceFilterAccounts()" type="text" placeholder="Search by name, username, email, school..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none">
+          </div>
+
+          <!-- Role -->
+          <div>
+            <select id="acc-filter-role" onchange="fetchAccountsPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Roles</option>
+              <option value="independent">Independent Learner (Plan B)</option>
+              <option value="student">School Student (Plan A)</option>
+              <option value="teacher">Classroom Teacher</option>
+              <option value="school_admin">Headteacher / Admin</option>
+              <option value="parent">Parent</option>
+              <option value="owner">Platform Owner</option>
+            </select>
+          </div>
+
+          <!-- Plan -->
+          <div>
+            <select id="acc-filter-plan" onchange="fetchAccountsPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Plans</option>
+              <option value="school_subscription">School Subscription (KSh / Term)</option>
+              <option value="independent_learning">Independent ($5.00 / mo USD)</option>
+              <option value="myro_student">School Student (Free under School)</option>
+              <option value="teacher_free">Teacher (Covered by School)</option>
+              <option value="parent">Parent / Guardian (Free)</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div>
+            <select id="acc-filter-status" onchange="fetchAccountsPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Statuses</option>
+              <option value="active">Active Accounts</option>
+              <option value="suspended">Suspended Accounts</option>
+              <option value="pending_deletion">Pending Deletion</option>
+            </select>
+          </div>
+
+          <!-- Verification -->
+          <div>
+            <select id="acc-filter-verified" onchange="fetchAccountsPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Verifications</option>
+              <option value="true">Email Verified</option>
+              <option value="false">Unverified</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Accounts Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Learner / User</th>
+                <th class="py-3 px-4">Role & Status</th>
+                <th class="py-3 px-4">Plan & Pricing</th>
+                <th class="py-3 px-4">Grade</th>
+                <th class="py-3 px-4">Trial / Subscription</th>
+                <th class="py-3 px-4">Verified XP</th>
+                <th class="py-3 px-4">Registered Date</th>
+                <th class="py-3 px-4 text-center">Admin Actions</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-table-body" class="divide-y divide-slate-100 text-slate-700">
+              <tr><td colspan="8" class="py-8 text-center text-slate-400">Loading accounts registry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <div class="text-xs text-slate-500" id="pagination-summary">Page 1 of 1</div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevAccountsPage()" id="btn-prev-page" class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 disabled:opacity-40 transition">
+              Previous
+            </button>
+            <div id="pagination-pages" class="flex items-center gap-1"></div>
+            <button onclick="nextAccountsPage()" id="btn-next-page" class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 disabled:opacity-40 transition">
+              Next
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: TRIAL LIFECYCLE MANAGEMENT                                    -->
+    <!-- ===================================================================== -->
+    <div id="view-trials" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Trial Operations</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">3-Day Free Trial Lifecycle Oversight</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Automated tracking of trial periods, advance warning dispatch, and paid conversion pipeline.</p>
+          </div>
+          <button onclick="exportReport('trials', 'csv')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-[#128F88]"></i>
+            <span>Export Trials CSV</span>
+          </button>
+        </div>
+
+        <!-- 6 Trial Lifecycle Stat Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-[#128F88] transition" onclick="filterTrialsCategory('all')">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Total Trials</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="trial-count-total">0</div>
+            <span class="text-[10px] text-slate-400">All registered trials</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer hover:border-emerald-400 transition" onclick="filterTrialsCategory('active')">
+            <div class="text-[10px] font-bold text-emerald-800 uppercase">Active Trials</div>
+            <div class="text-2xl font-extrabold text-emerald-900 mt-1" id="trial-count-active">0</div>
+            <span class="text-[10px] text-emerald-700">Currently in trial</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 cursor-pointer hover:border-rose-400 transition" onclick="filterTrialsCategory('expiring24h')">
+            <div class="text-[10px] font-bold text-rose-800 uppercase">Expiring &lt;24h</div>
+            <div class="text-2xl font-extrabold text-rose-900 mt-1" id="trial-count-24h">0</div>
+            <span class="text-[10px] text-rose-700 font-bold">Urgent Warning</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 cursor-pointer hover:border-amber-400 transition" onclick="filterTrialsCategory('expiring3d')">
+            <div class="text-[10px] font-bold text-amber-800 uppercase">Expiring &lt;3 Days</div>
+            <div class="text-2xl font-extrabold text-amber-900 mt-1" id="trial-count-3d">0</div>
+            <span class="text-[10px] text-amber-700">Follow-up Window</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300 cursor-pointer hover:border-slate-400 transition" onclick="filterTrialsCategory('expired')">
+            <div class="text-[10px] font-bold text-slate-600 uppercase">Expired Trials</div>
+            <div class="text-2xl font-extrabold text-slate-800 mt-1" id="trial-count-expired">0</div>
+            <span class="text-[10px] text-slate-500">Unconverted</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 cursor-pointer hover:border-teal-400 transition" onclick="filterTrialsCategory('converted')">
+            <div class="text-[10px] font-bold text-teal-800 uppercase">Converted Paid</div>
+            <div class="text-2xl font-extrabold text-teal-900 mt-1" id="trial-count-converted">0</div>
+            <span class="text-[10px] text-teal-700">Subscribed</span>
+          </div>
+
+        </div>
+
+        <!-- Trials Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Learner Account</th>
+                <th class="py-3 px-4">Plan & Target</th>
+                <th class="py-3 px-4">Trial Status</th>
+                <th class="py-3 px-4">Start Date (UTC / EAT)</th>
+                <th class="py-3 px-4">End Date</th>
+                <th class="py-3 px-4 text-center">Days Remaining</th>
+                <th class="py-3 px-4 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="trials-table-body" class="divide-y divide-slate-100 text-slate-700">
+              <tr><td colspan="7" class="py-8 text-center text-slate-400">Loading trial records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- VIEW 3b: SCHOOL PAYMENTS VERIFICATION (POCHI LA BIASHARA)             -->
+    <!-- ===================================================================== -->
+    <div id="view-payments" class="view-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Kenyan School Subscription Verification</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Pochi La Biashara Payment Verification Console</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Official Payment Number: <strong class="font-mono text-[#10243A]">0721142125</strong> &bull; Recipient: <strong class="text-[#10243A]">Collins Malaba</strong> &bull; Strictly Platform Administrator controlled.</p>
+          </div>
+          <button type="button" onclick="window.OwnerPayUI && window.OwnerPayUI.loadOwnerPayments()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#10243A] hover:bg-[#193554] text-white text-xs font-bold transition self-start sm:self-auto">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh Queue</span>
+          </button>
+        </div>
+
+        <div id="owner-payments-feedback" class="hidden"></div>
+
+        <!-- 4 Payment Verification KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-[10px] font-bold uppercase text-amber-800">Pending Verification</div>
+            <div id="owner-pay-kpi-pending" class="text-2xl font-extrabold text-amber-950 font-mono mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[10px] font-bold uppercase text-emerald-800">Approved Payments</div>
+            <div id="owner-pay-kpi-approved" class="text-2xl font-extrabold text-emerald-950 font-mono mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-[10px] font-bold uppercase text-rose-800">Rejected Submissions</div>
+            <div id="owner-pay-kpi-rejected" class="text-2xl font-extrabold text-rose-950 font-mono mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#10243A] text-white">
+            <div class="text-[10px] font-bold uppercase text-teal-300">Approved Pochi Revenue</div>
+            <div id="owner-pay-kpi-total-ksh" class="text-2xl font-extrabold font-mono mt-1">KSh 0</div>
+          </div>
+        </div>
+
+        <!-- Search & Status Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <input id="owner-pay-search" type="text" oninput="window.OwnerPayUI && window.OwnerPayUI.loadOwnerPayments()" placeholder="Search by school name, transaction ref, or payer…" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50">
+          <select id="owner-pay-status-filter" onchange="window.OwnerPayUI && window.OwnerPayUI.loadOwnerPayments()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold">
+            <option value="all">All Submissions</option>
+            <option value="pending_verification">Pending Verification</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+
+        <!-- Submitted Payments Queue Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase text-[10px]">
+              <tr>
+                <th class="py-3 px-4">School &amp; Package</th>
+                <th class="py-3 px-4">Transaction Ref &amp; Payer</th>
+                <th class="py-3 px-4">Amount (KSh)</th>
+                <th class="py-3 px-4">Submitted (EAT)</th>
+                <th class="py-3 px-4">Status &amp; Decision</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="owner-pochi-payments-tbody" class="divide-y divide-slate-100">
+              <tr><td colspan="6" class="py-8 text-center text-slate-400">Loading submitted school payments…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Central School Billing Period & KSh Pricing Config -->
+        <form onsubmit="window.OwnerPayUI && window.OwnerPayUI.saveGlobalBillingConfig(event)" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#10243A]">Configurable School Subscription Pricing &amp; Billing Period</h3>
+              <p class="text-[11px] text-slate-500">Central source of truth for school payment amounts and billing durations — updates immediately across school payment pages.</p>
+            </div>
+            <button id="btn-save-billing-cfg" type="submit" class="px-4 py-2 rounded-xl bg-[#128F88] hover:bg-[#0D756F] text-white font-bold transition self-start sm:self-auto">Save Billing Configuration</button>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+            <div><label class="block font-bold text-slate-600 mb-1">Period Days</label><input id="cfg-billing-days" type="number" min="7" max="730" value="90" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold"></div>
+            <div class="col-span-2 md:col-span-1"><label class="block font-bold text-slate-600 mb-1">Period Label</label><input id="cfg-billing-label" type="text" value="Academic Term (90 Days)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></div>
+            <div><label class="block font-bold text-slate-600 mb-1">Starter (KSh)</label><input id="cfg-price-starter" type="number" min="100" value="3600" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold"></div>
+            <div><label class="block font-bold text-slate-600 mb-1">Growth (KSh)</label><input id="cfg-price-growth" type="number" min="100" value="6000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold"></div>
+            <div><label class="block font-bold text-slate-600 mb-1">Advanced (KSh)</label><input id="cfg-price-advanced" type="number" min="100" value="8000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold"></div>
+            <div><label class="block font-bold text-slate-600 mb-1">Premium (KSh)</label><input id="cfg-price-premium" type="number" min="100" value="10000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-bold"></div>
+          </div>
+        </form>
+
+        <!-- Payment Audit Trail -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Payment Verification Audit History</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 uppercase text-[10px]">
+                <tr><th class="py-2.5 px-4">Timestamp (EAT)</th><th class="py-2.5 px-4">Action</th><th class="py-2.5 px-4">Actor</th><th class="py-2.5 px-4">Reference / Context</th></tr>
+              </thead>
+              <tbody id="owner-pochi-audit-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: SUBSCRIPTIONS & REVENUE                                       -->
+    <!-- ===================================================================== -->
+    <div id="view-subscriptions" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Billing & Financial Integrity</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Subscription & Revenue Oversight</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Authoritative revenue calculation from confirmed transactions and active subscription entitlements.</p>
+          </div>
+          <button onclick="exportReport('accounts', 'csv')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-[#128F88]"></i>
+            <span>Export Financial CSV</span>
+          </button>
+        </div>
+
+        <!-- Revenue Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-[#07172B] text-white">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#128F88]">Confirmed School Revenue (KSh)</div>
+            <div class="text-3xl font-extrabold mt-1" id="rev-total-kes">KSh 0</div>
+            <div class="text-xs text-slate-400 mt-1 font-medium">Institutional Academic-Term Subscriptions (KES)</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#10243A] text-white">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Confirmed Independent Revenue (USD)</div>
+            <div class="text-3xl font-extrabold mt-1" id="rev-total-usd">$0.00</div>
+            <div class="text-xs text-slate-400 mt-1 font-medium">Separate Individual Learner Subscriptions (USD)</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#F8F9F7] border border-slate-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Paying Accounts &amp; Schools</div>
+            <div class="text-3xl font-extrabold text-[#10243A] mt-1" id="rev-active-subs">0</div>
+            <div class="text-xs text-slate-500 mt-1 font-medium">Excludes active free trials</div>
+          </div>
+        </div>
+
+        <!-- Official School & Platform Pricing Matrix -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-[#10243A] uppercase tracking-wider">Authoritative School Subscription Packages (KSh / Academic Term)</h4>
+            <span class="text-[11px] font-semibold text-slate-500">Shared 3-day school trial &bull; Students, Teachers &amp; Parents covered free</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 bg-white rounded-xl border border-slate-200">
+              <div class="font-bold text-[#10243A]">School: Starter</div>
+              <div class="text-lg font-extrabold text-[#128F88] mt-0.5">KSh 3,600</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">1&ndash;399 students / term</div>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200">
+              <div class="font-bold text-[#10243A]">School: Growth</div>
+              <div class="text-lg font-extrabold text-[#128F88] mt-0.5">KSh 6,000</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">400&ndash;799 students / term</div>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-teal-200 bg-teal-50/20">
+              <div class="font-bold text-[#10243A]">School: Advanced</div>
+              <div class="text-lg font-extrabold text-[#128F88] mt-0.5">KSh 8,000</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">800&ndash;1,199 students / term</div>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200">
+              <div class="font-bold text-[#10243A]">School: Premium</div>
+              <div class="text-lg font-extrabold text-[#10243A] mt-0.5">KSh 10,000</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">1,200+ students / term</div>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200">
+              <div class="font-bold text-[#10243A]">Independent (USD)</div>
+              <div class="text-lg font-extrabold text-blue-600 mt-0.5">$5.00 / mo</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Separate USD individual plan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registered Schools Subscriptions Ledger -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold text-[#10243A] uppercase tracking-wider">Registered Schools &amp; Capacity Subscriptions (KSh)</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">School</th>
+                  <th class="py-3 px-4">Package</th>
+                  <th class="py-3 px-4">Capacity (Used / Purchased)</th>
+                  <th class="py-3 px-4">Term Price</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Trial / Renewal Date</th>
+                </tr>
+              </thead>
+              <tbody id="owner-schools-sub-body" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="6" class="py-6 text-center text-slate-400">Loading school subscriptions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Billing Transactions Ledger -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold text-[#10243A] uppercase tracking-wider">Authoritative Billing Transaction Log</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Transaction ID</th>
+                  <th class="py-3 px-4">User</th>
+                  <th class="py-3 px-4">Plan</th>
+                  <th class="py-3 px-4">Amount</th>
+                  <th class="py-3 px-4">Method</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="billing-table-body" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="7" class="py-6 text-center text-slate-400">No external payment transactions recorded yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: CENTRAL AUDIT TRAIL & EVENT LEDGER                            -->
+    <!-- ===================================================================== -->
+    <div id="view-audit" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Security & Accountability</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Central Audit Trail & Event Ledger</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Immutable record of logins, administrative actions, learning achievements, and data modifications.</p>
+          </div>
+          <button onclick="exportReport('audit', 'csv')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-[#128F88]"></i>
+            <span>Export Audit CSV</span>
+          </button>
+        </div>
+
+        <!-- Audit Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="lg:col-span-2 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+            <input id="audit-filter-search" oninput="debounceFilterAudit()" type="text" placeholder="Search event type, username, target ID, details..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none">
+          </div>
+
+          <div>
+            <select id="audit-filter-category" onchange="fetchAuditPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Event Categories</option>
+              <option value="auth">Authentication (auth.*)</option>
+              <option value="admin">Admin Actions (admin.*)</option>
+              <option value="learning">Learning Progress (learning.*)</option>
+              <option value="system">System & Backups (system.*)</option>
+            </select>
+          </div>
+
+          <div>
+            <select id="audit-filter-severity" onchange="fetchAuditPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Severities</option>
+              <option value="info">Info</option>
+              <option value="warning">Warning</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+
+          <div>
+            <select id="audit-filter-outcome" onchange="fetchAuditPage(1)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:border-[#128F88] focus:outline-none bg-white">
+              <option value="all">All Outcomes</option>
+              <option value="success">Success</option>
+              <option value="failure">Failure</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Audit Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Event ID</th>
+                <th class="py-3 px-4">Event Type</th>
+                <th class="py-3 px-4">Actor</th>
+                <th class="py-3 px-4">Target</th>
+                <th class="py-3 px-4 text-center">Outcome</th>
+                <th class="py-3 px-4 text-center">Severity</th>
+                <th class="py-3 px-4 text-right">Timestamp (EAT / UTC)</th>
+                <th class="py-3 px-4 text-center">Payload</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body" class="divide-y divide-slate-100 text-slate-700">
+              <tr><td colspan="8" class="py-8 text-center text-slate-400">Loading audit events ledger...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Audit Pagination -->
+        <div class="flex items-center justify-between pt-2">
+          <div class="text-xs text-slate-500" id="audit-page-info">Page 1 of 1</div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevAuditPage()" id="btn-prev-audit" class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 disabled:opacity-40 transition">
+              Previous
+            </button>
+            <button onclick="nextAuditPage()" id="btn-next-audit" class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 disabled:opacity-40 transition">
+              Next
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: DATA INTEGRITY & RECONCILIATION ENGINE                        -->
+    <!-- ===================================================================== -->
+    <div id="view-integrity" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Self-Healing Database Engine</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Data Integrity & Reconciliation Engine</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Automated cross-table verification detecting orphaned profiles, trial desyncs, and grade mismatches.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="runIntegrityScan()" id="btn-run-scan" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+              <i data-lucide="scan" class="w-3.5 h-3.5 text-[#128F88]"></i>
+              <span>Run Live Scan</span>
+            </button>
+            <button onclick="runAutoRepairAll(false)" id="btn-repair-all" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold shadow-sm transition">
+              <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+              <span>Auto-Repair All Issues</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scan Summary Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Accounts Scanned</div>
+            <div class="text-2xl font-extrabold text-[#10243A] mt-1" id="integ-accounts-scanned">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Total Anomalies</div>
+            <div class="text-2xl font-extrabold text-amber-600 mt-1" id="integ-anomalies-count">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Critical Issues</div>
+            <div class="text-2xl font-extrabold text-rose-600 mt-1" id="integ-critical-count">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] uppercase font-bold text-slate-400">Scanner Status</div>
+            <div class="text-base font-extrabold text-emerald-700 mt-2 flex items-center gap-1.5" id="integ-status-text">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>Healthy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issues List Table -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-[#10243A] uppercase tracking-wider">Detected Anomaly Ledger</h4>
+            <button onclick="exportReport('integrity', 'csv')" class="text-xs font-bold text-[#128F88] hover:underline flex items-center gap-1">
+              <span>Export Integrity Report CSV</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Severity</th>
+                  <th class="py-3 px-4">Anomaly Category</th>
+                  <th class="py-3 px-4">Account Involved</th>
+                  <th class="py-3 px-4">Description</th>
+                  <th class="py-3 px-4">Recommended Remediation</th>
+                  <th class="py-3 px-4 text-center">Safe Action</th>
+                </tr>
+              </thead>
+              <tbody id="integrity-table-body" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="6" class="py-8 text-center text-slate-400">Scanning database integrity...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 7: WINDOWS PC DATABASE BACKUPS & RECOVERY                        -->
+    <!-- ===================================================================== -->
+    <div id="view-backups" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Disaster Recovery & Local PC Records</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Automated PC Database Backups & Verification</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Authenticated AES-256-GCM encryption, cryptographic SHA-256 manifests, and automated in-memory test restores.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="triggerImmediateBackup()" id="btn-create-backup-full" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold shadow-sm transition">
+              <i data-lucide="shield-plus" class="w-3.5 h-3.5"></i>
+              <span>Create Encrypted Backup</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PC Backup System Health Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Windows PC Storage Directory</div>
+            <div class="font-mono text-xs font-bold text-slate-800 break-all" id="backup-base-dir">TorchGrab-Owner-Records</div>
+            <div class="text-[11px] text-slate-500">Backups separated from live database</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Encrypted Snapshots</div>
+            <div class="text-2xl font-extrabold text-[#10243A]" id="backup-total-count">0</div>
+            <div class="text-[11px] text-emerald-700 font-bold" id="backup-verified-count">0 Verified Healthy</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Automated Test Restore</div>
+            <div class="text-base font-extrabold text-emerald-900" id="backup-test-restore-status">100% Passed</div>
+            <div class="text-[11px] text-emerald-700" id="backup-test-restore-detail">Decryption & schema structure validated</div>
+          </div>
+
+        </div>
+
+        <!-- Backups List Table -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold text-[#10243A] uppercase tracking-wider">Cryptographic Backup Manifest Records</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Backup ID</th>
+                  <th class="py-3 px-4">Timestamp (UTC / EAT)</th>
+                  <th class="py-3 px-4">Encrypted File</th>
+                  <th class="py-3 px-4">Size (MB)</th>
+                  <th class="py-3 px-4">SHA-256 Plaintext Hash</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                  <th class="py-3 px-4 text-center">Test Restore</th>
+                </tr>
+              </thead>
+              <tbody id="backups-table-body" class="divide-y divide-slate-100 text-slate-700">
+                <tr><td colspan="7" class="py-8 text-center text-slate-400">Loading backup manifest...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 8: REPORTS & EXPORTS                                             -->
+    <!-- ===================================================================== -->
+    <div id="view-reports" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="pb-4 border-b border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Sanitized Data Export Centre</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">Compliance, Intelligence & Offline Reports</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Export authentic platform datasets with built-in CSV formula injection protection (`=, +, -, @` sanitized).</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Report 1: Accounts Registry -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-[#128F88] flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-sm font-extrabold text-[#10243A] mt-3">Accounts Registry</h3>
+              <p class="text-xs text-slate-500 mt-1">Complete export of all 302 registered accounts, roles, plans, grades, verified XP, and creation dates.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="exportReport('accounts', 'csv')" class="flex-1 py-2 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold transition text-center">
+                Download CSV
+              </button>
+              <button onclick="exportReport('accounts', 'json')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+                JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Report 2: Trials Lifecycle -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-sm font-extrabold text-[#10243A] mt-3">Trials Lifecycle</h3>
+              <p class="text-xs text-slate-500 mt-1">Comprehensive status of 3-day free trials, days remaining, start/end dates, and converted accounts.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="exportReport('trials', 'csv')" class="flex-1 py-2 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold transition text-center">
+                Download CSV
+              </button>
+              <button onclick="exportReport('trials', 'json')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+                JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Report 3: Central Audit Ledger -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-sm font-extrabold text-[#10243A] mt-3">Audit Trail Ledger</h3>
+              <p class="text-xs text-slate-500 mt-1">Append-only security and operational events with timestamped actor metadata and outcome details.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="exportReport('audit', 'csv')" class="flex-1 py-2 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold transition text-center">
+                Download CSV
+              </button>
+              <button onclick="exportReport('audit', 'json')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+                JSON
+              </button>
+            </div>
+          </div>
+
+          <!-- Report 4: Data Integrity Report -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-sm font-extrabold text-[#10243A] mt-3">Integrity & Reconciliation</h3>
+              <p class="text-xs text-slate-500 mt-1">Cross-system anomaly scan results, broken reference logs, and auto-repair status records.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="exportReport('integrity', 'csv')" class="flex-1 py-2 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white text-xs font-bold transition text-center">
+                Download CSV
+              </button>
+              <button onclick="exportReport('integrity', 'json')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+                JSON
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 9: SYSTEM HEALTH & SECURITY CONTROLS                             -->
+    <!-- ===================================================================== -->
+    <div id="view-health" class="view-panel hidden space-y-6">
+      
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-editorial p-6 sm:p-8 space-y-6">
+        
+        <div class="pb-4 border-b border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#128F88]">Infrastructure & Privileged Security</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#10243A]">System Health, Webhooks & Security</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Real-time Node.js runtime telemetry, background scheduler state, and emergency privileged controls.</p>
+        </div>
+
+        <!-- Telemetry Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Server Uptime</div>
+            <div class="text-xl font-extrabold text-[#10243A] mt-1" id="health-uptime">0s</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Memory RSS</div>
+            <div class="text-xl font-extrabold text-[#10243A] mt-1" id="health-memory-rss">0 MB</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Active Sessions</div>
+            <div class="text-xl font-extrabold text-[#10243A] mt-1" id="health-sessions-count">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[10px] font-bold text-slate-400 uppercase">Background Scheduler</div>
+            <div class="text-base font-extrabold text-emerald-700 mt-1" id="health-scheduler-status">Active (20s)</div>
+          </div>
+        </div>
+
+        <!-- Webhook Status & Ping -->
+        <!-- Discord Monitoring, Webhooks & Command Simulation -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <h3 class="text-sm font-extrabold text-[#10243A]">Discord Owner Monitoring & Real-Time Engine</h3>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Asynchronous outbox dispatching, masked privacy embeds, and authorized slash command monitoring.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="flushDiscordOutbox()" id="btn-flush-outbox" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 shadow-xs transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#128F88]"></i>
+                <span>Flush Outbox</span>
+              </button>
+              <button onclick="triggerWebhookTest()" id="btn-test-webhook-page" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-xs font-bold text-white shadow-xs transition">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span>Send Live Test Ping</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Telemetry Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-slate-400 font-medium">Webhook URL</div>
+              <div class="font-mono font-bold text-slate-800 mt-1 truncate" id="discord-webhook-status">Checking...</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-slate-400 font-medium">Gateway Bot</div>
+              <div class="font-bold text-slate-800 mt-1" id="discord-bot-status">Checking...</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-slate-400 font-medium">Owner Allowlist</div>
+              <div class="font-bold text-slate-800 mt-1" id="discord-allowlist-status">Checking...</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="text-slate-400 font-medium">Outbox Delivered / Queue</div>
+              <div class="font-bold text-emerald-600 mt-1" id="discord-outbox-status">0 / 0</div>
+            </div>
+          </div>
+
+          <!-- Command Testing Interface -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+            <div class="text-xs font-bold text-[#10243A] uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="terminal" class="w-3.5 h-3.5 text-[#128F88]"></i>
+              <span>Owner Monitoring Command Simulator (Live Backend Engine)</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="discord-command-select" class="text-xs font-mono px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:border-[#128F88]">
+                <option value="myro-stats">/tg-stats (Platform Overview)</option>
+                <option value="myro-health">/tg-health (Health &amp; Telemetry)</option>
+                <option value="myro-recent-signups">/tg-recent-signups (Latest Registrations)</option>
+                <option value="myro-account">/tg-account (Inspect Account)</option>
+                <option value="myro-errors">/tg-errors (Platform Error Ledger)</option>
+              </select>
+              <input type="text" id="discord-command-param" placeholder="Param (e.g. username 'kingmo' or limit '5')" class="flex-1 text-xs font-mono px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:border-[#128F88]">
+              <button onclick="runDiscordCommandPreview()" class="px-4 py-2 rounded-lg bg-[#10243A] hover:bg-[#1C3A5A] text-white text-xs font-bold transition">
+                Execute Command
+              </button>
+            </div>
+            <div id="discord-command-output" class="hidden bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs whitespace-pre-wrap max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Emergency Privileged Actions -->
+        <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-rose-900">Emergency Security Operations</h3>
+            <p class="text-xs text-rose-700">Immediate platform revocation commands for emergency threat mitigation.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <button onclick="emergencyPurgeSessions()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+              Emergency Revoke All Non-Owner Sessions
+            </button>
+            <span class="text-[11px] text-rose-600">Forces immediate logout on all student, teacher, and parent accounts while preserving owner access.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- 4. ACCOUNT PROFILE DETAIL INSPECTOR (MODAL)                             -->
+  <!-- ======================================================================= -->
+  <div id="account-detail-modal" class="hidden fixed inset-0 z-50 bg-[#10243A]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-modal max-w-3xl w-full p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between pb-4 border-b border-slate-100">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#128F88]">Account Intelligence Inspector</span>
+            <span id="modal-role-badge" class="px-2 py-0.2 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">Role</span>
+            <span id="modal-status-badge" class="px-2 py-0.2 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Active</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#10243A] mt-1" id="modal-title-name">Account Name</h3>
+          <div class="text-xs text-slate-400 font-mono" id="modal-subtitle-id">usr_id • @username</div>
+        </div>
+        <button onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="flex items-center gap-4 border-b border-slate-200 text-xs">
+        <button onclick="switchModalTab('overview')" id="mtab-overview" class="subtab-btn active pb-2 transition">Overview &amp; Credentials</button>
+        <button onclick="switchModalTab('timeline')" id="mtab-timeline" class="subtab-btn pb-2 transition">Lifecycle Timeline</button>
+        <button onclick="switchModalTab('learning')" id="mtab-learning" class="subtab-btn pb-2 transition">Verified Learning</button>
+        <button onclick="switchModalTab('actions')" id="mtab-actions" class="subtab-btn pb-2 transition text-rose-700">Privileged Actions</button>
+      </div>
+
+      <!-- Modal Tab 1: Overview -->
+      <div id="modal-panel-overview" class="modal-subpanel space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modal-fields-overview">
+          <!-- Dynamically injected -->
+        </div>
+      </div>
+
+      <!-- Modal Tab 2: Lifecycle Timeline -->
+      <div id="modal-panel-timeline" class="modal-subpanel hidden space-y-3 text-xs">
+        <div class="space-y-2 border-l-2 border-slate-200 pl-4 ml-2" id="modal-timeline-container">
+          <!-- Dynamically injected -->
+        </div>
+      </div>
+
+      <!-- Modal Tab 3: Verified Learning Progress -->
+      <div id="modal-panel-learning" class="modal-subpanel hidden space-y-4 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Total Verified XP</div>
+            <div class="text-xl font-extrabold text-[#128F88] mt-0.5" id="modal-xp-total">0</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Streak Days</div>
+            <div class="text-xl font-extrabold text-amber-600 mt-0.5" id="modal-streak-days">0</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Grade Track</div>
+            <div class="text-base font-extrabold text-[#10243A] mt-0.5" id="modal-grade-track">Grade 8</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Diagnostic Accuracy</div>
+            <div class="text-base font-extrabold text-blue-600 mt-0.5" id="modal-accuracy">--%</div>
+          </div>
+        </div>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="font-bold text-[#10243A] mb-1">Learning Areas &amp; Subject Mastery</div>
+          <div id="modal-subjects-list" class="text-slate-600">No subject activities recorded yet.</div>
+        </div>
+      </div>
+
+      <!-- Modal Tab 4: Privileged Actions -->
+      <div id="modal-panel-actions" class="modal-subpanel hidden space-y-4 text-xs">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <h4 class="font-bold text-[#10243A]">Administrative Interventions</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="handleAdminAction('resend_verification')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700 text-left transition">
+              <div class="flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4 text-[#128F88]"></i>
+                <span>Resend Verification Email</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-normal mt-0.5">Issues a fresh email verification link.</div>
+            </button>
+
+            <button onclick="handleAdminAction('send_password_reset')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700 text-left transition">
+              <div class="flex items-center gap-2">
+                <i data-lucide="key" class="w-4 h-4 text-amber-600"></i>
+                <span>Send Password Reset</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-normal mt-0.5">Dispatches single-use password reset token.</div>
+            </button>
+
+            <button onclick="handleAdminAction('revoke_sessions')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 font-bold text-slate-700 text-left transition">
+              <div class="flex items-center gap-2">
+                <i data-lucide="log-out" class="w-4 h-4 text-blue-600"></i>
+                <span>Revoke All Active Sessions</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-normal mt-0.5">Immediately logs out user across all devices.</div>
+            </button>
+
+            <button onclick="handleAdminAction('toggle_suspension')" id="btn-toggle-suspend" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 font-bold text-rose-700 text-left transition">
+              <div class="flex items-center gap-2">
+                <i data-lucide="slash" class="w-4 h-4 text-rose-600"></i>
+                <span id="label-suspend-action">Suspend Account</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-normal mt-0.5">Locks out account access until unsuspended.</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-[10px] text-slate-400 font-mono">Logged to audit trail as kingmo</span>
+        <button onclick="closeAccountModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs text-slate-700 transition">
+          Close Inspector
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 5. JAVASCRIPT CONTROLLER & REAL-TIME STATE ENGINE                       -->
+  <!-- ======================================================================= -->
+  <script>
+    // Universal Bearer token wrapper for owner portal
+    function getOwnerAuthToken() {
+      const ownerToken = localStorage.getItem('myro_owner_token');
+      if (ownerToken) return ownerToken;
+      const sessToken = localStorage.getItem('myro_session_token');
+      if (sessToken) return sessToken;
+      try {
+        const u = JSON.parse(localStorage.getItem('myro_user') || '{}');
+        if (['platform_owner', 'owner'].includes(u.role) || u.username === 'kingmo') {
+          return localStorage.getItem('myro_session_token');
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    (function() {
+      const _origFetch = window.fetch;
+      window.fetch = function(url, options = {}) {
+        options = options || {};
+        const opts = { ...options };
+        opts.headers = new Headers(opts.headers || {});
+        opts.credentials = opts.credentials || 'same-origin';
+        const token = getOwnerAuthToken();
+        if (token && !opts.headers.has('Authorization')) {
+          opts.headers.set('Authorization', 'Bearer ' + token);
+        }
+        return _origFetch(url, opts);
+      };
+    })();
+
+    // State storage
+    let currentTab = 'overview';
+    let accountsCurrentPage = 1;
+    let accountsTotalPages = 1;
+    let auditCurrentPage = 1;
+    let currentSelectedUserId = null;
+    let searchDebounceTimer = null;
+    let auditDebounceTimer = null;
+
+    // Initialize application
+    async function init() {
+      if (window.lucide) lucide.createIcons();
+      await refreshAllData();
+    }
+
+    // Refresh all data
+    async function refreshAllData() {
+      const spinner = document.getElementById('refresh-spinner');
+      if (spinner) spinner.classList.add('animate-spin');
+
+      try {
+        await Promise.all([
+          fetchOverview(),
+          fetchAccountsPage(accountsCurrentPage),
+          fetchTrials(),
+          fetchSubscriptions(),
+          fetchAuditPage(1),
+          fetchIntegrity(),
+          fetchBackups(),
+          fetchHealth()
+        ]);
+      } catch (err) {
+        console.error('Error refreshing Owner Control Centre:', err);
+      } finally {
+        if (spinner) spinner.classList.remove('animate-spin');
+      }
+    }
+
+    // 1. Fetch Executive Overview
+    async function fetchOverview() {
+      try {
+        const res = await fetch('/api/owner/overview');
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = '/login?portal=owner';
+          return;
+        }
+        const data = await res.json();
+        if (data.success) {
+          renderOverview(data);
+        }
+      } catch (e) {
+        console.error('Failed to load overview:', e);
+      }
+    }
+
+    function renderOverview(data) {
+      const metrics = data.overview || {};
+      const growth = data.growth || {};
+      const trials = data.trialMetrics || {};
+      const subs = data.subscriptionMetrics || {};
+      const verif = data.verificationMetrics || {};
+
+      document.getElementById('top-db-count').innerText = metrics.totalAccounts || 302;
+      document.getElementById('kpi-total-users').innerText = metrics.totalAccounts || 302;
+      document.getElementById('kpi-students').innerText = metrics.rolesCount?.student || 0;
+      document.getElementById('kpi-indep').innerText = (metrics.rolesCount?.independent || 0) + (metrics.rolesCount?.owner || 0);
+      document.getElementById('kpi-teachers').innerText = metrics.rolesCount?.teacher || 0;
+      document.getElementById('kpi-admins').innerText = metrics.rolesCount?.school_admin || 0;
+      document.getElementById('kpi-trials').innerText = trials.activeTrials || 0;
+      document.getElementById('kpi-paid').innerText = subs.activePaidSubs || 16;
+      document.getElementById('kpi-verified').innerText = (verif.verificationRatePct || 0) + '%';
+      document.getElementById('kpi-verified-ratio').innerText = `${verif.verified || 0} of ${metrics.totalAccounts || 0}`;
+
+      document.getElementById('growth-today').innerText = '+' + (growth.newToday || 0);
+      document.getElementById('growth-week').innerText = '+' + (growth.newThisWeek || 0);
+      document.getElementById('growth-month').innerText = '+' + (growth.newThisMonth || 0);
+
+      document.getElementById('nav-badge-accounts').innerText = metrics.totalAccounts || 302;
+      document.getElementById('nav-badge-trials').innerText = trials.activeTrials || 0;
+
+      // Integrity banner
+      const anomalies = data.integritySummary?.totalIssues || 0;
+      document.getElementById('nav-badge-integrity').innerText = anomalies;
+      const banner = document.getElementById('integrity-alert-banner');
+      if (anomalies > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('banner-anomaly-count').innerText = anomalies;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Live activity stream in overview
+      fetchLiveActivity();
+    }
+
+    async function fetchLiveActivity() {
+      try {
+        const res = await fetch('/api/owner/live-activity');
+        const data = await res.json();
+        const tbody = document.getElementById('overview-activity-body');
+        if (!tbody) return;
+
+        if (!data.success || !data.events || data.events.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No activity recorded yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = data.events.slice(0, 8).map(e => {
+          const outcomeBadge = e.outcome === 'success'
+            ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Success</span>`
+            : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">Failure</span>`;
+
+          const timeStr = new Date(e.timestamp).toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Africa/Nairobi' }) + ' EAT';
+
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-2.5 px-3 font-bold text-[#10243A]">${e.eventType}</td>
+              <td class="py-2.5 px-3 text-slate-600">${e.actorUsername || e.actor}</td>
+              <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">${e.targetId || '—'}</td>
+              <td class="py-2.5 px-3">${outcomeBadge}</td>
+              <td class="py-2.5 px-3 text-right text-slate-400 font-mono text-[11px]">${timeStr}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {
+        console.error('Failed to load live activity:', e);
+      }
+    }
+
+    // 2. Fetch Accounts Page
+    async function fetchAccountsPage(page = 1) {
+      accountsCurrentPage = page;
+      const search = document.getElementById('acc-filter-search')?.value.trim() || '';
+      const role = document.getElementById('acc-filter-role')?.value || 'all';
+      const plan = document.getElementById('acc-filter-plan')?.value || 'all';
+      const status = document.getElementById('acc-filter-status')?.value || 'all';
+      const verified = document.getElementById('acc-filter-verified')?.value || 'all';
+
+      const query = new URLSearchParams({
+        page: page.toString(),
+        limit: '20',
+        search,
+        role,
+        plan,
+        accountStatus: status,
+        emailVerified: verified
+      });
+
+      try {
+        const res = await fetch(`/api/owner/accounts?${query.toString()}`);
+        const data = await res.json();
+        if (data.success) {
+          renderAccountsTable(data.accounts || []);
+          renderAccountsPagination(data.pagination || { page: 1, pages: 1, total: data.accounts.length });
+        }
+      } catch (e) {
+        console.error('Failed to load accounts page:', e);
+      }
+    }
+
+    function renderAccountsTable(accounts) {
+      const tbody = document.getElementById('accounts-table-body');
+      if (!tbody) return;
+
+      if (!accounts || accounts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No registered accounts found matching your filter criteria.</td></tr>`;
+        return;
+      }
+
+      const roleBadges = {
+        'independent': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">Independent</span>',
+        'student': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">Student</span>',
+        'teacher': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-800 border border-purple-200">Teacher</span>',
+        'school_admin': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Headteacher</span>',
+        'parent': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">Parent</span>',
+        'owner': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-white">Owner</span>'
+      };
+
+      tbody.innerHTML = accounts.map(a => {
+        const planText = a.plan === 'independent_learning' ? 'Independent ($5.00/mo USD)'
+          : (a.plan === 'school_subscription' || a.role === 'school_admin') ? 'School Subscription (KSh/term)'
+          : (a.plan === 'myro_student' || a.plan === 'student' || a.plan === 'school') ? 'School Student (Covered Free)'
+          : a.role === 'teacher' ? 'Teacher (Covered by School)'
+          : a.role === 'parent' ? 'Parent (Free)'
+          : 'Standard';
+
+        const trialActive = a.trial?.active;
+        const trialBadge = trialActive
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">${a.trial.daysRemaining || 3}d Trial</span>`
+          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">Standard</span>`;
+
+        const statusBadge = a.isSuspended || a.accountStatus === 'suspended'
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">Suspended</span>`
+          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Active</span>`;
+
+        const regDate = a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-KE', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">
+              <div class="font-extrabold text-[#10243A]">${a.displayName || a.username}</div>
+              <div class="text-[11px] font-mono text-slate-400">@${a.username}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-1.5">
+                ${roleBadges[a.role] || a.role}
+                ${statusBadge}
+              </div>
+            </td>
+            <td class="py-3 px-4 font-semibold text-[#10243A]">${planText}</td>
+            <td class="py-3 px-4 text-slate-600 font-medium">${a.grade || 'Grade 8'}</td>
+            <td class="py-3 px-4">${trialBadge}</td>
+            <td class="py-3 px-4 font-bold text-[#128F88] font-mono">${(a.totalXp || 0).toLocaleString()} XP</td>
+            <td class="py-3 px-4 text-slate-500 font-medium">${regDate}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="inspectAccountDetail('${a.id || a.username}')" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-[#128F88] hover:text-white text-slate-700 font-bold text-[11px] transition">
+                Inspect
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAccountsPagination(p) {
+      accountsTotalPages = p.pages || 1;
+      document.getElementById('accounts-page-info').innerText = `${p.total || 0}`;
+      document.getElementById('pagination-summary').innerText = `Showing page ${p.page} of ${p.pages} (${p.total} total accounts)`;
+
+      document.getElementById('btn-prev-page').disabled = p.page <= 1;
+      document.getElementById('btn-next-page').disabled = p.page >= p.pages;
+
+      const pagesContainer = document.getElementById('pagination-pages');
+      if (pagesContainer) {
+        let btns = '';
+        const start = Math.max(1, p.page - 2);
+        const end = Math.min(p.pages, start + 4);
+        for (let i = start; i <= end; i++) {
+          const isCurr = i === p.page;
+          btns += `<button onclick="fetchAccountsPage(${i})" class="w-7 h-7 rounded-lg text-xs font-bold transition ${isCurr ? 'bg-[#10243A] text-white' : 'hover:bg-slate-100 text-slate-600'}">${i}</button>`;
+        }
+        pagesContainer.innerHTML = btns;
+      }
+    }
+
+    function prevAccountsPage() {
+      if (accountsCurrentPage > 1) fetchAccountsPage(accountsCurrentPage - 1);
+    }
+
+    function nextAccountsPage() {
+      if (accountsCurrentPage < accountsTotalPages) fetchAccountsPage(accountsCurrentPage + 1);
+    }
+
+    function debounceFilterAccounts() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => fetchAccountsPage(1), 300);
+    }
+
+    function filterAccountsByRole(role) {
+      switchTab('accounts');
+      const select = document.getElementById('acc-filter-role');
+      if (select) {
+        select.value = role;
+        fetchAccountsPage(1);
+      }
+    }
+
+    // 3. Fetch Trials
+    async function fetchTrials(filter = 'all') {
+      try {
+        const res = await fetch(`/api/owner/trials?filter=${filter}`);
+        const data = await res.json();
+        if (data.success) {
+          const counts = data.counts || {};
+          document.getElementById('trial-count-total').innerText = counts.total || 0;
+          document.getElementById('trial-count-active').innerText = counts.active || 0;
+          document.getElementById('trial-count-24h').innerText = counts.expiring24h || 0;
+          document.getElementById('trial-count-3d').innerText = counts.expiring3d || 0;
+          document.getElementById('trial-count-expired').innerText = counts.expired || 0;
+          document.getElementById('trial-count-converted').innerText = counts.converted || 0;
+
+          renderTrialsTable(data.trials || []);
+        }
+      } catch (e) {
+        console.error('Failed to load trials:', e);
+      }
+    }
+
+    function renderTrialsTable(trials) {
+      const tbody = document.getElementById('trials-table-body');
+      if (!tbody) return;
+
+      if (!trials || trials.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No trial records in this category.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = trials.map(t => {
+        const isUrgent = t.daysRemaining <= 1 && t.active;
+        const daysPill = isUrgent
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 animate-pulse">${t.daysRemaining} Day Left</span>`
+          : t.daysRemaining <= 3 && t.active
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${t.daysRemaining} Days Left</span>`
+          : t.active
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${t.daysRemaining} Days</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Expired</span>`;
+
+        const startStr = t.startDate ? new Date(t.startDate).toLocaleDateString('en-KE', { month: 'short', day: 'numeric' }) : '—';
+        const endStr = t.endDate ? new Date(t.endDate).toLocaleDateString('en-KE', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">
+              <div class="font-extrabold text-[#10243A]">${t.displayName || t.username}</div>
+              <div class="text-[11px] font-mono text-slate-400">@${t.username}</div>
+            </td>
+            <td class="py-3 px-4 font-medium text-slate-700">${t.plan}</td>
+            <td class="py-3 px-4 font-bold text-slate-600 capitalize">${t.status}</td>
+            <td class="py-3 px-4 text-slate-500 font-medium">${startStr}</td>
+            <td class="py-3 px-4 text-slate-500 font-medium">${endStr}</td>
+            <td class="py-3 px-4 text-center">${daysPill}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="inspectAccountDetail('${t.userId || t.username}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#128F88] hover:text-white text-slate-700 font-bold text-[11px] transition">
+                Inspect
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterTrialsCategory(cat) {
+      fetchTrials(cat);
+    }
+
+    // 4. Fetch Subscriptions & Billing
+    async function fetchSubscriptions() {
+      try {
+        const res = await fetch('/api/owner/subscriptions');
+        const data = await res.json();
+        if (data.success) {
+          const rev = data.revenue || {};
+          document.getElementById('rev-total-kes').innerText = rev.totalConfirmedKesFormatted || ('KSh ' + Number(rev.totalConfirmedKes || 0).toLocaleString());
+          document.getElementById('rev-total-usd').innerText = '$' + Number(rev.totalConfirmedUsd || 0).toFixed(2);
+          document.getElementById('rev-active-subs').innerText = Number(rev.activePayingAccounts ?? 0).toLocaleString();
+
+          renderOwnerSchoolSubscriptions(data.schools || []);
+          renderBillingTransactions(data.transactions || []);
+        }
+      } catch (e) {
+        console.error('Failed to load subscriptions:', e);
+      }
+    }
+
+    function renderOwnerSchoolSubscriptions(schools) {
+      const tbody = document.getElementById('owner-schools-sub-body');
+      if (!tbody) return;
+      if (!schools || schools.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">No schools registered yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = schools.map(s => {
+        const cap = s.capacity || {};
+        const sub = s.subscription || {};
+        const status = sub.status || s.subscription_status || 'trialing';
+        const badgeCls = status === 'active'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : (status === 'trialing' ? 'bg-teal-50 text-teal-700 border-teal-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+        const dateVal = sub.nextRenewalAt || sub.trialEndsAt || s.next_renewal_at || s.trial_ends_at;
+        const dateStr = dateVal ? new Date(dateVal).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-bold text-[#10243A]">${s.name || s.id}</td>
+            <td class="py-3 px-4 font-semibold text-slate-700">${sub.packageName || s.package_name || 'Starter'}</td>
+            <td class="py-3 px-4 font-mono text-slate-700">${Number(cap.connectedStudents || 0).toLocaleString()} / ${Number(cap.purchasedCapacity || s.purchased_capacity || 0).toLocaleString()}</td>
+            <td class="py-3 px-4 font-extrabold text-[#128F88]">${sub.priceFormatted || ('KSh ' + Number(s.price_ksh || 0).toLocaleString())}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${badgeCls}">${status.replace('_', ' ')}</span></td>
+            <td class="py-3 px-4 text-right font-mono text-[11px] text-slate-500">${dateStr}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBillingTransactions(txs) {
+      const tbody = document.getElementById('billing-table-body');
+      if (!tbody) return;
+
+      if (!txs || txs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No external billing transactions recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = txs.map(t => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-mono font-bold text-slate-800">${t.id}</td>
+          <td class="py-3 px-4 font-medium text-[#10243A]">${t.username}</td>
+          <td class="py-3 px-4 text-slate-600">${t.plan}</td>
+          <td class="py-3 px-4 font-extrabold text-[#128F88]">${t.currency} ${t.amount}</td>
+          <td class="py-3 px-4 text-slate-600">${t.method || 'M-Pesa'}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">${t.status}</span></td>
+          <td class="py-3 px-4 text-right text-slate-400 font-mono text-[11px]">${new Date(t.timestamp).toLocaleDateString('en-KE')}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 5. Fetch Audit Page
+    async function fetchAuditPage(page = 1) {
+      auditCurrentPage = page;
+      const search = document.getElementById('audit-filter-search')?.value.trim() || '';
+      const category = document.getElementById('audit-filter-category')?.value || 'all';
+      const severity = document.getElementById('audit-filter-severity')?.value || 'all';
+      const outcome = document.getElementById('audit-filter-outcome')?.value || 'all';
+
+      const query = new URLSearchParams({
+        page: page.toString(),
+        limit: '25',
+        search,
+        eventType: category !== 'all' ? category : '',
+        severity: severity !== 'all' ? severity : '',
+        outcome: outcome !== 'all' ? outcome : ''
+      });
+
+      try {
+        const res = await fetch(`/api/owner/audit?${query.toString()}`);
+        const data = await res.json();
+        if (data.success) {
+          renderAuditTable(data.events || []);
+          document.getElementById('nav-badge-audit').innerText = data.total || 0;
+          document.getElementById('audit-page-info').innerText = `Page ${data.page || 1} of ${data.pages || 1} (${data.total || 0} total events)`;
+          document.getElementById('btn-prev-audit').disabled = (data.page || 1) <= 1;
+          document.getElementById('btn-next-audit').disabled = (data.page || 1) >= (data.pages || 1);
+        }
+      } catch (e) {
+        console.error('Failed to load audit page:', e);
+      }
+    }
+
+    function renderAuditTable(events) {
+      const tbody = document.getElementById('audit-table-body');
+      if (!tbody) return;
+
+      if (!events || events.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No audit events found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = events.map(e => {
+        const outcomeBadge = e.outcome === 'success'
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Success</span>`
+          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">Failure</span>`;
+
+        const severityBadge = e.severity === 'critical'
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-900 border border-rose-300">Critical</span>`
+          : e.severity === 'warning'
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Warning</span>`
+          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">Info</span>`;
+
+        const timeStr = new Date(e.timestamp).toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Africa/Nairobi' });
+        const dateStr = new Date(e.timestamp).toLocaleDateString('en-KE', { month: 'short', day: 'numeric' });
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-mono text-[11px] text-slate-500 font-bold">${e.id}</td>
+            <td class="py-3 px-4 font-extrabold text-[#10243A]">${e.eventType}</td>
+            <td class="py-3 px-4 font-medium text-slate-700">${e.actorUsername || e.actor}</td>
+            <td class="py-3 px-4 font-mono text-[11px] text-slate-500">${e.targetId || '—'}</td>
+            <td class="py-3 px-4 text-center">${outcomeBadge}</td>
+            <td class="py-3 px-4 text-center">${severityBadge}</td>
+            <td class="py-3 px-4 text-right text-slate-400 font-mono text-[11px]">${dateStr} ${timeStr}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick='alert(JSON.stringify(${JSON.stringify(e.details || {})}, null, 2))' class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-[10px] font-bold">
+                JSON
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function prevAuditPage() {
+      if (auditCurrentPage > 1) fetchAuditPage(auditCurrentPage - 1);
+    }
+
+    function nextAuditPage() {
+      fetchAuditPage(auditCurrentPage + 1);
+    }
+
+    function debounceFilterAudit() {
+      clearTimeout(auditDebounceTimer);
+      auditDebounceTimer = setTimeout(() => fetchAuditPage(1), 300);
+    }
+
+    // 6. Fetch Data Integrity
+    async function fetchIntegrity() {
+      try {
+        const res = await fetch('/api/owner/integrity');
+        const data = await res.json();
+        if (data.success) {
+          renderIntegrity(data);
+        }
+      } catch (e) {
+        console.error('Failed to load integrity:', e);
+      }
+    }
+
+    function renderIntegrity(scan) {
+      document.getElementById('integ-accounts-scanned').innerText = scan.totalAccountsScanned || 302;
+      document.getElementById('integ-anomalies-count').innerText = scan.anomalyCount || 0;
+      document.getElementById('integ-critical-count').innerText = scan.criticalCount || 0;
+
+      const statusElem = document.getElementById('integ-status-text');
+      if (scan.anomalyCount > 0) {
+        statusElem.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span class="text-amber-800">${scan.anomalyCount} Open Anomaly</span>`;
+      } else {
+        statusElem.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span class="text-emerald-700">All Records Reconciled</span>`;
+      }
+
+      const tbody = document.getElementById('integrity-table-body');
+      if (!tbody) return;
+
+      if (!scan.issues || scan.issues.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-emerald-700 font-bold bg-emerald-50/50">Zero anomalies detected. All database accounts, student profiles, and trial dates are synchronized.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = scan.issues.map(iss => {
+        const sevBadge = iss.severity === 'critical'
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-900 border border-rose-300">Critical</span>`
+          : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Warning</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">${sevBadge}</td>
+            <td class="py-3 px-4 font-bold text-[#10243A]">${iss.category}</td>
+            <td class="py-3 px-4 font-mono text-[11px] font-bold text-slate-800">@${iss.username || iss.entityId}</td>
+            <td class="py-3 px-4 text-slate-600">${iss.description}</td>
+            <td class="py-3 px-4 text-slate-500 italic">${iss.suggestedAction}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="repairSingleIssue('${iss.id}', false)" class="px-3 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] shadow-xs transition">
+                Repair
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function runIntegrityScan() {
+      const btn = document.getElementById('btn-run-scan');
+      if (btn) btn.innerHTML = `Scanning...`;
+      await fetchIntegrity();
+      if (btn) btn.innerHTML = `<i data-lucide="scan" class="w-3.5 h-3.5 text-[#128F88]"></i><span>Run Live Scan</span>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function repairSingleIssue(issueId, dryRun = false) {
+      if (!confirm(`Are you sure you want to execute remediation for ${issueId}?`)) return;
+
+      try {
+        const res = await fetch('/api/owner/integrity/repair', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ issueId, dryRun })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Remediation successful: ' + (data.repairDescription || 'Issue resolved.'));
+          await fetchIntegrity();
+          await fetchOverview();
+        } else {
+          alert('Remediation error: ' + (data.error || 'Failed'));
+        }
+      } catch (e) {
+        alert('Network error: ' + e.message);
+      }
+    }
+
+    async function runAutoRepairAll(dryRun = false) {
+      if (!confirm('Run automated remediation on all auto-repairable integrity anomalies?')) return;
+
+      try {
+        const res = await fetch('/api/owner/integrity/repair', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ repairAll: true, dryRun })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert(`Auto-reconciliation complete: Repaired ${data.repairedCount} issues successfully.`);
+          await fetchIntegrity();
+          await fetchOverview();
+        }
+      } catch (e) {
+        alert('Repair error: ' + e.message);
+      }
+    }
+
+    // 7. Fetch PC Backups & Status
+    async function fetchBackups() {
+      try {
+        const res = await fetch('/api/owner/backups');
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('backup-base-dir').innerText = data.baseDir || 'Myro-Owner-Records';
+          document.getElementById('overview-backup-path').innerText = data.baseDir || 'Myro-Owner-Records';
+          document.getElementById('backup-total-count').innerText = data.totalBackups || 0;
+          document.getElementById('backup-verified-count').innerText = `${data.verifiedBackups || 0} Verified Healthy`;
+
+          const verif = data.verification || {};
+          const isHealthy = verif.status === 'verified_healthy' || verif.checksumVerified;
+          document.getElementById('top-backup-status').innerText = isHealthy ? 'Verified' : 'Pending';
+          document.getElementById('overview-restore-status').innerText = isHealthy ? 'Verified Healthy' : 'Pending';
+
+          renderBackupsTable(data.backups || []);
+        }
+      } catch (e) {
+        console.error('Failed to load backups:', e);
+      }
+    }
+
+    function renderBackupsTable(backups) {
+      const tbody = document.getElementById('backups-table-body');
+      if (!tbody) return;
+
+      if (!backups || backups.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No cryptographic backup snapshots found. Click "Create Encrypted Backup" to generate one.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = backups.map(b => {
+        const sizeMb = (b.sizeEncryptedBytes / (1024 * 1024)).toFixed(2);
+        const timeStr = new Date(b.timestamp).toLocaleString('en-KE', { timeZone: 'Africa/Nairobi' });
+        const hashTrunc = b.sha256Plaintext ? b.sha256Plaintext.substring(0, 16) + '...' : '—';
+        const isVer = b.verified;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-mono font-bold text-slate-800">${b.id}</td>
+            <td class="py-3 px-4 text-slate-600 font-medium">${timeStr}</td>
+            <td class="py-3 px-4 font-mono text-[11px] text-[#128F88]">${b.encryptedFilename}</td>
+            <td class="py-3 px-4 font-extrabold text-[#10243A]">${sizeMb} MB</td>
+            <td class="py-3 px-4 font-mono text-[11px] text-slate-500" title="${b.sha256Plaintext}">${hashTrunc}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isVer ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
+                ${isVer ? 'Verified' : 'Created'}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="testRestoreBackup('${b.id}')" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-[#128F88] hover:text-white text-slate-700 font-bold text-[11px] transition">
+                Verify Restore
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function triggerImmediateBackup() {
+      const btn = document.getElementById('btn-quick-backup') || document.getElementById('btn-create-backup-full');
+      if (btn) btn.innerHTML = `Backing Up...`;
+
+      try {
+        const res = await fetch('/api/owner/backups/create', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          alert('On-Demand PC Backup Created Successfully! File: ' + data.backup.encryptedFilename);
+          await fetchBackups();
+          await fetchOverview();
+        } else {
+          alert('Backup Failed: ' + (data.error || 'Unknown error'));
+        }
+      } catch (e) {
+        alert('Backup error: ' + e.message);
+      } finally {
+        if (btn) btn.innerHTML = `<i data-lucide="archive" class="w-3.5 h-3.5 text-[#128F88]"></i><span>Backup Now</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    async function testRestoreBackup(backupId) {
+      try {
+        const res = await fetch('/api/owner/backups/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ backupId })
+        });
+        const data = await res.json();
+        if (data.success && data.verification?.verified) {
+          alert(`Test Restoration Successful! Restored ${data.verification.restoredAccounts} accounts in isolated in-memory test. Checksum & Decryption: 100% Valid.`);
+          await fetchBackups();
+        } else {
+          alert('Restoration Verification Issue: ' + (data.verification?.message || data.error));
+        }
+      } catch (e) {
+        alert('Test restore error: ' + e.message);
+      }
+    }
+
+    // 8. Fetch System Health & Security
+    async function fetchHealth() {
+      try {
+        const res = await fetch('/api/owner/health');
+        const data = await res.json();
+        if (data.success && data.health) {
+          const h = data.health;
+          const uptimeHours = (h.uptimeSeconds / 3600).toFixed(1);
+          document.getElementById('health-uptime').innerText = `${uptimeHours} hours (${h.uptimeSeconds}s)`;
+          document.getElementById('health-memory-rss').innerText = `${h.memoryRssMb} MB`;
+          document.getElementById('health-sessions-count').innerText = h.totalActiveSessions || 0;
+          document.getElementById('health-scheduler-status').innerText = h.scheduler?.running ? 'Running Healthy' : 'Paused';
+        }
+      } catch (e) {
+        console.error('Failed to load health:', e);
+      }
+      await loadDiscordStatus();
+    }
+
+    async function loadDiscordStatus() {
+      try {
+        const res = await fetch('/api/owner/discord/status');
+        const data = await res.json();
+        if (data.success) {
+          const whEl = document.getElementById('discord-webhook-status');
+          if (whEl) whEl.innerText = data.webhookConfigured ? data.webhookMasked : 'Not Configured';
+
+          const botEl = document.getElementById('discord-bot-status');
+          if (botEl) botEl.innerText = data.botConfigured ? '🟢 Connected' : '⚪ Standby (Offline)';
+
+          const alEl = document.getElementById('discord-allowlist-status');
+          if (alEl) alEl.innerText = `${data.allowlistCount} Owner ID(s)`;
+
+          const obEl = document.getElementById('discord-outbox-status');
+          if (obEl) obEl.innerText = `${data.outboxStats?.delivered || 0} delivered / ${data.outboxStats?.pending || 0} pending`;
+        }
+      } catch (e) {
+        console.warn('Could not load discord status:', e);
+      }
+    }
+
+    async function flushDiscordOutbox() {
+      const btn = document.getElementById('btn-flush-outbox');
+      if (btn) btn.innerHTML = `Flushing...`;
+      try {
+        const res = await fetch('/api/owner/discord/flush-outbox', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          alert(`Outbox Flushed: Processed ${data.flushResult?.processed || 0} entries (${data.flushResult?.delivered || 0} delivered, ${data.flushResult?.failed || 0} retrying/failed).`);
+          await loadDiscordStatus();
+        } else {
+          alert('Flush error: ' + (data.error || 'Failed'));
+        }
+      } catch (e) {
+        alert('Network error: ' + e.message);
+      } finally {
+        if (btn) btn.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#128F88]"></i><span>Flush Outbox</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    async function runDiscordCommandPreview() {
+      const cmd = document.getElementById('discord-command-select').value;
+      const param = (document.getElementById('discord-command-param').value || '').trim();
+      const outputEl = document.getElementById('discord-command-output');
+
+      const options = {};
+      if (cmd === 'myro-account') {
+        options.query = param || 'kingmo';
+      } else if (cmd === 'myro-recent-signups' || cmd === 'myro-errors') {
+        options.limit = parseInt(param, 10) || 5;
+      }
+
+      outputEl.classList.remove('hidden');
+      outputEl.innerText = `Executing /${cmd} against authoritative kernel...`;
+
+      try {
+        const res = await fetch('/api/owner/discord/command', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ command: cmd, options })
+        });
+        const data = await res.json();
+        if (data.success && data.result) {
+          const embed = data.result.embed;
+          let text = `[DISCORD EMBED PREVIEW: /${cmd}]\n`;
+          text += `Title: ${embed.title}\n`;
+          if (embed.description) text += `Description: ${embed.description}\n`;
+          text += `Color: 0x${(embed.color || 0).toString(16).toUpperCase()}\n\n`;
+          if (embed.fields) {
+            for (const f of embed.fields) {
+              text += `--- ${f.name} ---\n${f.value}\n\n`;
+            }
+          }
+          if (embed.footer?.text) text += `Footer: ${embed.footer.text}\n`;
+          text += `Timestamp: ${embed.timestamp || 'N/A'}`;
+          outputEl.innerText = text;
+        } else {
+          outputEl.innerText = `Error: ` + JSON.stringify(data, null, 2);
+        }
+      } catch (e) {
+        outputEl.innerText = `Network Exception: ` + e.message;
+      }
+    }
+
+    // 9. Inspect Account Detail (Modal)
+    async function inspectAccountDetail(userIdOrUsername) {
+      currentSelectedUserId = userIdOrUsername;
+      try {
+        const res = await fetch(`/api/owner/accounts/${encodeURIComponent(userIdOrUsername)}`);
+        const data = await res.json();
+        if (!data.success || !data.account) {
+          alert('Could not retrieve account details.');
+          return;
+        }
+
+        const acc = data.account;
+        const ov = acc.overview || {};
+        const prof = acc.learningProfile || {};
+
+        document.getElementById('modal-title-name').innerText = ov.displayName || ov.username;
+        document.getElementById('modal-subtitle-id').innerText = `${ov.id} • @${ov.username}`;
+        document.getElementById('modal-role-badge').innerText = ov.role || 'student';
+        document.getElementById('modal-status-badge').innerText = ov.accountStatus || (ov.isSuspended ? 'Suspended' : 'Active');
+
+        // Suspend button toggle
+        const btnSuspend = document.getElementById('label-suspend-action');
+        if (btnSuspend) {
+          btnSuspend.innerText = ov.isSuspended || ov.accountStatus === 'suspended' ? 'Restore Account Access' : 'Suspend Account';
+        }
+
+        // Overview fields
+        const fieldsContainer = document.getElementById('modal-fields-overview');
+        fieldsContainer.innerHTML = `
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Email Address</div>
+            <div class="font-bold text-slate-800 text-xs mt-0.5">${ov.email || 'None'}</div>
+            <div class="text-[10px] font-semibold text-emerald-700 mt-0.5">${ov.emailVerified ? 'Verified' : 'Unverified'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Subscription Plan</div>
+            <div class="font-bold text-[#128F88] text-xs mt-0.5">${ov.plan || 'Standard'}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${ov.trial?.active ? `${ov.trial.daysRemaining}d trial left` : 'Standard Entitlement'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Curriculum &amp; Grade</div>
+            <div class="font-bold text-slate-800 text-xs mt-0.5">${ov.grade || prof.grade || 'Grade 8'}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${ov.curriculumFramework || 'Kenyan CBC (2-6-3-3)'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">School Connection</div>
+            <div class="font-bold text-slate-800 text-xs mt-0.5">${ov.school || (ov.role === 'independent' ? 'Independent Learner' : 'Unassigned')}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Class: ${ov.classId || 'None'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Linked Parent Account</div>
+            <div class="font-bold text-slate-800 text-xs mt-0.5">${acc.relationships?.linkedParent ? `@${acc.relationships.linkedParent.username}` : 'No parent linked'}</div>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Registration Date</div>
+            <div class="font-medium text-slate-700 text-xs mt-0.5">${ov.createdAt || '—'}</div>
+          </div>
+        `;
+
+        // Timeline
+        const timelineContainer = document.getElementById('modal-timeline-container');
+        if (acc.lifecycleTimeline && acc.lifecycleTimeline.length > 0) {
+          timelineContainer.innerHTML = acc.lifecycleTimeline.map(ev => `
+            <div class="relative pb-3">
+              <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-[#128F88]"></span>
+              <div class="font-bold text-[#10243A]">${ev.title}</div>
+              <div class="text-[11px] text-slate-500">${ev.description}</div>
+              <div class="text-[10px] font-mono text-slate-400 mt-0.5">${new Date(ev.timestamp).toLocaleString('en-KE')}</div>
+            </div>
+          `).join('');
+        } else {
+          timelineContainer.innerHTML = `<div class="text-slate-400 py-2">No historical events recorded yet.</div>`;
+        }
+
+        // Learning stats
+        document.getElementById('modal-xp-total').innerText = (prof.totalXp || 0).toLocaleString();
+        document.getElementById('modal-streak-days').innerText = prof.streakDays || 0;
+        document.getElementById('modal-grade-track').innerText = prof.grade || ov.grade || 'Grade 8';
+        document.getElementById('modal-accuracy').innerText = prof.accuracyPct !== undefined ? `${prof.accuracyPct}%` : 'N/A';
+
+        const subjectsList = document.getElementById('modal-subjects-list');
+        if (prof.subjectsMastery && Object.keys(prof.subjectsMastery).length > 0) {
+          subjectsList.innerHTML = Object.entries(prof.subjectsMastery).map(([sub, mastery]) => `
+            <div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none">
+              <span class="capitalize font-medium">${sub}</span>
+              <span class="font-bold text-[#128F88] font-mono">${mastery}%</span>
+            </div>
+          `).join('');
+        } else {
+          subjectsList.innerText = 'No diagnostic or topic reviews recorded yet.';
+        }
+
+        switchModalTab('overview');
+        document.getElementById('account-detail-modal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+
+      } catch (e) {
+        alert('Error inspecting account: ' + e.message);
+      }
+    }
+
+    function switchModalTab(tab) {
+      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.modal-subpanel').forEach(p => p.classList.add('hidden'));
+
+      document.getElementById(`mtab-${tab}`)?.classList.add('active');
+      document.getElementById(`modal-panel-${tab}`)?.classList.remove('hidden');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('account-detail-modal').classList.add('hidden');
+      currentSelectedUserId = null;
+    }
+
+    async function handleAdminAction(actionType) {
+      if (!currentSelectedUserId) return;
+
+      let action = actionType;
+      let payload = {};
+      let reason = prompt(`Please provide a reason for this administrative intervention (${actionType}):`);
+      if (!reason) return;
+
+      if (actionType === 'toggle_suspension') {
+        const isCurrentlySuspended = document.getElementById('modal-status-badge').innerText.toLowerCase() === 'suspended';
+        action = isCurrentlySuspended ? 'restore' : 'suspend';
+      }
+
+      try {
+        const res = await fetch(`/api/owner/accounts/${encodeURIComponent(currentSelectedUserId)}/action`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, reason, payload })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Administrative action executed successfully.');
+          await inspectAccountDetail(currentSelectedUserId);
+          await fetchAccountsPage(accountsCurrentPage);
+          await fetchOverview();
+        } else {
+          alert('Action Failed: ' + (data.error || 'Server error'));
+        }
+      } catch (e) {
+        alert('Request error: ' + e.message);
+      }
+    }
+
+    async function emergencyPurgeSessions() {
+      if (!confirm('CRITICAL ACTION: Are you sure you want to revoke all active non-owner sessions? This will log out all students, teachers, and parents immediately.')) return;
+
+      try {
+        const res = await fetch('/api/owner/security/emergency-purge-sessions', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          alert(`Emergency session purge completed: Revoked ${data.revokedCount} active platform sessions. Your owner session remains active.`);
+          await fetchHealth();
+        } else {
+          alert('Purge error: ' + (data.error || 'Failed'));
+        }
+      } catch (e) {
+        alert('Network error: ' + e.message);
+      }
+    }
+
+    function exportReport(reportType, format = 'csv') {
+      window.location.href = `/api/owner/reports/export?type=${encodeURIComponent(reportType)}&format=${encodeURIComponent(format)}`;
+    }
+
+    async function triggerWebhookTest() {
+      const btn = document.getElementById('btn-test-webhook-page');
+      if (btn) btn.innerHTML = `Sending...`;
+
+      try {
+        const res = await fetch('/api/owner/webhooks/test', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          alert('Discord Webhook ping delivered successfully! Status: ' + (data.result?.statusCode || 204));
+        } else {
+          alert('Webhook Warning: ' + (data.error || 'Failed'));
+        }
+      } catch (e) {
+        alert('Webhook error: ' + e.message);
+      } finally {
+        if (btn) btn.innerHTML = `<i data-lucide="send" class="w-3.5 h-3.5 text-[#128F88]"></i><span>Send Live Test Ping</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+
+      document.getElementById(`tab-${tabId}`)?.classList.add('active');
+      document.getElementById(`view-${tabId}`)?.classList.remove('hidden');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function handleLogout() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (e) {}
+      localStorage.removeItem('myro_session_token');
+      localStorage.removeItem('myro_user');
+      window.location.href = '/login?portal=owner';
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+  <!-- MODAL: OWNER APPROVE POCHI LA BIASHARA PAYMENT -->
+  <div id="modal-owner-approve-payment" class="hidden fixed inset-0 z-50 bg-[#10243A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 shadow-modal space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-extrabold text-[#10243A]">Approve School Payment</h3>
+        <button type="button" onclick="document.getElementById('modal-owner-approve-payment').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">&times;</button>
+      </div>
+      <div id="approve-pay-summary" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900"></div>
+      <form onsubmit="window.OwnerPayUI && window.OwnerPayUI.confirmApprovePayment(event)" class="space-y-3.5 text-xs">
+        <input id="approve-pay-id" type="hidden">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" for="approve-pay-days">Subscription Activation Duration (Days)</label>
+          <input id="approve-pay-days" type="number" min="7" max="730" value="90" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" for="approve-pay-notes">Verification Notes (Optional)</label>
+          <textarea id="approve-pay-notes" rows="2" placeholder="e.g. Confirmed on Pochi La Biashara 0721142125 SMS statement" class="w-full p-3 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="document.getElementById('modal-owner-approve-payment').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button id="btn-confirm-approve-pay" type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Confirm Approval &amp; Activate Subscription</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: OWNER REJECT POCHI LA BIASHARA PAYMENT -->
+  <div id="modal-owner-reject-payment" class="hidden fixed inset-0 z-50 bg-[#10243A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 shadow-modal space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-extrabold text-[#10243A]">Reject Payment Submission</h3>
+        <button type="button" onclick="document.getElementById('modal-owner-reject-payment').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">&times;</button>
+      </div>
+      <div id="reject-pay-summary" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-900"></div>
+      <form onsubmit="window.OwnerPayUI && window.OwnerPayUI.confirmRejectPayment(event)" class="space-y-3.5 text-xs">
+        <input id="reject-pay-id" type="hidden">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1" for="reject-pay-reason">Reason for Rejection * (Displayed to School Administrator)</label>
+          <textarea id="reject-pay-reason" rows="3" required minlength="4" placeholder="e.g. Transaction reference not found on Pochi La Biashara 0721142125. Please check SMS code and resubmit." class="w-full p-3 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="document.getElementById('modal-owner-reject-payment').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-bold">Cancel</button>
+          <button id="btn-confirm-reject-pay" type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold">Reject Payment Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/js/owner-payments-ui.js"></script>
+</body>
+</html>

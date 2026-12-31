@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torch Grab — System Health & Reliability Dashboard (Dev Only)</title>
+  <link rel="icon" type="image/png" href="/assets/images/torch-grab-favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0B1622; color: #E2E8F0; line-height: 1.5; padding: 24px; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1E293B; padding-bottom: 16px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .title { display: flex; align-items: center; gap: 12px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ok { background: #064E3B; color: #34D399; border: 1px solid #059669; }
+    .warn { background: #451A03; color: #FBBF24; border: 1px solid #D97706; }
+    .err { background: #450A0A; color: #F87171; border: 1px solid #DC2626; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .card { background: #111F2E; border: 1px solid #1E293B; border-radius: 14px; padding: 18px; }
+    .card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1E293B; font-size: 13px; }
+    .kv:last-child { border-bottom: none; }
+    .k { color: #94A3B8; }
+    .v { font-weight: 600; color: #F8FAFC; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .btn { background: #0D9488; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: #0F766E; }
+    .logs { background: #07101A; border: 1px solid #1E293B; border-radius: 10px; padding: 12px; max-height: 260px; overflow-y: auto; font-family: ui-monospace, monospace; font-size: 12px; }
+    .log-row { padding: 4px 0; border-bottom: 1px solid #132235; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1 style="font-size:20px;font-weight:800;">Torch Grab System Health & Reliability Monitor</h1>
+        <span id="overall-badge" class="badge warn">Loading...</span>
+        <span class="badge" style="background:#1E293B;color:#CBD5E1;">DEV-ONLY INTERNAL CONSOLE</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span id="ts-label" style="font-size:12px;color:#94A3B8;"></span>
+        <button class="btn" onclick="loadHealth()">Refresh Now</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Backend Health <span id="b-backend" class="badge ok">OK</span></h2>
+        <div id="sec-backend"></div>
+      </div>
+      <div class="card">
+        <h2>2. Database & Backup Health <span id="b-db" class="badge ok">OK</span></h2>
+        <div id="sec-db"></div>
+      </div>
+      <div class="card">
+        <h2>3. Email & SMTP Health <span id="b-email" class="badge ok">OK</span></h2>
+        <div id="sec-email"></div>
+      </div>
+      <div class="card">
+        <h2>4. Notification Queue Health <span id="b-notif" class="badge ok">OK</span></h2>
+        <div id="sec-notif"></div>
+      </div>
+      <div class="card">
+        <h2>5. Learning System Health <span id="b-learn" class="badge ok">OK</span></h2>
+        <div id="sec-learn"></div>
+      </div>
+      <div class="card">
+        <h2>6. Auth & Security Telemetry <span id="b-auth" class="badge ok">OK</span></h2>
+        <div id="sec-auth"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2>Active & Recent Deduplicated Alerts</h2>
+      <div id="sec-alerts" style="font-size:13px;color:#94A3B8;">No active alerts.</div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Scrubbed Structured Logs (Zero Passwords / Tokens / PII)</h2>
+      <div id="sec-logs" class="logs">Loading logs...</div>
+    </div>
+  </div>
+
+  <script>
+    function rowsHtml(pairs) {
+      return pairs.map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+    }
+    function setBadge(id, isOk, label) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'badge ' + (isOk ? 'ok' : 'err');
+      el.textContent = label || (isOk ? 'HEALTHY' : 'DEGRADED');
+    }
+    async function loadHealth() {
+      try {
+        const d = await fetch('/api/dev/system-health').then(r => r.json());
+        document.getElementById('ts-label').textContent = 'Updated: ' + (d.timestampUtc || '');
+        const overallOk = d.status === 'healthy';
+        setBadge('overall-badge', overallOk, overallOk ? 'ALL SYSTEMS HEALTHY' : 'DEGRADED');
+
+        const rel = d.reliability || {};
+        const perf = rel.performance || {};
+        const lat = perf.latency || {};
+        setBadge('b-backend', d.backend?.status === 'running' && (perf.error5xxCount || 0) === 0, d.backend?.status === 'running' ? 'RUNNING' : 'DOWN');
+        document.getElementById('sec-backend').innerHTML = rowsHtml([
+          ['Uptime', (d.uptimeSeconds || 0) + 's'],
+          ['Memory RSS', (d.memoryMb || 0) + ' MB'],
+          ['Requests Served', perf.totalRequests || 0],
+          ['Latency p50 / p95 / max', `${lat.p50Ms || 0}ms / ${lat.p95Ms || 0}ms / ${lat.maxMs || 0}ms`],
+          ['5xx Server Errors', perf.error5xxCount || 0],
+          ['Slow Requests (>500ms)', perf.slowRequestCount || 0],
+          ['Scheduler Worker', d.scheduler?.running ? 'Active' : 'Idle']
+        ]);
+
+        const sql = d.databases?.sqlite || {};
+        const bk = rel.backups || {};
+        setBadge('b-db', sql.quickCheck === 'ok', sql.quickCheck === 'ok' ? 'WAL OK' : 'ERROR');
+        document.getElementById('sec-db').innerHTML = rowsHtml([
+          ['SQLite Quick Check', sql.quickCheck || 'unknown'],
+          ['SQLite Tables', Object.keys(sql.tables || {}).length],
+          ['JSON Users / Profiles', `${d.databases?.jsonUsers || 0} / ${d.databases?.jsonProfiles || 0}`],
+          ['Schools / Classes', `${d.databases?.schools || 0} / ${d.databases?.classes || 0}`],
+          ['Backup Snapshots Stored', bk.totalSnapshots || 0],
+          ['Latest Backup', bk.lastBackup?.snapshotId || bk.latestDirectory || 'None yet']
+        ]);
+
+        setBadge('b-email', d.email?.configured === true, d.email?.configured ? 'SMTP READY' : 'UNCONFIGURED');
+        document.getElementById('sec-email').innerHTML = rowsHtml([
+          ['Official Sender', d.email?.sender || 'Unconfigured'],
+          ['Outbox Sent', d.email?.outbox?.sent || 0],
+          ['Outbox Pending', d.email?.outbox?.pending || 0],
+          ['Outbox Failed', d.email?.outbox?.failed || 0],
+          ['SMTP Runtime Errors', rel.errorBreakdown?.smtpErrorsCount || 0]
+        ]);
+
+        const n = d.notifications || {};
+        const eq = n.emailQueue || {};
+        setBadge('b-notif', (eq.failed || 0) === 0, (eq.failed || 0) === 0 ? 'OPERATIONAL' : 'FAILURES');
+        document.getElementById('sec-notif').innerHTML = rowsHtml([
+          ['Total Stored Notifications', n.total || 0],
+          ['Unread Notifications', n.unread || 0],
+          ['Email Delivered', eq.delivered || 0],
+          ['Email Pending / Retry', `${eq.pending || 0} / ${eq.retryScheduled || 0}`],
+          ['Email Permanently Failed', eq.failed || 0]
+        ]);
+
+        const learn = d.learningHealth || {};
+        setBadge('b-learn', (rel.errorBreakdown?.learningErrorsCount || 0) === 0, 'VERIFIED');
+        document.getElementById('sec-learn').innerHTML = rowsHtml([
+          ['Supported Grades', (learn.supportedGrades || []).join(', ')],
+          ['Active Learning Areas', learn.activeLearningAreas || 0],
+          ['Structured Lessons', learn.structuredLessons || 0],
+          ['Learning Runtime Errors', rel.errorBreakdown?.learningErrorsCount || 0],
+          ['Frontend JS Errors', rel.errorBreakdown?.frontendErrorsCount || 0]
+        ]);
+
+        setBadge('b-auth', (rel.errorBreakdown?.authErrorsCount || 0) < 10, 'MONITORED');
+        document.getElementById('sec-auth').innerHTML = rowsHtml([
+          ['Registered Emails (SQLite)', sql.tables?.registered_emails ?? 0],
+          ['Registered Usernames (SQLite)', sql.tables?.registered_usernames ?? 0],
+          ['Audit Log Entries', sql.tables?.platform_audit_log ?? 0],
+          ['Auth Errors Tracked', rel.errorBreakdown?.authErrorsCount || 0],
+          ['Log File Size', `${Math.round((rel.logging?.sizeBytes || 0) / 1024)} KB / 2048 KB`]
+        ]);
+
+        const alerts = rel.alerts?.items || [];
+        document.getElementById('sec-alerts').innerHTML = alerts.length === 0
+          ? '<span style="color:#34D399;">No active operational alerts.</span>'
+          : alerts.map(a => `<div class="kv"><span class="k">[${a.severity}] ${a.title} (${a.status})</span><span class="v">${a.message} (×${a.count})</span></div>`).join('');
+
+        const logs = rel.recentLogs || [];
+        document.getElementById('sec-logs').innerHTML = logs.length === 0
+          ? 'No structured log entries yet.'
+          : logs.map(l => `<div class="log-row"><strong>[${l.severity}]</strong> ${l.timestampUtc} <em>${l.service}/${l.operation}</em> — ${l.message}</div>`).join('');
+      } catch (e) {
+        setBadge('overall-badge', false, 'OFFLINE');
+      }
+    }
+    loadHealth();
+  </script>
+</body>
+</html>

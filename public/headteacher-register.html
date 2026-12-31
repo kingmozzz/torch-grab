@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#F8F9F7]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>School Registration — Torch Grab</title>
+  <link rel="icon" type="image/png" href="/assets/images/torch-grab-favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/images/torch-grab-favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F9F7; overflow-x: hidden; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tier-row-active {
+      background-color: #f0fdfa;
+      border-color: #128F88 !important;
+      box-shadow: 0 0 0 1px #128F88;
+    }
+    .form-input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 0.875rem;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (min-width: 640px) {
+      .form-input { font-size: 0.875rem; }
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #128F88;
+      box-shadow: 0 0 0 3px rgba(18, 143, 136, 0.16);
+    }
+    .form-input.input-error {
+      border-color: #e11d48;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/myro-design-system.css">
+  <script src="/assets/js/api-client.js"></script>
+</head>
+<body class="min-h-full flex flex-col justify-between text-slate-800 antialiased selection:bg-[#10243A] selection:text-white">
+
+  <!-- Header -->
+  <header class="w-full bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-3 min-w-0">
+        <span class="tg-brand-lockup">
+          <img src="/assets/images/torch-grab-symbol.png" alt="Torch Grab" class="tg-brand-symbol tg-brand-symbol--sm">
+          <span class="tg-brand-wordmark">Torch Grab</span>
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-50 text-[#0F766E] border border-teal-200/80 truncate">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#128F88] shrink-0"></span>
+          Official School Registration
+        </span>
+      </a>
+      <div class="flex items-center gap-3 sm:gap-5 text-xs shrink-0">
+        <a href="/pricing" class="text-slate-600 hover:text-[#10243A] font-semibold hidden md:inline">Pricing</a>
+        <a href="/teacher-register" class="text-slate-600 hover:text-[#128F88] font-semibold hidden sm:inline">Teacher Registration</a>
+        <a href="/admin-login" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 font-bold text-[#10243A] transition whitespace-nowrap">
+          <span>Head Teacher Sign In</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-11">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+
+      <!-- Left Section: Official School Subscription Information -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-5 min-w-0">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#128F88] mb-2">
+            <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+            <span>Kenyan CBC Institutional Platform</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#10243A] tracking-tight leading-tight">
+            Register Your School on Torch Grab
+          </h1>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+            Create your school's official Head Teacher account, specify your required student capacity, and begin your shared <strong>3-day free trial</strong>. All school packages are billed per academic term in Kenyan Shillings (KSh).
+          </p>
+        </div>
+
+        <!-- Official School Subscription Packages Reference -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-[#10243A] text-white flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider">Official School Packages</h2>
+              <p class="text-[11px] text-slate-300 mt-0.5">Grades 1–12 CBC • Per academic term (KSh)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-teal-200 border border-white/15 shrink-0">
+              3-Day Free Trial
+            </span>
+          </div>
+
+          <div class="p-4 space-y-2.5" id="official-packages-list">
+            <div data-tier="starter" class="package-tier-row flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-extrabold text-[#10243A]">Starter</span>
+                  <span class="tier-match-badge hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#128F88] text-white">Selected</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">1 – 399 students</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-extrabold text-[#10243A] font-mono">KSh 3,600</div>
+                <div class="text-[10px] text-slate-500">per academic term</div>
+              </div>
+            </div>
+
+            <div data-tier="growth" class="package-tier-row flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-extrabold text-[#10243A]">Growth</span>
+                  <span class="tier-match-badge hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#128F88] text-white">Selected</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">400 – 799 students</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-extrabold text-[#10243A] font-mono">KSh 6,000</div>
+                <div class="text-[10px] text-slate-500">per academic term</div>
+              </div>
+            </div>
+
+            <div data-tier="advanced" class="package-tier-row flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-extrabold text-[#10243A]">Advanced</span>
+                  <span class="tier-match-badge hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#128F88] text-white">Selected</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">800 – 1,199 students</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-extrabold text-[#10243A] font-mono">KSh 8,000</div>
+                <div class="text-[10px] text-slate-500">per academic term</div>
+              </div>
+            </div>
+
+            <div data-tier="premium" class="package-tier-row flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-extrabold text-[#10243A]">Premium</span>
+                  <span class="tier-match-badge hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#128F88] text-white">Selected</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">1,200+ students</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-extrabold text-[#10243A] font-mono">KSh 10,000</div>
+                <div class="text-[10px] text-slate-500">per academic term</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="left-tier-status-bar" class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-[11px] font-semibold text-slate-600 flex items-center gap-2">
+            <i data-lucide="calculator" class="w-3.5 h-3.5 text-[#128F88] shrink-0"></i>
+            <span id="left-tier-status-text">Enter your student capacity in Stage 3 to highlight your official package.</span>
+          </div>
+        </div>
+
+        <!-- Institutional Benefits -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#10243A] pb-2 border-b border-slate-100">
+            Included in Every School Subscription
+          </div>
+          <ul class="space-y-3 text-xs text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#128F88] shrink-0 mt-0.5"></i>
+              <span><strong>One Shared 3-Day Free Trial:</strong> Covers the Head Teacher, approved teachers, and students up to your purchased capacity. Students never pay individually.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="key-round" class="w-4 h-4 text-[#128F88] shrink-0 mt-0.5"></i>
+              <span><strong>Head Teacher School Connection Code:</strong> Unique, revocable code used by your teachers to register and request school approval.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="users" class="w-4 h-4 text-[#128F88] shrink-0 mt-0.5"></i>
+              <span><strong>Central Shared Student Capacity:</strong> A student enrolled in multiple subjects and classes at your school consumes only <strong>1 student place</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#128F88] shrink-0 mt-0.5"></i>
+              <span><strong>Head Teacher Oversight:</strong> Approve or revoke teachers, monitor student capacity, review classes, and manage KSh renewals in one dashboard.</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right Section: 4-Stage School Registration Form -->
+      <section class="lg:col-span-7 min-w-0">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg p-5 sm:p-8">
+
+          <!-- Form Header -->
+          <div class="pb-5 border-b border-slate-100 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#10243A] tracking-tight">Head Teacher &amp; School Registration</h2>
+              <p class="text-xs text-slate-500 mt-1">Complete the four steps below to register your school and activate your shared 3-day trial.</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-[#10243A] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="school" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- Stage Indicator Bar -->
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold text-slate-500">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[#10243A]">
+              <span class="w-4 h-4 rounded-full bg-[#10243A] text-white text-[10px] inline-flex items-center justify-center shrink-0">1</span>
+              <span class="truncate">Account</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[#10243A]">
+              <span class="w-4 h-4 rounded-full bg-[#10243A] text-white text-[10px] inline-flex items-center justify-center shrink-0">2</span>
+              <span class="truncate">School</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[#10243A]">
+              <span class="w-4 h-4 rounded-full bg-[#128F88] text-white text-[10px] inline-flex items-center justify-center shrink-0">3</span>
+              <span class="truncate">Capacity</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[#10243A]">
+              <span class="w-4 h-4 rounded-full bg-[#10243A] text-white text-[10px] inline-flex items-center justify-center shrink-0">4</span>
+              <span class="truncate">Confirm</span>
+            </div>
+          </div>
+
+          <div id="admin-form-error" role="alert" class="hidden mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800 leading-relaxed"></div>
+          <div id="admin-form-success" role="status" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-2 leading-relaxed"></div>
+
+          <form id="headteacher-register-form" onsubmit="handleHeadteacherRegister(event)" novalidate class="mt-6 space-y-7">
+
+            <!-- Stage 1: Head Teacher Account Details -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-2.5 pb-1">
+                <span class="w-6 h-6 rounded-full bg-[#10243A] text-white inline-flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#10243A]">Head Teacher Account Details</h3>
+                  <p class="text-[11px] text-slate-500">Primary administrator credentials for managing your school.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-firstname">First Name <span class="text-rose-600">*</span></label>
+                  <input id="h-firstname" type="text" required autocomplete="given-name" placeholder="e.g. Beatrice" class="form-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-lastname">Last Name <span class="text-rose-600">*</span></label>
+                  <input id="h-lastname" type="text" required autocomplete="family-name" placeholder="e.g. Wanjiku" class="form-input" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-email">Official Email Address <span class="text-rose-600">*</span></label>
+                  <input id="h-email" type="email" required autocomplete="email" placeholder="headteacher@school.ac.ke" class="form-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-username">Account Username <span class="text-rose-600">*</span></label>
+                  <input id="h-username" type="text" required minlength="3" autocomplete="username" placeholder="e.g. principal.wanjiku" class="form-input" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-password">Secure Account Password <span class="text-rose-600">*</span></label>
+                <div class="relative">
+                  <input id="h-password" type="password" required minlength="6" autocomplete="new-password" oninput="updatePasswordHint()" placeholder="Create a strong password (minimum 6 characters)" class="form-input pr-11" />
+                  <button type="button" onclick="togglePasswordVisibility('h-password', 'h-pw-icon')" aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700 flex items-center justify-center">
+                    <i id="h-pw-icon" data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px]">
+                  <span id="h-password-hint" class="text-slate-500">Use at least 6 characters. A mix of letters and numbers is recommended.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2: Official School Identification -->
+            <div class="pt-6 border-t border-slate-100 space-y-4">
+              <div class="flex items-center gap-2.5 pb-1">
+                <span class="w-6 h-6 rounded-full bg-[#10243A] text-white inline-flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#10243A]">Official School Identification</h3>
+                  <p class="text-[11px] text-slate-500">Identifies your institution for teachers, classes, and billing records.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-school-name">Official School Name <span class="text-rose-600">*</span></label>
+                  <input id="h-school-name" type="text" required minlength="2" placeholder="e.g. Rift Valley Academy Nakuru" class="form-input" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-category">School Category <span class="text-rose-600">*</span></label>
+                  <select id="h-category" required class="form-input">
+                    <option value="Comprehensive (Grades 1-12)">Comprehensive School (Grades 1–12)</option>
+                    <option value="Primary & Junior School">Primary &amp; Junior School</option>
+                    <option value="Junior & Senior Secondary">Junior &amp; Senior Secondary School</option>
+                    <option value="Private CBC Academy">Private CBC Academy</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-county">County <span class="text-rose-600">*</span></label>
+                  <input id="h-county" type="text" required placeholder="e.g. Nairobi, Kiambu, Nakuru" class="form-input" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-knec-code">KNEC / MOE Centre Code <span class="text-slate-400 font-normal">(Optional)</span></label>
+                  <input id="h-knec-code" type="text" placeholder="e.g. 20401089" class="form-input font-mono uppercase tracking-wider" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3: Student Capacity & Package Selection -->
+            <div class="pt-6 border-t border-slate-100 space-y-4">
+              <div class="flex items-center gap-2.5 pb-1">
+                <span class="w-6 h-6 rounded-full bg-[#128F88] text-white inline-flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#10243A]">Student Capacity &amp; Package Selection</h3>
+                  <p class="text-[11px] text-slate-500">Enter the exact number of student places required. Your official KSh tier is assigned automatically.</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5" for="h-student-capacity">
+                  Number of Student Places Required <span class="text-rose-600">*</span>
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                  <input
+                    id="h-student-capacity"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required
+                    value=""
+                    placeholder="Enter student places (e.g. 989)"
+                    oninput="updateSchoolPackagePreview()"
+                    class="form-input flex-1 border-2 border-[#10243A]/20 font-extrabold font-mono text-[#10243A]"
+                  />
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-0.5 hidden sm:inline">Examples:</span>
+                    <button type="button" onclick="setCapacityPreset(250)" class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:border-[#128F88] hover:text-[#128F88] bg-slate-50 transition">250</button>
+                    <button type="button" onclick="setCapacityPreset(500)" class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:border-[#128F88] hover:text-[#128F88] bg-slate-50 transition">500</button>
+                    <button type="button" onclick="setCapacityPreset(989)" class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:border-[#128F88] hover:text-[#128F88] bg-slate-50 transition">989</button>
+                    <button type="button" onclick="setCapacityPreset(1500)" class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 hover:border-[#128F88] hover:text-[#128F88] bg-slate-50 transition">1,500</button>
+                  </div>
+                </div>
+                <p id="capacity-field-error" class="hidden mt-1.5 text-xs font-semibold text-rose-700"></p>
+                <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                  Whole numbers only (1 to 100,000). This capacity is shared across all approved teachers and classes in your school.
+                </p>
+              </div>
+
+              <!-- Live Package Card: Empty State vs Calculated State -->
+              <div id="package-summary-card" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition-colors">
+                <!-- Empty State (shown by default until a valid capacity is entered) -->
+                <div id="pkg-empty-state" class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-[#10243A] flex items-center justify-center shrink-0">
+                    <i data-lucide="calculator" class="w-5 h-5 text-[#128F88]"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Awaiting Student Capacity</div>
+                    <div class="text-sm font-extrabold text-[#10243A] mt-0.5">Enter your required student places above</div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                      Once you enter your student count, Torch Grab automatically selects the matching official school package (Starter, Growth, Advanced, or Premium) and displays your exact academic-term price in Kenyan Shillings (KSh).
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Calculated State (shown only after valid whole-number capacity is entered) -->
+                <div id="pkg-calculated-state" class="hidden space-y-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Automatically Selected Package</div>
+                      <div class="flex items-center gap-2 flex-wrap mt-1">
+                        <span id="pkg-summary-name" class="text-xl font-extrabold text-[#10243A]">—</span>
+                        <span id="pkg-summary-range" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-teal-200 text-teal-800">—</span>
+                      </div>
+                    </div>
+                    <div class="text-left sm:text-right">
+                      <div id="pkg-summary-price" class="text-2xl font-extrabold font-mono text-[#10243A]">—</div>
+                      <div class="text-xs font-semibold text-slate-500">per academic term</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-teal-200/70 text-xs">
+                    <div class="bg-white rounded-xl p-3 border border-slate-200/80">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Purchased Places</div>
+                      <div id="pkg-summary-places" class="font-extrabold font-mono text-[#10243A] mt-0.5">—</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-3 border border-slate-200/80">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Shared School Trial</div>
+                      <div class="font-extrabold text-[#0F766E] mt-0.5">3 Days Free</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-3 border border-slate-200/80">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Amount Due Today</div>
+                      <div class="font-extrabold font-mono text-[#10243A] mt-0.5">KSh 0</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 4: Subscription Summary & Confirmation -->
+            <div class="pt-6 border-t border-slate-100 space-y-4">
+              <div class="flex items-center gap-2.5 pb-1">
+                <span class="w-6 h-6 rounded-full bg-[#10243A] text-white inline-flex items-center justify-center text-[11px] font-bold shrink-0">4</span>
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#10243A]">Subscription Summary &amp; Confirmation</h3>
+                  <p class="text-[11px] text-slate-500">Review your school subscription details and authorise registration.</p>
+                </div>
+              </div>
+
+              <!-- Confirmation Review Strip -->
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Package</div>
+                  <div id="confirm-pkg-name" class="font-extrabold text-[#10243A] mt-0.5">Not selected</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Student Places</div>
+                  <div id="confirm-pkg-places" class="font-extrabold font-mono text-[#10243A] mt-0.5">—</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Term Rate</div>
+                  <div id="confirm-pkg-price" class="font-extrabold font-mono text-[#10243A] mt-0.5">—</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Due Today (Trial)</div>
+                  <div class="font-extrabold font-mono text-[#0F766E] mt-0.5">KSh 0</div>
+                </div>
+              </div>
+
+              <!-- Authorisation & Terms Checkbox -->
+              <label class="flex items-start gap-3 cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition">
+                <input id="h-terms" type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-[#10243A] focus:ring-[#128F88] shrink-0" />
+                <span class="text-xs text-slate-600 leading-relaxed">
+                  I confirm that I am authorised to register this school as its Head Teacher, have reviewed the official KSh academic-term pricing and shared 3-day free trial terms, and accept the <a href="/terms" target="_blank" class="text-[#10243A] font-bold hover:underline">Terms of Service</a> and <a href="/privacy-policy" target="_blank" class="text-[#10243A] font-bold hover:underline">Privacy Policy (Kenya DPA 2019)</a>.
+                </span>
+              </label>
+
+              <!-- Submit Button -->
+              <button type="submit" id="btn-submit-headteacher" class="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-[#10243A] hover:bg-[#193554] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                <span>Confirm School Registration &amp; Start 3-Day Free Trial</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+              </button>
+            </div>
+
+          </form>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
+            <div>
+              <span>Are you a teacher joining a registered school?</span>
+              <a href="/teacher-register" class="font-bold text-[#128F88] hover:underline ml-1">Teacher Registration &rarr;</a>
+            </div>
+            <a href="/trial?plan=independent" class="font-semibold text-slate-600 hover:text-[#10243A]">Independent Learner (USD) &rarr;</a>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>&copy; 2026 Torch Grab &bull; United Kingdom &amp; Kenya &bull; <a href="mailto:torchgrabservice@gmail.com" class="hover:text-slate-800 underline">torchgrabservice@gmail.com</a></div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="hover:text-slate-800">Home</a>
+        <a href="/pricing" class="hover:text-slate-800">Pricing</a>
+        <a href="/teacher-register" class="hover:text-slate-800">Teacher Registration</a>
+        <a href="/admin-login" class="hover:text-slate-800">Head Teacher Login</a>
+        <a href="/privacy-policy" class="hover:text-slate-800">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    let calcDebounceTimer = null;
+    let isSubmitting = false;
+    let currentCalculatedPackage = null;
+    const MAX_STUDENT_CAPACITY = 100000;
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      if (icon) {
+        icon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+        lucide.createIcons();
+      }
+    }
+
+    function updatePasswordHint() {
+      const val = document.getElementById('h-password')?.value || '';
+      const hint = document.getElementById('h-password-hint');
+      if (!hint) return;
+      if (!val) {
+        hint.className = 'text-slate-500';
+        hint.textContent = 'Use at least 6 characters. A mix of letters and numbers is recommended.';
+      } else if (val.length < 6) {
+        hint.className = 'text-amber-700 font-semibold';
+        hint.textContent = `${6 - val.length} more character${6 - val.length === 1 ? '' : 's'} required (minimum 6 characters).`;
+      } else {
+        hint.className = 'text-emerald-700 font-semibold';
+        hint.textContent = 'Password length requirement met.';
+      }
+    }
+
+    function parseStrictCapacity(raw) {
+      const trimmed = String(raw == null ? '' : raw).trim().replace(/,/g, '');
+      if (trimmed === '') return { state: 'empty', value: null, error: null };
+      if (!/^\d+$/.test(trimmed)) {
+        return { state: 'invalid', value: null, error: 'Please enter a positive whole number of students (no decimals, minus signs, or letters).' };
+      }
+      const cap = Number(trimmed);
+      if (!Number.isSafeInteger(cap) || cap < 1) {
+        return { state: 'invalid', value: null, error: 'Student capacity must be at least 1 student.' };
+      }
+      if (cap > MAX_STUDENT_CAPACITY) {
+        return { state: 'invalid', value: null, error: `Student capacity cannot exceed ${MAX_STUDENT_CAPACITY.toLocaleString('en-US')} students per school.` };
+      }
+      return { state: 'valid', value: cap, error: null };
+    }
+
+    function localCalculatePackage(cap) {
+      if (!Number.isInteger(cap) || cap < 1 || cap > MAX_STUDENT_CAPACITY) return null;
+      if (cap <= 399) return { tier: 'starter', packageName: 'Starter', capacityRangeLabel: '1–399 students', priceKsh: 3600, priceFormatted: 'KSh 3,600', studentCapacity: cap };
+      if (cap <= 799) return { tier: 'growth', packageName: 'Growth', capacityRangeLabel: '400–799 students', priceKsh: 6000, priceFormatted: 'KSh 6,000', studentCapacity: cap };
+      if (cap <= 1199) return { tier: 'advanced', packageName: 'Advanced', capacityRangeLabel: '800–1,199 students', priceKsh: 8000, priceFormatted: 'KSh 8,000', studentCapacity: cap };
+      return { tier: 'premium', packageName: 'Premium', capacityRangeLabel: '1,200+ students', priceKsh: 10000, priceFormatted: 'KSh 10,000', studentCapacity: cap };
+    }
+
+    function renderPackageSummary(pkg, errorMessage) {
+      currentCalculatedPackage = pkg || null;
+
+      const card = document.getElementById('package-summary-card');
+      const emptyState = document.getElementById('pkg-empty-state');
+      const calcState = document.getElementById('pkg-calculated-state');
+      const capInput = document.getElementById('h-student-capacity');
+      const capErr = document.getElementById('capacity-field-error');
+      const leftStatus = document.getElementById('left-tier-status-text');
+
+      const nameEl = document.getElementById('pkg-summary-name');
+      const rangeEl = document.getElementById('pkg-summary-range');
+      const priceEl = document.getElementById('pkg-summary-price');
+      const placesEl = document.getElementById('pkg-summary-places');
+
+      const confirmName = document.getElementById('confirm-pkg-name');
+      const confirmPlaces = document.getElementById('confirm-pkg-places');
+      const confirmPrice = document.getElementById('confirm-pkg-price');
+
+      // Highlight matching tier row in left panel ONLY when a valid package is calculated
+      document.querySelectorAll('.package-tier-row').forEach(row => {
+        const isMatch = Boolean(pkg && row.dataset.tier === pkg.tier);
+        row.classList.toggle('tier-row-active', isMatch);
+        const badge = row.querySelector('.tier-match-badge');
+        if (badge) badge.classList.toggle('hidden', !isMatch);
+      });
+
+      if (errorMessage) {
+        capErr.textContent = errorMessage;
+        capErr.classList.remove('hidden');
+        capInput.classList.add('input-error');
+      } else {
+        capErr.textContent = '';
+        capErr.classList.add('hidden');
+        capInput.classList.remove('input-error');
+      }
+
+      if (!pkg) {
+        emptyState.classList.remove('hidden');
+        calcState.classList.add('hidden');
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition-colors';
+        if (confirmName) confirmName.textContent = 'Not selected';
+        if (confirmPlaces) confirmPlaces.textContent = '—';
+        if (confirmPrice) confirmPrice.textContent = '—';
+        if (leftStatus) leftStatus.textContent = 'Enter your student capacity in Stage 3 to highlight your official package.';
+        return;
+      }
+
+      const capFormatted = `${Number(pkg.studentCapacity).toLocaleString('en-US')} ${Number(pkg.studentCapacity) === 1 ? 'student' : 'students'}`;
+      emptyState.classList.add('hidden');
+      calcState.classList.remove('hidden');
+      card.className = 'rounded-2xl border-2 border-[#128F88]/40 bg-gradient-to-br from-[#f0fdfa] to-white p-5 transition-colors';
+
+      nameEl.textContent = pkg.packageName;
+      rangeEl.textContent = pkg.capacityRangeLabel;
+      priceEl.textContent = pkg.priceFormatted;
+      placesEl.textContent = capFormatted;
+
+      if (confirmName) confirmName.textContent = pkg.packageName;
+      if (confirmPlaces) confirmPlaces.textContent = capFormatted;
+      if (confirmPrice) confirmPrice.textContent = `${pkg.priceFormatted} / term`;
+      if (leftStatus) leftStatus.textContent = `Selected: ${pkg.packageName} (${capFormatted} • ${pkg.priceFormatted} per academic term).`;
+    }
+
+    function setCapacityPreset(num) {
+      const input = document.getElementById('h-student-capacity');
+      if (input) {
+        input.value = String(num);
+        updateSchoolPackagePreview();
+      }
+    }
+
+    function updateSchoolPackagePreview() {
+      const rawVal = document.getElementById('h-student-capacity').value;
+      const parsed = parseStrictCapacity(rawVal);
+
+      clearTimeout(calcDebounceTimer);
+
+      if (parsed.state === 'empty') {
+        renderPackageSummary(null, null);
+        return;
+      }
+      if (parsed.state === 'invalid') {
+        renderPackageSummary(null, parsed.error);
+        return;
+      }
+
+      const localPkg = localCalculatePackage(parsed.value);
+      renderPackageSummary(localPkg, null);
+
+      const requestedCap = parsed.value;
+      calcDebounceTimer = setTimeout(async () => {
+        try {
+          const resp = await fetch('/api/schools/calculate-package', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ studentCapacity: requestedCap })
+          });
+          const data = await resp.json();
+          // Ensure user hasn't changed input while request was in flight
+          const latest = parseStrictCapacity(document.getElementById('h-student-capacity').value);
+          if (latest.state !== 'valid' || latest.value !== requestedCap) return;
+          if (resp.ok && data && data.success) {
+            renderPackageSummary(data, null);
+          } else if (data && data.error) {
+            renderPackageSummary(null, data.error);
+          }
+        } catch (_e) {}
+      }, 160);
+    }
+
+    // Start EMPTY unless the Head Teacher explicitly clicked through with ?capacity=<valid_int>
+    (function initCapacityFromQuery() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qRaw = params.get('capacity');
+        if (qRaw !== null && qRaw !== '') {
+          const parsed = parseStrictCapacity(qRaw);
+          if (parsed.state === 'valid') {
+            document.getElementById('h-student-capacity').value = String(parsed.value);
+          }
+        }
+      } catch (_e) {}
+      updateSchoolPackagePreview();
+    })();
+
+    function showFormError(msg, focusId) {
+      const errEl = document.getElementById('admin-form-error');
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (focusId) {
+        const el = document.getElementById(focusId);
+        if (el) el.focus();
+      }
+    }
+
+    function resetSubmitButton() {
+      isSubmitting = false;
+      const submitBtn = document.getElementById('btn-submit-headteacher');
+      if (!submitBtn) return;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>Confirm School Registration &amp; Start 3-Day Free Trial</span><i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>';
+      lucide.createIcons();
+    }
+
+    async function handleHeadteacherRegister(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const errEl = document.getElementById('admin-form-error');
+      const successEl = document.getElementById('admin-form-success');
+      const submitBtn = document.getElementById('btn-submit-headteacher');
+
+      errEl.classList.add('hidden');
+      successEl.classList.add('hidden');
+
+      const firstName = document.getElementById('h-firstname').value.trim();
+      const lastName = document.getElementById('h-lastname').value.trim();
+      const email = document.getElementById('h-email').value.trim();
+      const username = document.getElementById('h-username').value.trim();
+      const password = document.getElementById('h-password').value;
+      const schoolName = document.getElementById('h-school-name').value.trim();
+      const schoolType = document.getElementById('h-category').value;
+      const county = document.getElementById('h-county').value.trim();
+      const knecCode = document.getElementById('h-knec-code').value.trim().toUpperCase();
+      const termsChecked = document.getElementById('h-terms').checked;
+      const parsedCap = parseStrictCapacity(document.getElementById('h-student-capacity').value);
+
+      if (!firstName) return showFormError('Please enter the Head Teacher\'s first name.', 'h-firstname');
+      if (!lastName) return showFormError('Please enter the Head Teacher\'s last name.', 'h-lastname');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showFormError('Please enter a valid official email address.', 'h-email');
+      if (!username || username.length < 3) return showFormError('Please choose an account username of at least 3 characters.', 'h-username');
+      if (!password || password.length < 6) return showFormError('Please create a secure password with at least 6 characters.', 'h-password');
+      if (!schoolName || schoolName.length < 2) return showFormError('Please enter your official school name.', 'h-school-name');
+      if (!county) return showFormError('Please enter the county where your school is located.', 'h-county');
+
+      if (parsedCap.state !== 'valid') {
+        const capMsg = parsedCap.error || 'Please enter the number of student places required (whole number of at least 1) before completing school registration.';
+        renderPackageSummary(null, capMsg);
+        return showFormError(capMsg, 'h-student-capacity');
+      }
+
+      if (!termsChecked) {
+        return showFormError('Please confirm that you are authorised to register this school and accept the Terms of Service and Privacy Policy.', 'h-terms');
+      }
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Registering School &amp; Starting 3-Day Free Trial...</span>';
+
+      try {
+        // NOTE: Never submit price or package tier from the frontend — the backend independently calculates and validates official KSh pricing.
+        const payload = {
+          role: 'headteacher',
+          plan: 'school_subscription',
+          firstName,
+          lastName,
+          displayName: `${firstName} ${lastName}`.trim(),
+          email,
+          username,
+          password,
+          school: schoolName,
+          schoolName,
+          schoolType,
+          county,
+          knecCode: knecCode || '',
+          studentCapacity: parsedCap.value,
+          termsAccepted: true,
+          privacyAccepted: true
+        };
+
+        await window.startMyroEmailVerificationRegistration(payload, (data) => {
+          if (data.token) {
+            localStorage.setItem('myro_session_token', data.token);
+            localStorage.setItem('myro_admin_token', data.token);
+          }
+          if (data.user) {
+            localStorage.setItem('myro_user', JSON.stringify(data.user));
+            localStorage.setItem('myro_admin_user', JSON.stringify(data.user));
+          }
+          const sch = data.school || {};
+          const code = data.schoolConnectionCode || '';
+          const safeSchool = escapeHtml(sch.name || schoolName);
+          const safePkg = escapeHtml(sch.packageName || (currentCalculatedPackage ? currentCalculatedPackage.packageName : ''));
+          const safePrice = escapeHtml(sch.pricePerTermFormatted || (currentCalculatedPackage ? currentCalculatedPackage.priceFormatted : ''));
+          const safeCap = Number(sch.purchasedCapacity || parsedCap.value).toLocaleString('en-US');
+          const safeCode = escapeHtml(code);
+
+          successEl.innerHTML = `
+            <div class="font-extrabold text-emerald-900">School Registered Successfully — Shared 3-Day Free Trial Active</div>
+            <div><strong>${safeSchool}</strong> &bull; ${safePkg} Package (${safePrice} per academic term) &bull; ${safeCap} student places</div>
+            ${safeCode ? `<div class="pt-1">Head Teacher School Connection Code (for Teachers): <span class="font-mono font-extrabold bg-white px-2 py-0.5 rounded border border-emerald-300">${safeCode}</span></div>` : ''}
+            <div class="text-emerald-700 font-medium">Redirecting to your School Management Dashboard...</div>
+          `;
+          successEl.classList.remove('hidden');
+          setTimeout(() => {
+            window.location.href = data.redirect || '/admin';
+          }, 1200);
+        }, () => {
+          resetSubmitButton();
+        });
+      } catch (err) {
+        resetSubmitButton();
+        showFormError(err.message || 'An error occurred during school registration.');
+      }
+    }
+  </script>
+  <script src="/email_verification_modal.js?v=20261203-nobanner"></script>
+</body>
+</html>

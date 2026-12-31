@@ -1,0 +1,375 @@
+{
+  "releaseVersion": "v2026.12.30-torch-grab-launch",
+  "codeFingerprint": "101f79016efccd65",
+  "builtAtUtc": "2026-12-31T11:29:36.663Z",
+  "mode": "in_place_public_build",
+  "nodeVersion": "v24.22.0",
+  "sourceName": "Myro-Education-Platform",
+  "targetName": "Myro-Education-Platform",
+  "publishDirectory": "public",
+  "functionsDirectory": "netlify/functions",
+  "counts": {
+    "backendRuntimeModules": 76,
+    "backendFilesCopied": 0,
+    "publicFilesCopied": 53,
+    "generatedStaticFiles": 3,
+    "syntaxCheckedJsFiles": 93,
+    "securityScannedFiles": 936,
+    "parityMismatches": 0
+  },
+  "excludedCategories": [
+    ".env and live credentials",
+    ".owner_backup_key",
+    "data/ (local SQLite & JSON user databases with PII)",
+    "backups/ and MYRO_COMPLETE_BACKUP_*",
+    "Myro-Owner-Records/ and local logs/",
+    "Dev password reset scripts (set_owner_password.js, update_all_passwords_to_kingmo.js, seed_*.js)",
+    "dev_health.html, test_logo_render.html, MYRO_OWNER_CONTROL_CENTRE.html",
+    "Root test screenshots (*.png) and unused reference assets (ref_educake.png, raw_*, showcase_*)"
+  ],
+  "securityVerification": {
+    "passed": true,
+    "errors": []
+  },
+  "generatedFiles": [
+    {
+      "releaseRel": "public/privacy.html",
+      "generatedFrom": "legal_documents.js",
+      "sha256": "6cdc9a6cda8137718f11f5d326f8054bd9235c9f3664c7d6d808d38060ab447b",
+      "bytes": 21818
+    },
+    {
+      "releaseRel": "public/terms.html",
+      "generatedFrom": "legal_documents.js",
+      "sha256": "a0e1207f373b7ef98e365a574106d05a61ea30b851d1d1b13beb67076b28fbb1",
+      "bytes": 12752
+    },
+    {
+      "releaseRel": "netlify_runtime_config.json",
+      "generatedFrom": "default_production",
+      "sha256": "dcebba73b9ab9bd1a137e26a218694f74d14cf317c74e7ece3abc2b00dc86119",
+      "bytes": 482
+    }
+  ],
+  "backendParity": [],
+  "publicParity": [
+    {
+      "sourceRel": "index.html",
+      "releaseRel": "public/index.html",
+      "sha256": "1f0a4cf9ba4266b2b620eaa80389ddc7483064ad21176358f74eeac2e9dde486",
+      "bytes": 294683
+    },
+    {
+      "sourceRel": "login-select.html",
+      "releaseRel": "public/login-select.html",
+      "sha256": "0c65f922799ace3efbed620fabef8a945ee51f1896a714fe439cdedf5623c324",
+      "bytes": 13803
+    },
+    {
+      "sourceRel": "independent-login.html",
+      "releaseRel": "public/independent-login.html",
+      "sha256": "b7270eb578da0763b0e6820258ef04ef038fa8d7dd024f98ce255b2b35d6e49c",
+      "bytes": 14344
+    },
+    {
+      "sourceRel": "teacher-register.html",
+      "releaseRel": "public/teacher-register.html",
+      "sha256": "80285fe3a555a8e6a749460f7ad58d300fab71dcdb33734452df5307db018422",
+      "bytes": 34926
+    },
+    {
+      "sourceRel": "headteacher-register.html",
+      "releaseRel": "public/headteacher-register.html",
+      "sha256": "866e242584f74fbf17a69d42ca8b9b6467f4e1d9d5b89316607eb65ec349c7c3",
+      "bytes": 46918
+    },
+    {
+      "sourceRel": "kenyan_curriculum_config.js",
+      "releaseRel": "public/kenyan_curriculum_config.js",
+      "sha256": "05aa39a058ba6ff73ee466577a078a2dfb5c313c0bd3f0d9db582bf00d3278cd",
+      "bytes": 36152
+    },
+    {
+      "sourceRel": "assessment_engine.js",
+      "releaseRel": "public/assessment_engine.js",
+      "sha256": "7c7aee88f2068c61355b2d08b0d216259a8d0005165ac13443eee286afb8152f",
+      "bytes": 32742
+    },
+    {
+      "sourceRel": "assignments_data.js",
+      "releaseRel": "public/assignments_data.js",
+      "sha256": "9770926369c0105e61c2505aa61f44457926a854a302b4d71a0a372d000f458b",
+      "bytes": 37798
+    },
+    {
+      "sourceRel": "children_interactive_ui.js",
+      "releaseRel": "public/children_interactive_ui.js",
+      "sha256": "7bd4482c0e79601a39079952a7f71d691d946462550329e3eb6727ed4e85777b",
+      "bytes": 74049
+    },
+    {
+      "sourceRel": "children_primary_experience.js",
+      "releaseRel": "public/children_primary_experience.js",
+      "sha256": "6bd976a15d5727a5b2c0d2402caf1731b8ec047754340b838f3b82c1f13533d6",
+      "bytes": 129944
+    },
+    {
+      "sourceRel": "primary_illustrations.js",
+      "releaseRel": "public/primary_illustrations.js",
+      "sha256": "310dc09d2ffa4ef6c235699e08fe0e41af87e7aa9715b35bf2c195cd7042c7d7",
+      "bytes": 75203
+    },
+    {
+      "sourceRel": "primary_animations.js",
+      "releaseRel": "public/primary_animations.js",
+      "sha256": "67179c2e580177e674f15cf93fa5db7a3aa0c4535c5d8c4f8d6673cdbce523a8",
+      "bytes": 10179
+    },
+    {
+      "sourceRel": "primary_sound_fx.js",
+      "releaseRel": "public/primary_sound_fx.js",
+      "sha256": "df7cf87fa2f539674ad9d4a26b4d9e2884352d5c207cd2825ba18d1ceb74569e",
+      "bytes": 17779
+    },
+    {
+      "sourceRel": "primary_session_player.js",
+      "releaseRel": "public/primary_session_player.js",
+      "sha256": "953e161e571642b375eec2e67df0515bf11607119eb47b32cd7df4dc5d8bd121",
+      "bytes": 168529
+    },
+    {
+      "sourceRel": "curriculum_data.js",
+      "releaseRel": "public/curriculum_data.js",
+      "sha256": "a81cc96863269853884cb36d31d52698b20c7b194ee696925b207c0508f4ebda",
+      "bytes": 160121
+    },
+    {
+      "sourceRel": "email_verification_modal.js",
+      "releaseRel": "public/email_verification_modal.js",
+      "sha256": "2d63f13f05048eea511092a4be6706c0771341329e21350a6321fa54e6576fab",
+      "bytes": 23448
+    },
+    {
+      "sourceRel": "age_experience_engine.js",
+      "releaseRel": "public/age_experience_engine.js",
+      "sha256": "f83271cbf0187e0dd34e6d222b83e8faf594151f15165f1b2003676622806ae6",
+      "bytes": 30758
+    },
+    {
+      "sourceRel": "grade_homework_engine.js",
+      "releaseRel": "public/grade_homework_engine.js",
+      "sha256": "258d00ecf6b31e0b9a400bdd0e2a277df755b3e69e13bc2304f0841ad3f3bf19",
+      "bytes": 46020
+    },
+    {
+      "sourceRel": "lucide.min.js",
+      "releaseRel": "public/lucide.min.js",
+      "sha256": "417e28eaae93a7c79e97d438d02037a3e8e3efa57110206ec2a2211e99ff5f6a",
+      "bytes": 677835
+    },
+    {
+      "sourceRel": "progression_engine.js",
+      "releaseRel": "public/progression_engine.js",
+      "sha256": "8b6cd76b3c48263328ab3c286d003c182d7416149fffc4240cbd8f9ef123d49a",
+      "bytes": 64469
+    },
+    {
+      "sourceRel": "questions_bank.js",
+      "releaseRel": "public/questions_bank.js",
+      "sha256": "089f9eb0adfb2f902fc0ac87ed784b11ecca78d57f70067f9808254cb6c7b5de",
+      "bytes": 268868
+    },
+    {
+      "sourceRel": "myro_privacy_safeguarding_ui.js",
+      "releaseRel": "public/myro_privacy_safeguarding_ui.js",
+      "sha256": "e9b27b92c9566d90df338713193191bf432c1edf80fce3e938093e2765270c5b",
+      "bytes": 13121
+    },
+    {
+      "sourceRel": "assets/css/myro-design-system.css",
+      "releaseRel": "public/assets/css/myro-design-system.css",
+      "sha256": "1fb4bbc2c5ddd4ca6e704bec27bf4124213eedb16d428cc3a8372793707b91aa",
+      "bytes": 9248
+    },
+    {
+      "sourceRel": "assets/flame.png",
+      "releaseRel": "public/assets/flame.png",
+      "sha256": "75a491374b527d2549411cc55451183cc3e55277bd08a801a97cf34c52511745",
+      "bytes": 81883
+    },
+    {
+      "sourceRel": "assets/flame_icon.png",
+      "releaseRel": "public/assets/flame_icon.png",
+      "sha256": "998dcda56c382066ee16062cd0410bdeffbe91ace58dbbf8f03c2b2fdf76335c",
+      "bytes": 74356
+    },
+    {
+      "sourceRel": "assets/images/classroom_computer_lab.png",
+      "releaseRel": "public/assets/images/classroom_computer_lab.png",
+      "sha256": "b9531bce0dd447be01f6e070b5d724443dd09201f86e884ada9af7066ac1888c",
+      "bytes": 253494
+    },
+    {
+      "sourceRel": "assets/images/classroom_science_experiment.png",
+      "releaseRel": "public/assets/images/classroom_science_experiment.png",
+      "sha256": "b69517e755f7c546a4f7123329847ee3fc1bf2a130bed467c03e962431860e25",
+      "bytes": 1220593
+    },
+    {
+      "sourceRel": "assets/images/community_learning_agriculture.jpg",
+      "releaseRel": "public/assets/images/community_learning_agriculture.jpg",
+      "sha256": "217999a4797210447293a3d1762eacf49cbc0b1779eb92aef4e40b16cf85026d",
+      "bytes": 175635
+    },
+    {
+      "sourceRel": "assets/images/education/kenya-community-education.jpg",
+      "releaseRel": "public/assets/images/education/kenya-community-education.jpg",
+      "sha256": "217999a4797210447293a3d1762eacf49cbc0b1779eb92aef4e40b16cf85026d",
+      "bytes": 175635
+    },
+    {
+      "sourceRel": "assets/images/education/kenya-computer-classroom.png",
+      "releaseRel": "public/assets/images/education/kenya-computer-classroom.png",
+      "sha256": "b9531bce0dd447be01f6e070b5d724443dd09201f86e884ada9af7066ac1888c",
+      "bytes": 253494
+    },
+    {
+      "sourceRel": "assets/images/education/kenya-hero-student.jpg",
+      "releaseRel": "public/assets/images/education/kenya-hero-student.jpg",
+      "sha256": "54fb86706103ae229a2166976a86028d1df2e62f68174dc01d183fafa3a4dc81",
+      "bytes": 93380
+    },
+    {
+      "sourceRel": "assets/images/education/kenya-science-classroom.jpg",
+      "releaseRel": "public/assets/images/education/kenya-science-classroom.jpg",
+      "sha256": "371d3d665ddb3e46b091c83c48df1be39f1dd24cc816e7e76c30e7ec8beac7d5",
+      "bytes": 82314
+    },
+    {
+      "sourceRel": "assets/images/education/kenya-science-classroom.png",
+      "releaseRel": "public/assets/images/education/kenya-science-classroom.png",
+      "sha256": "b69517e755f7c546a4f7123329847ee3fc1bf2a130bed467c03e962431860e25",
+      "bytes": 1220593
+    },
+    {
+      "sourceRel": "assets/images/hero_science_student_kenya.jpg",
+      "releaseRel": "public/assets/images/hero_science_student_kenya.jpg",
+      "sha256": "54fb86706103ae229a2166976a86028d1df2e62f68174dc01d183fafa3a4dc81",
+      "bytes": 93380
+    },
+    {
+      "sourceRel": "assets/images/hero_student_science.png",
+      "releaseRel": "public/assets/images/hero_student_science.png",
+      "sha256": "c83109567cbc7be1c731981ca9012ddb14df122475b52f1c3e83b040d83b67ce",
+      "bytes": 291697
+    },
+    {
+      "sourceRel": "assets/images/science_classroom_practical.png",
+      "releaseRel": "public/assets/images/science_classroom_practical.png",
+      "sha256": "b69517e755f7c546a4f7123329847ee3fc1bf2a130bed467c03e962431860e25",
+      "bytes": 1220593
+    },
+    {
+      "sourceRel": "assets/images/students_kenya_community.png",
+      "releaseRel": "public/assets/images/students_kenya_community.png",
+      "sha256": "217999a4797210447293a3d1762eacf49cbc0b1779eb92aef4e40b16cf85026d",
+      "bytes": 175635
+    },
+    {
+      "sourceRel": "assets/images/torch-grab-favicon.png",
+      "releaseRel": "public/assets/images/torch-grab-favicon.png",
+      "sha256": "6b08ebfa3723a30d7658598107354259c9215d1d9a28504adee2740299cf08e5",
+      "bytes": 14349
+    },
+    {
+      "sourceRel": "assets/images/torch-grab-symbol.png",
+      "releaseRel": "public/assets/images/torch-grab-symbol.png",
+      "sha256": "724fb2e9caba175569b6339afeb54e00ecbaf14d1841a8d8519c3bf4b929e1d8",
+      "bytes": 144576
+    },
+    {
+      "sourceRel": "assets/js/academic-management-ui.js",
+      "releaseRel": "public/assets/js/academic-management-ui.js",
+      "sha256": "3d34ac5d3102e6a0940919a39c60e3ac12473646169f52c70d7628310d9aa8e1",
+      "bytes": 126936
+    },
+    {
+      "sourceRel": "assets/js/api-client.js",
+      "releaseRel": "public/assets/js/api-client.js",
+      "sha256": "97904a6acbe2dd672556e8c8dec497f53252f8b6a1f350ac76a2cade6f6171c8",
+      "bytes": 14392
+    },
+    {
+      "sourceRel": "assets/js/brand-config.js",
+      "releaseRel": "public/assets/js/brand-config.js",
+      "sha256": "cf0ab436e0f7733a64e0e98775f625d9fcb9a9d86bc70022c1a3ff415d2a0dad",
+      "bytes": 687
+    },
+    {
+      "sourceRel": "assets/js/owner-payments-ui.js",
+      "releaseRel": "public/assets/js/owner-payments-ui.js",
+      "sha256": "c12b7596df6be829738f6ae8e512bc565ad04c0e320eb50210b5986d0cb820c6",
+      "bytes": 13725
+    },
+    {
+      "sourceRel": "assets/js/school-admin-ops-ui.js",
+      "releaseRel": "public/assets/js/school-admin-ops-ui.js",
+      "sha256": "bc63a183aa2d5e4c22c771b0193f1198d4e8058ecfa70bda29f25f11dd57f5ad",
+      "bytes": 57886
+    },
+    {
+      "sourceRel": "assets/js/school-payment-ui.js",
+      "releaseRel": "public/assets/js/school-payment-ui.js",
+      "sha256": "761e29ec8c0638943ac090e7d32661ed0c91206d49a176017c1dc7ca7cbb34ea",
+      "bytes": 35211
+    },
+    {
+      "sourceRel": "assets/js/super-admin-ui.js",
+      "releaseRel": "public/assets/js/super-admin-ui.js",
+      "sha256": "658a7bf42b5932fd691b3f68cd293c29667125675c883d4eb0937eebd1720bb6",
+      "bytes": 87697
+    },
+    {
+      "sourceRel": "assets/js/teacher-tools-ui.js",
+      "releaseRel": "public/assets/js/teacher-tools-ui.js",
+      "sha256": "76ebb318722add6100a68ad9e4d8cb6c339b4d4737fea58d7ebcb26808f0dfe2",
+      "bytes": 73835
+    },
+    {
+      "sourceRel": "assets/lightning.png",
+      "releaseRel": "public/assets/lightning.png",
+      "sha256": "3a74482513c62aaa43dd1cfc797330ea2a3f062e9fd2679ec2ba13f100c91db0",
+      "bytes": 117979
+    },
+    {
+      "sourceRel": "assets/lightning_clean.png",
+      "releaseRel": "public/assets/lightning_clean.png",
+      "sha256": "c731ac4e23c719191c82ab5729a36fb91cb0dbf55af7fb3943c7f97801c3cc3c",
+      "bytes": 106754
+    },
+    {
+      "sourceRel": "assets/lucide.min.js",
+      "releaseRel": "public/assets/lucide.min.js",
+      "sha256": "417e28eaae93a7c79e97d438d02037a3e8e3efa57110206ec2a2211e99ff5f6a",
+      "bytes": 677835
+    },
+    {
+      "sourceRel": "assets/xp_icon.png",
+      "releaseRel": "public/assets/xp_icon.png",
+      "sha256": "8457d18f301028e360f4ee273321abc2abbe316e54856fa326b611a4b706a7dd",
+      "bytes": 93793
+    },
+    {
+      "sourceRel": "favicon.ico",
+      "releaseRel": "public/favicon.ico",
+      "sha256": "84a4205da6fcb77245a4eb11145b649eae844d29027a402e6e77f95c498a8668",
+      "bytes": 6716
+    },
+    {
+      "sourceRel": "_redirects",
+      "releaseRel": "public/_redirects",
+      "sha256": "07896dda91da478b61f8a6b6505d1aca0ecac1a0da33b68c756f35aa4d61bfdf",
+      "bytes": 2201
+    }
+  ]
+}

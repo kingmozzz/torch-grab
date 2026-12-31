@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "privateTestingPreviewEnabled": false,
+  "source": "default_production",
+  "allowedHostSuffixes": [
+    ".netlify.app",
+    ".netlify.live"
+  ],
+  "strictlyForbiddenPublicDomains": [
+    "myro.education",
+    "www.myro.education",
+    "app.myro.education"
+  ],
+  "overrideInstructions": "Set MYRO_PRIVATE_TESTING_MODE=false or MYRO_PUBLIC_PRODUCTION=true in Netlify Dashboard Environment Variables to switch immediately to mandatory email verification."
+}

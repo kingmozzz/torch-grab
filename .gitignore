@@ -1,0 +1,46 @@
+# ==============================================================================
+# MYRO EDUCATION PLATFORM — GIT IGNORE CONFIGURATION
+# Protects secrets, private databases, backups, and owner records
+# ==============================================================================
+
+# 1. Environment Secrets & Credentials
+.env
+.env.*
+!.env.example
+.owner_backup_key
+*.enc
+
+# 2. Private Local Databases, Backups, Logs & Owner Records
+data/
+backups/
+logs/
+Myro-Owner-Records/
+secret_scan_results.json
+
+# 3. Dependencies & Deployment Bundles
+node_modules/
+.netlify/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 4. Administrative Credential Scripts
+set_owner_password.js
+update_all_passwords_to_kingmo.js
+
+# 5. Root Test Screenshots & Logs (preserves assets/images/)
+/*.png
+/*.jpg
+*.log
+test_fails.txt
+test_output.txt
+
+# 6. Operating System & Temporary Files
+scratch/
+.temp-chrome*
+*.tmp
+.DS_Store
+Thumbs.db
+.tmp_audit_chrome_*/
+.tmp_*/

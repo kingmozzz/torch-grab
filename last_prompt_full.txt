@@ -1,0 +1,948 @@
+<USER_REQUEST>
+# MYRO — COMPLETE PLATFORM UPGRADE, SYSTEM AUDIT & EDUCATION MANAGEMENT REDESIGN
+
+## 1. Your Mission
+
+Upgrade the existing Myro education platform into a polished, professional, fully functional learning and school-management system designed for Kenya, with the long-term vision of expanding across Africa.
+
+This is an improvement of the existing project, not a request to create an unrelated website from scratch.
+
+Before making any changes, inspect the entire existing project, including its pages, components, routing, database, authentication, state management, APIs, and current functionality. Understand how everything connects before modifying it.
+
+Preserve existing working features wherever possible. Improve weak areas, repair broken functionality, remove unnecessary elements, and build missing systems properly.
+
+The finished product should feel like a professionally developed education technology platform used by real schools. It must not look AI-generated, like a generic template, or like a rushed prototype.
+
+**The most important requirements are functionality, reliability, visual quality, security, and a clear user experience.**
+
+Do not simply redesign the appearance while leaving buttons, forms, assignments, logins, or data tracking non-functional.
+
+---
+
+## 2. Myro Branding and Visual Identity
+
+Use the new Myro logo supplied with this prompt as the official logo throughout the entire platform.
+
+### Logo improvements
+
+- Replace outdated logo versions across all pages, dashboards, login screens, navigation bars, and footers.
+- Use the supplied logo consistently and preserve its proportions.
+- Do not stretch, distort, crop, or recreate the logo unnecessarily.
+- Remove the unattractive white box or mismatched background currently surrounding the logo in the main website navigation.
+- Display the logo at a suitable size so the symbol and Myro wordmark are immediately recognisable.
+- Use a transparent logo asset where available. If the supplied asset has a white background, use a properly prepared transparent version only if the background can be removed cleanly without damaging the artwork.
+- Make sure the logo works against both light and dark backgrounds.
+
+### Design direction
+
+Use a consistent design system built around:
+
+- Deep navy for navigation, typography, and important structural elements.
+- Myro teal for primary actions, active states, and important highlights.
+- White and subtle neutral backgrounds.
+- Carefully chosen supporting colours for information states, charts, and alerts.
+
+Use professional typography, consistent spacing, appropriate border radii, subtle shadows, clean tables, and clear visual hierarchy.
+
+Avoid excessive gradients, neon colours, glassmorphism, oversized decorative graphics, unnecessary emojis, generic AI illustrations, and excessive rounded cards.
+
+The platform should feel trustworthy, modern, and educational rather than childish or excessively gamified.
+
+Design primarily for desktop and laptop users, while ensuring that all essential functionality works on tablets and mobile devices.
+
+---
+
+## 3. Fix and Simplify the Teacher and Admin Interfaces
+
+Audit the current teacher and headteacher interfaces carefully.
+
+Remove unnecessary identity labels and technical-looking information that does not help users perform their work.
+
+For example, remove:
+
+- “TSC Verified Educator”
+- “TSC #741920 • Role Protected”
+- Unnecessary verification banners and decorative credential panels.
+- “KNEC Center: 20401089” and similar identifiers from the admin interface unless a legitimate, verified school workflow specifically requires them.
+- Demo information that looks like real institutional verification.
+- Repeated labels, unnecessary badges, and cluttered navigation elements.
+
+Do not replace these with other unnecessary technical labels.
+
+Keep useful information such as the user's name, school, role, assigned classes, and relevant notifications.
+
+### Improve the teacher navigation
+
+Organise the teacher portal into a clear structure with separate pages or views:
+
+1. Overview
+2. My Classes
+3. Students
+4. Homework
+5. Assignment Builder
+6. Quizzes and Assessments
+7. Marking and Feedback
+8. Progress Analytics
+9. Subjects and Curriculum
+10. Reports and Exports
+11. Notifications
+12. Account Settings
+
+Only include additional sections when they provide genuine value.
+
+Every navigation item must lead to the correct page. Active navigation states, browser history, back navigation, loading states, and page transitions must work consistently.
+
+Avoid cramming every feature into one dashboard.
+
+---
+
+## 4. Separate Teacher and Headteacher/Admin Authentication
+
+The classroom teacher and headteacher must have completely separate working environments.
+
+They must not share a dashboard simply with different colours or labels.
+
+### Staff portal selection
+
+When someone selects “Staff Portals” on the public website, display a clean portal-selection screen with two straightforward options:
+
+**Classroom Teacher**
+- A short description explaining that teachers can manage classes, set homework, review submissions, mark work, and track student progress.
+- A clear button labelled “Continue as Teacher”.
+
+**Headteacher / School Admin**
+- A short description explaining that school leaders can manage teachers, classes, assignments, school-wide performance, and reports.
+- A clear button labelled “Continue as Headteacher” or “Continue as School Admin”.
+
+Keep these cards visually balanced and professional. Do not include unnecessary staff numbers, verification claims, demo credentials, or excessive explanatory text.
+
+### Important login behaviour
+
+Selecting either option must NOT automatically log the user in.
+
+Instead:
+
+1. The user selects their intended portal.
+2. Myro opens the appropriate login page.
+3. The login page uses the same professional visual identity and background style as the existing student login page.
+4. The user enters their own username or email and password.
+5. The system authenticates the account.
+6. The backend verifies the account's assigned role and school membership.
+7. The user is redirected to the correct dashboard only after successful authentication.
+
+Selecting the teacher option must not grant teacher access to an admin account, or vice versa.
+
+Users must not gain permissions simply by changing a URL, modifying browser state, or selecting a different portal.
+
+If an authenticated user attempts to open an unauthorised page, block access and redirect them appropriately.
+
+Provide functional sign-out, session expiry, protected routes, and a secure password-reset flow.
+
+Never display real passwords or expose passwords in source code.
+
+---
+
+## 5. Build a Proper Classroom Teacher Dashboard
+
+The teacher dashboard should be a practical workspace for managing everyday teaching.
+
+### Overview page
+
+Display relevant information derived from actual platform data:
+
+- Assigned classes.
+- Number of students.
+- Active assignments.
+- Upcoming deadlines.
+- Homework completion rates.
+- Pending submissions.
+- Work awaiting marking.
+- Recent student activity.
+- Class performance trends.
+- Students who may need additional academic support.
+
+Use clear charts and compact summaries where useful.
+
+Every number must be calculated from real records in the database. Do not hardcode statistics such as student totals, completion rates, or assessment averages.
+
+If a teacher has no classes or assignments yet, show a helpful empty state explaining how to get started.
+
+If demo data is available, label it clearly as demonstration data.
+
+### My Classes
+
+Allow teachers to:
+
+- View their assigned classes.
+- Open an individual class.
+- See enrolled students.
+- View the subjects they teach.
+- View class-specific assignments.
+- Review completion and performance.
+- Access individual student profiles.
+- Create class-specific homework and assessments.
+
+Teachers must only be able to access classes they are authorised to teach.
+
+### Student management
+
+Teachers should be able to:
+
+- View a list of their students.
+- Search and filter students.
+- Open individual student profiles.
+- View assignments assigned to each student.
+- Review submitted work.
+- Check grades and teacher feedback.
+- Review learning progress over time.
+- Identify outstanding or overdue assignments.
+- Add an authorised existing student to a class.
+- Invite or enrol a new student through an appropriate school-approved process.
+
+When a teacher adds an existing student to a class, the student must become linked to that class in the database.
+
+The teacher should then be able to assign work to that student immediately, subject to their permissions.
+
+Do not create duplicate student accounts when the student already exists.
+
+Student enrolment must use a secure process with appropriate school permissions and a reliable way to identify the correct account.
+
+Where student accounts require approval or acceptance, display the enrolment status clearly.
+
+---
+
+## 6. Rebuild the Homework Assignment Workflow
+
+Homework is one of the most important features of Myro. Make it a complete, reliable workflow rather than a decorative assignment form.
+
+### Assignment creation
+
+Create a professional, multi-step assignment builder.
+
+**Step 1 — Choose the class and recipients**
+- Select a class the teacher is authorised to teach.
+- Select all students or specific students within that class.
+- Show the number of selected students.
+- Validate that the selected recipients are eligible to receive the assignment.
+
+**Step 2 — Enter assignment details**
+- Assignment title.
+- Clear instructions.
+- Subject.
+- Curriculum or learning area.
+- Topic.
+- Relevant year or grade.
+- Optional learning objectives.
+- Estimated completion time.
+- Supporting resources or permitted attachments.
+
+**Step 3 — Choose the work type**
+
+Support multiple assignment formats, including:
+
+- Multiple-choice questions.
+- Short-answer questions.
+- Written responses.
+- Longer structured responses.
+- True-or-false questions.
+- Matching questions.
+- Fill-in-the-gap questions.
+- Numerical answers.
+- Multi-part questions.
+- File or image submissions where supported.
+- Mixed-format assignments.
+
+Provide a question editor suitable for each type rather than using one generic text box for everything.
+
+**Step 4 — Set availability and deadlines**
+
+Allow teachers to set:
+
+- Publication date and time.
+- Start date, if the assignment should not immediately become available.
+- Due date and time.
+- Time zone, using the school's configured time zone.
+- Optional late-submission rules.
+- Optional attempt limits.
+- Whether students can revise and resubmit their work.
+
+Validate all dates. Prevent invalid date ranges and clearly explain any errors.
+
+**Step 5 — Configure marking**
+
+Allow the teacher to choose:
+
+- Maximum marks.
+- Mark allocation per question.
+- Correct answers for automatically marked questions.
+- A marking rubric for written answers.
+- Whether students see feedback immediately or after release.
+- Whether marks and feedback are released together or separately.
+
+**Step 6 — Preview and publish**
+
+Provide a complete preview of the student experience before publication.
+
+The teacher should be able to save a draft, edit it, schedule it where supported, publish it, and confirm the intended recipients.
+
+Show a clear success state only after the assignment and its recipient records have been saved successfully.
+
+### After publication
+
+When the teacher publishes an assignment:
+
+1. Save the assignment to persistent storage.
+2. Create the correct assignment-recipient records.
+3. Make it visible in each intended student's account.
+4. Record the publication and deadline.
+5. Generate an appropriate in-app notification.
+6. Update the teacher's assignment dashboard.
+7. Track submissions and completion status.
+
+Do not merely display a success message without actually saving and distributing the work.
+
+### Assignment management
+
+Teachers must be able to:
+
+- View all assignments.
+- Filter by class, subject, status, and deadline.
+- Open an assignment.
+- See who has received it.
+- Track who has started, submitted, or missed it.
+- Edit drafts.
+- Edit published assignments safely.
+- Close or archive assignments.
+- Extend deadlines where permitted.
+- Review late submissions.
+- Export relevant results.
+
+If an edit affects an assignment that students have already started, handle it carefully so submitted work and existing records are not silently lost.
+
+---
+
+## 7. Complete the Student Submission Workflow
+
+Connect teacher assignments to the existing student platform.
+
+A student should be able to:
+
+1. Log in to their own account.
+2. Open their assignments page.
+3. See available, upcoming, completed, and overdue work.
+4. Open an assignment.
+5. Read its instructions.
+6. Answer questions or prepare their work.
+7. Save progress where appropriate.
+8. Submit their completed work.
+9. Receive a clear submission confirmation.
+10. See their submission status.
+11. View marks and teacher feedback when released.
+12. Resubmit when the teacher's settings permit it.
+
+Support submission timestamps and a reliable record of which version was submitted.
+
+Prevent accidental duplicate submissions from creating duplicate records. Handle retries safely when the network is interrupted.
+
+Teachers should immediately be able to see new submissions in their portal, with appropriate loading and error states.
+
+If a student submits work late, record that status accurately.
+
+Do not allow students to modify a locked submission unless resubmission is permitted.
+
+Ensure that students can only access their own work and assignments intended for them.
+
+---
+
+## 8. Improve Quizzes and Assessments
+
+Build a proper assessment system that supports practice, homework quizzes, and formal teacher-created assessments.
+
+### Quiz creation
+
+Teachers should be able to:
+
+- Select a class or individual recipients.
+- Select a subject, topic, and learning objectives.
+- Create questions manually.
+- Choose from available question banks.
+- Reuse existing questions where permitted.
+- Assign marks to individual questions.
+- Set a time limit when appropriate.
+- Set availability and deadlines.
+- Configure the number of attempts.
+- Choose whether questions are shuffled.
+- Choose whether answer options are shuffled.
+- Decide when correct answers and explanations are revealed.
+- Preview the quiz before publishing.
+
+Support multiple-choice, true-or-false, numerical, matching, fill-in-the-gap, and written-response questions where appropriate.
+
+### Student quiz experience
+
+Provide a focused interface with:
+
+- Clear instructions.
+- A visible question number.
+- Progress through the quiz.
+- A way to move between permitted questions.
+- Autosaving where technically supported.
+- A visible timer for timed assessments.
+- Clear validation for unanswered questions.
+- A confirmation step before final submission.
+
+Do not unnecessarily force students to restart after a temporary network interruption.
+
+### Marking and results
+
+Automatically mark objective questions using the teacher's configured answers.
+
+Written responses should be sent to the teacher's marking queue unless a clearly configured and appropriate marking workflow is available.
+
+Calculate scores accurately, prevent duplicate attempts from inflating results, and preserve previous attempts according to the assessment rules.
+
+Teachers must be able to review answers, award marks, add feedback, and release results.
+
+Record each attempt separately and maintain accurate timestamps.
+
+Do not fabricate assessment scores or report an assessment as completed if it has not been submitted.
+
+---
+
+## 9. Marking, Feedback and Student Progress
+
+Create a dedicated marking workspace.
+
+Teachers should be able to:
+
+- Filter submissions by class, assignment, subject, and status.
+- Open a student's submitted answers.
+- Read written responses and view permitted attachments.
+- Award marks.
+- Apply a marking rubric.
+- Add question-level feedback.
+- Add overall feedback.
+- Save marking as a draft.
+- Return work to students.
+- Release grades and feedback when appropriate.
+
+Validate that awarded marks cannot exceed the permitted maximum.
+
+### Progress analytics
+
+Track meaningful educational activity, including:
+
+- Assignment completion.
+- Quiz attempts.
+- Scores and averages.
+- Subject-level performance.
+- Improvement over time.
+- Outstanding work.
+- Submission punctuality.
+- Relevant learning activity.
+
+Provide filters by date, subject, class, assignment, and student.
+
+Use understandable charts and tables rather than excessive dashboard widgets.
+
+Where data is insufficient, show that clearly instead of presenting misleading statistics.
+
+Keep practice scores, formally marked assessments, and unmarked work distinguishable.
+
+Teachers should be able to open an individual student's progress report directly from the analytics interface.
+
+---
+
+## 10. Build a Separate Headteacher / School Admin System
+
+The headteacher or school administrator is responsible for school-level oversight, not everyday classroom teaching.
+
+Give the admin portal a distinct structure, appropriate permissions, and a different dashboard from the teacher portal.
+
+### Admin navigation
+
+Include:
+
+1. School Overview
+2. Teachers and Staff
+3. Students and Enrolment
+4. Classes and Subjects
+5. Homework and Assessments
+6. School Performance
+7. Reports and Exports
+8. Notifications
+9. School Settings
+10. Account and Security
+
+Only show features the authenticated administrator is authorised to use.
+
+### School overview
+
+Show accurate school-wide information, including:
+
+- Total enrolled students.
+- Active teachers.
+- Active classes.
+- Assignments published.
+- Submission and completion rates.
+- Assessment performance.
+- Outstanding marking.
+- Class-level comparisons.
+- Relevant academic trends.
+
+All figures must come from the underlying data and reflect the selected reporting period.
+
+### Teacher management
+
+Authorised administrators should be able to:
+
+- View teachers assigned to the school.
+- Create teacher invitations or accounts.
+- Assign teachers to classes and subjects.
+- Update authorised staff details.
+- Review class assignments and teaching activity.
+- Review the homework and assessments teachers have published.
+- Monitor marking completion.
+- View school-level performance reports.
+- Deactivate or suspend accounts according to authorised procedures.
+
+Provide confirmation steps for consequential actions.
+
+Never allow an admin to access another school's records without an explicit, legitimate platform-level permission.
+
+### School oversight
+
+Administrators should be able to review:
+
+- Assignments published by teachers.
+- Their target classes and students.
+- Due dates.
+- Completion rates.
+- Submission volumes.
+- Marking status.
+- Class performance.
+- School-wide academic patterns.
+
+Make it possible to open an assignment and inspect its relevant details without unnecessarily duplicating the teacher's entire workspace.
+
+### School configuration
+
+Allow authorised administrators to manage the school's name, academic year or term, grade structure, class organisation, subjects, and relevant platform settings.
+
+Do not expose sensitive school configuration controls to ordinary teachers.
+
+Avoid displaying fabricated verification numbers or unnecessary technical identifiers.
+
+---
+
+## 11. Account Linking, Roles and Permissions
+
+Design the underlying data relationships properly.
+
+At minimum, the system should support:
+
+- Schools.
+- User accounts.
+- User roles.
+- School memberships.
+- Teacher profiles.
+- Student profiles.
+- Classes.
+- Class enrolments.
+- Teacher-to-class and teacher-to-subject assignments.
+- Subjects and learning objectives.
+- Assignments.
+- Assignment recipients.
+- Questions.
+- Student submissions.
+- Submission answers.
+- Assessment attempts.
+- Marks and feedback.
+- Notifications.
+- Progress records.
+- Audit events.
+
+Use the appropriate relationships, constraints, and unique identifiers for the existing architecture.
+
+A student must belong to the correct school and class. A teacher must be linked to the classes they are authorised to teach. An administrator must have the appropriate school-level permissions.
+
+Support students who legitimately belong to more than one class without duplicating their account.
+
+Avoid keeping the same academic information in multiple independent places where it can become inconsistent.
+
+Use database transactions where multiple related records must be created or updated together.
+
+Validate relationships on the server, not only in the browser.
+
+If the project already has a database and authentication system, improve the existing implementation instead of introducing a conflicting second system.
+
+---
+
+## 12. Secure Authentication and Data Protection
+
+Myro will handle student information and educational records, so security must be built into the actual implementation.
+
+Implement or verify:
+
+- Server-side authentication.
+- Secure password hashing through a reputable authentication provider or established library.
+- Role-based and school-scoped access control.
+- Server-side permission checks for every sensitive operation.
+- Protected routes.
+- Secure session handling.
+- Password reset and account recovery.
+- Appropriate rate limiting for authentication.
+- Input validation and safe error handling.
+- Protection against common web vulnerabilities.
+- Safe handling of file uploads.
+- Secure storage of API keys and other secrets.
+- Appropriate database access policies.
+- Audit logging for important administrative actions.
+- Account deactivation and access revocation.
+
+Never store passwords in plain text or expose secret credentials in client-side code.
+
+Do not rely on hiding a button to secure a privileged action.
+
+Do not expose one student's submissions, profile, marks, or personal details to another student.
+
+Teachers must only access data for their authorised students and classes. Administrators must only access data within their authorised school scope.
+
+Use synthetic demonstration data only. Never present fictional users or fabricated performance records as genuine school records.
+
+---
+
+## 13. Privacy Policy and Privacy Controls
+
+Review the current Privacy Policy and improve it substantially.
+
+Create a dedicated, professionally structured Privacy Policy page that is accessible from the website footer, registration screens, and other appropriate locations.
+
+The policy should explain, in clear language:
+
+1. Who operates Myro and how to contact the responsible organisation.
+2. What personal information is collected.
+3. What student account information is processed.
+4. How assignments, submissions, assessment results, and progress records are used.
+5. What information teachers and school administrators can access.
+6. How parent-linked accounts work, if that feature is enabled.
+7. How authentication, analytics, notifications, and technical logs are handled.
+8. Whether AI services process user-provided content.
+9. How third-party service providers may process information.
+10. How long different categories of data are retained.
+11. How account access, correction, deletion, and other applicable privacy requests are handled.
+12. How security incidents and complaints are addressed.
+13. How changes to the policy are communicated.
+14. The policy's effective date and revision history.
+
+Explain how Myro handles children's information, including the involvement of schools, parents or guardians where required, and applicable consent or authorisation requirements.
+
+Do not claim that Myro is legally compliant, certified, or approved unless that status has actually been established.
+
+The policy must reflect the real product architecture and actual data practices. Do not invent company addresses, legal registrations, privacy contacts, security certifications, or retention periods.
+
+Identify any unresolved legal or operational details as items that the business must confirm before launch.
+
+Design the policy page with a readable content width, proper headings, a clear contents section, accessible typography, and restrained styling. It should look like a genuine professional policy, not generic AI-generated filler.
+
+Review applicable Kenyan data protection requirements, including rules relevant to children's personal data, and prepare the platform for expansion into other African jurisdictions.
+
+Include appropriate privacy settings and workflows in the application where required. A policy page alone is not a substitute for actual privacy controls.
+
+---
+
+## 14. Improve the Public Website and Navigation
+
+Keep the existing Myro public website, but ensure its branding and functionality are consistent with the staff portals.
+
+Review the homepage, Why Myro, Learning Areas, Our Impact, Pricing, Student Login, Staff Portals, Trial Registration, and Privacy Policy pages.
+
+Ensure:
+
+- All links go to the correct destinations.
+- Buttons have working actions.
+- The supplied Myro logo displays correctly.
+- No images are broken.
+- Text remains readable against its background.
+- Layouts do not overflow or overlap.
+- Animations are smooth and consistent.
+- Navigation behaves properly when moving between pages.
+- Loading and error states are handled professionally.
+
+Do not remove working public-facing content without a clear reason.
+
+### Motion and transitions
+
+Use carefully timed, professional motion throughout the website.
+
+- Introduce sections with subtle fade-and-rise transitions.
+- Use restrained staggered entrances for related content.
+- Use subtle hover and focus feedback on buttons and navigation items.
+- Keep page transitions consistent.
+- Avoid making every individual text element animate independently.
+- Avoid exaggerated movement, excessive scaling, bouncing, and repeated animations.
+- Do not make the user wait for animations before interacting with the interface.
+- Avoid replaying entrance animations unnecessarily when navigating back or revisiting a section.
+- Respect reduced-motion accessibility preferences.
+
+The motion should feel deliberate, calm, and polished rather than fast, distracting, or artificial.
+
+---
+
+## 15. Pricing Page Improvements
+
+Update the pricing section to use the intended flexible subscription model.
+
+### School subscriptions
+
+Present school subscriptions as a flexible range of **$10–$100 per month**, with the final price based primarily on:
+
+- Number of enrolled students.
+- Expected usage and workload.
+- Required services and support.
+- The selected school plan.
+
+Smaller schools should be positioned toward the lower end of the range, with larger schools or schools requiring more services potentially paying more.
+
+Explain the pricing approach clearly without implying that every school receives the same package.
+
+Provide an enquiry or pricing-request workflow so schools can describe their requirements.
+
+Do not invent a fully operational payment integration or claim a school has subscribed when no real payment has occurred.
+
+### Individual subscriptions
+
+**Student — $3.80 per month**
+- Individual learner access to Myro's learning features.
+
+**Student + Parent — $5.40 per month**
+- Student learning access.
+- A securely linked parent or guardian account.
+- Relevant parental visibility and features, subject to the platform's actual capabilities and permissions.
+
+Ensure that parent accounts can only access the specific learner records they are authorised to view.
+
+Keep pricing, currency, billing frequency, trial terms, and included features consistent across the website.
+
+Do not introduce conflicting prices elsewhere in the platform.
+
+Clearly distinguish features that are available now from features that are planned but not yet implemented.
+
+---
+
+## 16. Notifications and Communication
+
+Implement a useful in-app notification system.
+
+Relevant events may include:
+
+- A teacher publishes an assignment.
+- An assignment deadline approaches.
+- A student submits work.
+- A teacher returns marked work.
+- Grades or feedback become available.
+- A teacher receives work requiring marking.
+- An administrator invites a staff member.
+- A class enrolment is completed.
+
+Notifications must be connected to real events and the correct recipient.
+
+Include read/unread status and suitable notification preferences.
+
+Do not generate fake notifications to make dashboards look active.
+
+If email or external messaging is not configured, keep those integrations clearly identified as unconfigured rather than pretending messages have been delivered.
+
+---
+
+## 17. Reports and Exports
+
+Provide useful reports for teachers and administrators.
+
+Teachers should be able to generate reports for their authorised classes and students.
+
+Administrators should be able to generate school-level reports across authorised classes and teachers.
+
+Include relevant fields such as:
+
+- Student or class identifier.
+- Subject.
+- Assignment.
+- Due date.
+- Submission status.
+- Marks where available.
+- Completion rates.
+- Reporting period.
+
+Provide suitable CSV export and print-friendly reports. Add spreadsheet or PDF export only where supported by the project.
+
+Exports must use actual database records, respect access permissions, and avoid including unnecessary sensitive information.
+
+Clearly distinguish missing marks from zero marks.
+
+Handle empty reports and large datasets gracefully.
+
+---
+
+## 18. Performance, Accessibility and Reliability
+
+Review the platform for common usability and technical problems.
+
+Ensure:
+
+- No broken images or missing assets.
+- No dead navigation links.
+- No duplicate submissions.
+- No incorrect student-to-class relationships.
+- No assignment visibility leaks.
+- No inaccurate completion calculations.
+- No invalid mark allocations.
+- No inaccessible controls.
+- No forms that silently fail.
+- No misleading success messages.
+- No persistent loading spinners.
+- No unhandled application errors.
+
+Use accessible labels, sensible keyboard navigation, visible focus indicators, appropriate contrast, and clear validation messages.
+
+Use efficient database queries and pagination where appropriate.
+
+Prevent repeated requests or clicks from creating duplicate records.
+
+Use loading, empty, success, and failure states consistently.
+
+Keep the interface responsive without sacrificing the desktop experience.
+
+---
+
+## 19. Full System Audit and Testing
+
+Do not stop when the website looks better. Test the actual workflows.
+
+Use automated tests where appropriate and manually verify the main user journeys.
+
+### Authentication tests
+
+- A teacher can log in with valid teacher credentials.
+- A school administrator can log in with valid administrator credentials.
+- Invalid credentials are rejected.
+- Selecting a portal does not automatically authenticate the user.
+- Teachers cannot access administrator-only pages.
+- Students cannot access teacher or administrator pages.
+- Logging out removes access to protected pages.
+- Password recovery follows a secure workflow.
+
+### Teacher workflow tests
+
+- A teacher can access their assigned classes.
+- A teacher can add or enrol an authorised student.
+- The student appears in the correct class.
+- The teacher can create and publish an assignment.
+- The correct students receive the assignment.
+- The assignment appears in the student account.
+- The student can submit the work.
+- The teacher can see the submission.
+- The teacher can mark it and return feedback.
+- The student's status and results update correctly.
+- Reports reflect the latest saved data.
+
+### Quiz tests
+
+- A teacher can create and publish a quiz.
+- Question types render correctly.
+- Answers are saved correctly.
+- Objective questions are marked accurately.
+- Written answers are routed to marking when required.
+- Timers and attempt limits work.
+- Duplicate submissions do not corrupt results.
+- Scores and feedback appear at the correct time.
+
+### Administrator workflow tests
+
+- An administrator can view authorised school records.
+- The administrator can invite or manage teachers.
+- Class and subject assignments update correctly.
+- School-wide statistics reflect real records.
+- Published assignments can be inspected.
+- Reports contain the correct information.
+- School data remains isolated from other schools.
+
+### Privacy and security tests
+
+- Students cannot read other students' private records.
+- Teachers cannot access unauthorised classes.
+- Administrators cannot access unauthorised schools.
+- Direct API requests cannot bypass role checks.
+- Invalid input is handled safely.
+- Sensitive information is not exposed in client-side code or logs.
+- File uploads follow the permitted file types and size limits.
+
+Fix discovered issues and rerun the affected tests. Do not merely list problems without attempting to resolve them.
+
+---
+
+## 20. Development Rules
+
+Follow these rules throughout implementation.
+
+1. Inspect the existing codebase before editing.
+2. Preserve working features and existing data.
+3. Reuse the project's established architecture where appropriate.
+4. Do not replace a working database or authentication system without a justified migration plan.
+5. Do not create fake backend functionality.
+6. Do not hardcode dashboard statistics that should be calculated from real records.
+7. Do not create decorative buttons that do nothing.
+8. Do not claim an email, notification, upload, payment, or database operation succeeded unless it actually did.
+9. Do not use browser storage as the only permanent database for a multi-user school platform.
+10. Do not expose secret API keys in frontend code.
+11. Do not seed fake users into production data.
+12. Use demo data only in a clearly separated development or demonstration environment.
+13. Add validation and useful error messages to every important form.
+14. Use database migrations carefully and preserve existing records.
+15. Keep the design consistent across the public website, teacher portal, admin portal, and student platform.
+16. Do not add unnecessary features that make the interface harder to understand.
+17. Do not sacrifice reliability for visual effects.
+18. Clearly identify external integrations that still require configuration.
+
+If a required backend, database, email provider, or authentication service has not been configured, implement the integration where possible and explain precisely what setup remains necessary. Do not simulate a successful production integration.
+
+---
+
+## 21. Final Acceptance Criteria
+
+The project is not complete until the following outcomes are achieved:
+
+- Myro's official logo is consistently displayed and properly sized.
+- The public website remains polished and functional.
+- Teacher and administrator authentication are separate and secure.
+- Selecting a staff portal opens the appropriate login page rather than automatically logging the user in.
+- The teacher portal is organised around real classroom workflows.
+- The admin portal is organised around school-level management.
+- Teachers can manage authorised classes and students.
+- Teachers can publish assignments with clear recipients and deadlines.
+- Students can receive, complete, and submit their assigned work.
+- Teachers can review submissions, award marks, and return feedback.
+- Quizzes support the intended question types and accurate scoring.
+- Student progress and school statistics reflect actual saved records.
+- Access permissions are enforced on the server.
+- The Privacy Policy reflects the real product and its data practices.
+- Pricing matches the agreed school and individual subscription model.
+- Broken images, dead buttons, major console errors, and broken routes are fixed.
+- Important workflows have been tested end to end.
+- Remaining configuration requirements are documented honestly.
+
+### Final instruction
+
+Work through the existing project systematically. Start with an audit, then fix the underlying architecture and data relationships, implement and verify the critical workflows, improve the design, and perform a final regression test.
+
+Prioritise the complete journey:
+
+**School creates accounts → teacher manages a class → teacher assigns work → student receives it → student completes and submits it → teacher marks it → student sees feedback → teacher and school administrator see accurate progress.**
+
+That journey must work reliably before optional enhancements are prioritised.
+
+The final result should feel like a coherent, production-oriented education platform built by an experienced development team, with a distinctive Myro identity, excellent usability, and no unnecessary complexity. If i dont like it i will tell you to redo
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-19T21:13:36-07:00.
+</ADDITIONAL_METADATA>

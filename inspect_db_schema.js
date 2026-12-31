@@ -1,0 +1,12 @@
+const fs = require('fs');
+const db = JSON.parse(fs.readFileSync('data/db.json', 'utf8'));
+console.log('Keys in db.json:', Object.keys(db));
+console.log('Users count:', Object.keys(db.users || {}).length);
+console.log('Profiles count:', Object.keys(db.profiles || {}).length);
+console.log('Sessions count:', Object.keys(db.sessions || {}).length);
+console.log('xpLedger count:', (db.xpLedger || []).length);
+console.log('auditLogs count:', (db.securityAuditLogs || []).length);
+console.log('webhookLogs count:', (db.webhookLogs || []).length);
+console.log('assignments count:', (db.assignments || []).length);
+console.log('classes count:', (db.classes || []).length);
+console.log('parentLinks count:', (db.parentLinks || []).length);

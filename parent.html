@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Torch Grab — Parent Progress Centre</title>
+  <link rel="icon" type="image/png" href="/assets/images/torch-grab-favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/images/torch-grab-favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #10243A;
+      --navy-800: #163352;
+      --navy-700: #1E446B;
+      --teal-600: #0D756F;
+      --teal-500: #128F88;
+      --teal-100: #E6F7F6;
+      --teal-50: #F0FDFA;
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --emerald-bg: #ECFDF5;
+      --emerald-text: #047857;
+      --emerald-border: #A7F3D0;
+      --amber-bg: #FFFBEB;
+      --amber-text: #B45309;
+      --amber-border: #FDE68A;
+      --rose-bg: #FFF1F2;
+      --rose-text: #BE123C;
+      --rose-border: #FECDD3;
+      --blue-bg: #EFF6FF;
+      --blue-text: #1D4ED8;
+      --blue-border: #BFDBFE;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      margin: 0;
+      color: var(--navy-900);
+    }
+
+    a { color: var(--teal-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--teal-500);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .brand-logo:hover { text-decoration: none; opacity: 0.95; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--teal-500), #0EA5A0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .portal-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(18, 143, 136, 0.22);
+      color: #99F6E4;
+      white-space: nowrap;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .child-switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 9px;
+      padding: 4px 10px;
+    }
+    .child-switcher-wrap label {
+      font-size: 0.75rem;
+      color: #CBD5E1;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .child-switcher-select {
+      background: transparent;
+      color: #FFFFFF;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      max-width: 190px;
+    }
+    .child-switcher-select option {
+      color: var(--navy-900);
+      background: #FFFFFF;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--teal-600);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--teal-500); }
+    .btn-navy {
+      background: var(--navy-900);
+      color: #FFFFFF;
+    }
+    .btn-navy:hover { background: var(--navy-800); }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy-900);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: #F1F5F9; }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+    .btn-danger-outline:hover { background: var(--rose-bg); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Sub-navigation Tabs */
+    .subnav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 59px;
+      z-index: 30;
+    }
+    .subnav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 11px 9px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .nav-tab:hover { color: #10243A; background: #F8FAFC; }
+    .nav-tab.active {
+      color: #0D756F !important;
+      background: #F0FDFA !important;
+      border-bottom-color: #0D756F !important;
+      font-weight: 800;
+    }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .hidden { display: none !important; }
+
+    /* Main Content Container */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Toast / Banner */
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      max-width: 380px;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 11px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 90;
+      display: none;
+    }
+    .toast-bar.show { display: block; }
+    .toast-bar.error { background: #9F1239; }
+    .toast-bar.success { background: #0F766E; }
+
+    /* Layout Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stack-16 { display: flex; flex-direction: column; gap: 16px; }
+    .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--navy-900); }
+    .card-subtitle { font-size: 0.83rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Hero Student Overview Banner */
+    .child-hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 65%, #134E4A 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .child-hero-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .child-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #99F6E4;
+      flex-shrink: 0;
+    }
+    .child-hero h1 { color: #FFFFFF; font-size: 1.35rem; margin-bottom: 4px; }
+    .child-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.83rem;
+      color: #CBD5E1;
+    }
+    .child-hero-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 13px;
+      text-align: left;
+    }
+    .hero-pill-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #99F6E4; font-weight: 700; }
+    .hero-pill-val { font-size: 0.96rem; font-weight: 700; color: #FFFFFF; }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin: 6px 0 3px;
+    }
+    .kpi-sub { font-size: 0.79rem; color: var(--text-muted); }
+
+    /* Status Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .pill-teal { background: var(--teal-50); color: var(--teal-600); border-color: #99F6E4; }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .pill-rose { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .pill-slate { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+
+    /* Progress Bars */
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal-600), var(--teal-500));
+      transition: width 0.25s ease;
+    }
+
+    /* Subject Card */
+    .subject-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .subject-card:hover {
+      border-color: var(--teal-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* List Rows */
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .list-item.unread {
+      background: var(--teal-50);
+      border-color: #99F6E4;
+    }
+    .item-main { min-width: 0; flex: 1 1 220px; }
+    .item-title { font-weight: 700; color: var(--navy-900); font-size: 0.93rem; }
+    .item-desc { font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px; }
+    .item-meta { font-size: 0.77rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+    .textarea { min-height: 92px; resize: vertical; }
+
+    /* Empty State */
+    .empty-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 26px 20px;
+      text-align: center;
+      background: #F8FAFC;
+      color: var(--text-muted);
+    }
+    .empty-box h3 { font-size: 0.98rem; color: var(--navy-900); margin-bottom: 6px; }
+    .empty-box p { margin: 0; font-size: 0.85rem; }
+
+    /* Guidance Cards */
+    .guidance-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal-600);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: #FFFFFF;
+    }
+    .guidance-card.high { border-left-color: #D97706; }
+    .guidance-card.positive { border-left-color: #059669; }
+    .guidance-rationale {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      padding: 6px 10px;
+      border-radius: 7px;
+      display: inline-block;
+    }
+
+    /* Toggle Switch Row */
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pref-row:last-child { border-bottom: none; }
+    .pref-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal-600);
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-close {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--navy-900);
+      flex-shrink: 0;
+    }
+
+    /* Table Wrapper */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.data-table th, table.data-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: #F8FAFC;
+    }
+
+    /* Responsive Breakpoints */
+    .brand-group { margin-right: auto; }
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .portal-tag { display: none; }
+      .child-switcher-select { max-width: 220px; }
+    }
+    @media (max-width: 767px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px 10px; }
+      .brand-group { order: 1; }
+      .topbar-controls { order: 2; flex-shrink: 0; gap: 6px; }
+      .child-switcher-wrap { order: 3; width: 100%; justify-content: space-between; padding: 6px 12px; }
+      .child-switcher-select { flex: 1 1 auto; max-width: none; width: 100%; }
+      .subnav { top: auto; position: static; }
+      .subnav-inner { padding: 8px 14px; gap: 6px; }
+      .main-wrap { padding: 14px 14px 48px; }
+      .grid-2, .grid-3, .filter-bar { grid-template-columns: minmax(0, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 13px; }
+      .kpi-value { font-size: 1.15rem; line-height: 1.25; }
+      .child-hero { padding: 16px; }
+      .child-hero h1 { font-size: 1.15rem; }
+    }
+    @media (max-width: 359px) {
+      .grid-4 { grid-template-columns: minmax(0, 1fr); }
+      .topbar-controls .btn { padding: 6px 9px; font-size: 0.76rem; }
+    }
+  </style>
+  <style id="myro-wcag-a11y">.myro-skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:99999;background:#0F766E;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}.myro-skip-link:focus{position:fixed;left:14px;top:14px;width:auto;height:auto;overflow:visible;outline:3px solid #F59E0B;outline-offset:2px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0D9488;outline-offset:2px}</style>
+  <style id="myro-tablet-touch-ux">html,body{max-width:100%;overflow-x:clip}.grid>*{min-width:0}button,a,input,select,textarea,[role="button"]{touch-action:manipulation}[id*="modal"],[class*="modal"],.modal-backdrop{overscroll-behavior:contain}[id*="modal"]>div,[class*="modal"]>div,.modal-card,.modal-content,.modal-box{max-height:calc(100dvh - 1.5rem)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}@media (max-width:640px){[id*="modal"]>div,[class*="modal"]>div,.modal-card,.modal-content,.modal-box{max-width:calc(100vw - 1.5rem)!important}}@media (max-width:960px){button:not(.myro-skip-link):not(.hidden),a:not(.myro-skip-link):not(.hidden),select,[role="button"],.btn,.btn-sm,.nav-tab{min-height:40px!important;min-width:40px}.child-switcher-select{min-height:42px!important;padding:6px 10px!important;font-size:16px!important}.topbar-inner{height:auto!important;padding:10px max(14px,env(safe-area-inset-left))!important}.subnav-inner{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;gap:6px!important;padding:8px 14px!important;scrollbar-width:none}.subnav-inner::-webkit-scrollbar{display:none}.nav-tab{flex-shrink:0!important;white-space:nowrap!important;border-radius:999px!important;border-bottom:none!important;padding:8px 12px!important;background:#F1F5F9!important;color:#334155!important}.nav-tab.active{background:#0D756F!important;color:#FFFFFF!important}input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{min-height:44px;font-size:16px}}</style>
+  <link rel="stylesheet" href="/assets/css/myro-design-system.css">
+  <script src="/assets/js/api-client.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="myro-skip-link">Skip to main content</a>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#overview" id="portal-brand-logo" class="brand-logo" aria-label="Torch Grab Parent Progress Centre Home">
+          <span style="display:inline-flex;align-items:center;justify-content:center;background:#ffffff;border-radius:9px;padding:3px 4px;box-shadow:0 2px 6px rgba(7,23,43,0.25);"><img src="/assets/images/torch-grab-symbol.png" alt="Torch Grab" style="height:26px;width:auto;display:block;object-fit:contain;"></span>
+          <span>Torch Grab</span>
+        </a>
+        <span class="portal-tag">Parent Progress Centre</span>
+      </div>
+
+      <div id="child-switcher-container" class="child-switcher-wrap hidden">
+        <label for="parent-child-switcher">Child:</label>
+        <select id="parent-child-switcher" class="child-switcher-select" aria-label="Switch linked child"></select>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" id="btn-open-connect-child" class="btn btn-primary btn-sm">+ Connect Child</button>
+        <button type="button" id="btn-parent-logout" class="btn btn-ghost-dark btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="subnav" aria-label="Parent Progress Centre Navigation">
+    <div class="subnav-inner" role="tablist">
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="subjects">Subjects</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="assignments">Assignments &amp; Quizzes</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="reports">Activity &amp; Reports</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="academic-results">Results &amp; Report Cards</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="achievements">Achievements</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="support">Supporting Your Child</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="teachers">Teachers &amp; School</button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="notifications">
+        Notifications <span id="parent-notif-badge" class="badge-count hidden">0</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="settings">Settings</button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="main-wrap">
+
+    <!-- Loading Banner -->
+    <div id="parent-loading-state" class="card" style="text-align:center; padding:42px 20px;">
+      <h2>Loading Parent Progress Centre...</h2>
+      <p class="card-subtitle" style="margin-top:6px;">Retrieving verified learning records for your account.</p>
+    </div>
+
+    <!-- Unlinked Parent Onboarding State -->
+    <section id="parent-unlinked-state" class="card hidden" style="max-width:680px; margin:24px auto;">
+      <div class="card-header">
+        <div>
+          <h2>Connect Your Child's Torch Grab Account</h2>
+          <p class="card-subtitle">Enter the secure linking code generated inside your child's Student or Independent Learner Settings.</p>
+        </div>
+      </div>
+      <div class="stack-12">
+        <div class="field-group">
+          <label for="inline-link-code">Child Linking Code (e.g., PAR-NAME-1A2B)</label>
+          <input id="inline-link-code" type="text" class="input" placeholder="Enter linking code" autocomplete="off">
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="btn-inline-link-submit" class="btn btn-primary">Connect Child Account</button>
+        </div>
+        <p id="inline-link-msg" class="item-meta"></p>
+      </div>
+    </section>
+
+    <!-- Active Linked Child Workspace -->
+    <div id="parent-linked-workspace" class="hidden">
+
+      <!-- Persistent Child Hero Banner -->
+      <section class="child-hero" aria-label="Selected Child Summary">
+        <div class="child-hero-left">
+          <div id="hero-avatar" class="child-avatar">L</div>
+          <div>
+            <h1 id="hero-child-name">Learner Name</h1>
+            <div class="child-meta-row">
+              <span id="hero-child-grade">Grade —</span>
+              <span id="hero-child-school">School —</span>
+              <span id="hero-child-last-active">Last active: —</span>
+            </div>
+          </div>
+        </div>
+        <div class="child-hero-right">
+          <div class="hero-pill">
+            <div class="hero-pill-label">Standing</div>
+            <div id="hero-child-level" class="hero-pill-val">Level 0 • 0 XP</div>
+          </div>
+          <div class="hero-pill">
+            <div class="hero-pill-label">Consistency</div>
+            <div id="hero-child-streak" class="hero-pill-val">0-day streak</div>
+          </div>
+          <div class="hero-pill">
+            <div class="hero-pill-label">Overall Status</div>
+            <div id="hero-child-competency" class="hero-pill-val">Awaiting data</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel stack-16">
+        <div class="grid-4">
+          <div class="kpi-card">
+            <div class="kpi-label">Curriculum Lessons</div>
+            <div id="kpi-lessons-val" class="kpi-value">0 / 0</div>
+            <div id="kpi-lessons-sub" class="kpi-sub">0% completed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Assessment Average</div>
+            <div id="kpi-avg-val" class="kpi-value">Not yet assessed</div>
+            <div id="kpi-avg-sub" class="kpi-sub">Based on verified quizzes &amp; work</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Coursework Status</div>
+            <div id="kpi-hw-val" class="kpi-value">No coursework</div>
+            <div id="kpi-hw-sub" class="kpi-sub">0 overdue • 0 pending</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tracked Study Time (7 Days)</div>
+            <div id="kpi-time-val" class="kpi-value">0 min</div>
+            <div id="kpi-time-sub" class="kpi-sub">Today: 0 min</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Weekly Learning Snapshot</h2>
+                <p id="overview-weekly-range" class="card-subtitle">Past 7 days</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchParentTab('reports')">Full Reports</button>
+            </div>
+            <div id="overview-weekly-body" class="stack-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">How You Can Help This Week</h2>
+                <p class="card-subtitle">Constructive, data-backed suggestions for home support</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchParentTab('support')">View All</button>
+            </div>
+            <div id="overview-guidance-preview" class="stack-12"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Stars &amp; Badges Earned</h2>
+                <p class="card-subtitle">Real rewards your child has earned from completed learning</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchParentTab('achievements')">All Achievements</button>
+            </div>
+            <div id="overview-rewards-body" class="stack-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Strengths &amp; Areas to Practise</h2>
+                <p class="card-subtitle">Only shown when there is enough evidence (3 or more answered questions per subject)</p>
+              </div>
+            </div>
+            <div id="overview-strengths-body" class="stack-12"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Learning Activity</h2>
+                <p class="card-subtitle">Verified chronological lessons, quizzes, and coursework submissions</p>
+              </div>
+            </div>
+            <div id="overview-activity-feed" class="stack-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recommended Next Revision</h2>
+                <p class="card-subtitle">Real KICD lessons selected from your child's progress</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchParentTab('subjects')">Explore Subjects</button>
+            </div>
+            <div id="overview-revision-preview" class="stack-12"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SUBJECTS & TOPIC INSIGHTS -->
+      <section id="tab-subjects" class="tab-panel stack-16 hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Subject-by-Subject Progress Centre</h2>
+              <p class="card-subtitle">Select any subject to view topic-level insights and personalised recommended revision.</p>
+            </div>
+          </div>
+          <div id="subjects-grid" class="grid-3"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Personalised Recommended Revision</h2>
+              <p class="card-subtitle">Every recommendation links directly to an existing Torch Grab curriculum lesson with a clear rationale.</p>
+            </div>
+          </div>
+          <div id="subjects-recommended-list" class="stack-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ASSIGNMENTS, QUIZZES & ASSESSMENT HISTORY -->
+      <section id="tab-assignments" class="tab-panel stack-16 hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Assignments, Quizzes &amp; Assessment History</h2>
+              <p class="card-subtitle">Read-only view of coursework, quizzes, scores, and teacher feedback. Parents cannot alter learner submissions or marks.</p>
+            </div>
+            <span class="pill pill-teal">Read-Only Parent View</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="field-group">
+              <label for="filter-assess-subject">Subject</label>
+              <select id="filter-assess-subject" class="select">
+                <option value="all">All Subjects</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-assess-type">Type</label>
+              <select id="filter-assess-type" class="select">
+                <option value="all">All Types</option>
+                <option value="assignment">Assignments</option>
+                <option value="quiz">Quizzes / Assessments</option>
+                <option value="revision">Revision Practice</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-assess-result">Status / Result</label>
+              <select id="filter-assess-result" class="select">
+                <option value="all">All Results</option>
+                <option value="marked">Marked / Released</option>
+                <option value="submitted">Submitted (Awaiting Marking)</option>
+                <option value="assigned">Assigned (Not Yet Due)</option>
+                <option value="overdue">Overdue</option>
+                <option value="high">Strong Score (75%+)</option>
+                <option value="needs_practice">Needs Practice (&lt;55%)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-assess-from">From Date</label>
+              <input id="filter-assess-from" type="date" class="input">
+            </div>
+            <div class="field-group">
+              <label for="filter-assess-to">To Date</label>
+              <input id="filter-assess-to" type="date" class="input">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+            <span id="assessments-count-label" class="item-meta" style="margin:0;">Showing 0 records</span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="btn-apply-assess-filters" class="btn btn-primary btn-sm">Apply Filters</button>
+              <button type="button" id="btn-reset-assess-filters" class="btn btn-outline btn-sm">Reset</button>
+            </div>
+          </div>
+
+          <div id="assessments-list" class="stack-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ACTIVITY & WEEKLY / MONTHLY REPORTS -->
+      <section id="tab-reports" class="tab-panel stack-16 hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Progress Reports &amp; Study Activity</h2>
+              <p class="card-subtitle">Verified weekly and monthly learning reports strictly for the selected child.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="report-period-select" class="select" style="width:auto;" aria-label="Report period">
+                <option value="weekly">Weekly Report (7 Days)</option>
+                <option value="monthly">Monthly Report (30 Days)</option>
+              </select>
+              <select id="report-offset-select" class="select" style="width:auto;" aria-label="Report window">
+                <option value="0">Current Period</option>
+                <option value="1">Previous Period</option>
+                <option value="2">2 Periods Ago</option>
+              </select>
+              <button type="button" id="btn-export-report-html" class="btn btn-outline btn-sm">Print-Ready View</button>
+              <button type="button" id="btn-export-report-pdf" class="btn btn-navy btn-sm">Download PDF Report</button>
+            </div>
+          </div>
+
+          <div id="report-detail-container" class="stack-16"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Saved Report History</h2>
+              <p class="card-subtitle">Previously generated snapshots for this learner</p>
+            </div>
+          </div>
+          <div id="saved-reports-list" class="stack-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ACHIEVEMENTS & MILESTONES -->
+      <section id="tab-achievements" class="tab-panel stack-16 hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Verified Badges &amp; Milestones</h2>
+                <p class="card-subtitle">Read-only timeline of genuine earned achievements</p>
+              </div>
+              <span class="pill pill-teal">Read-Only</span>
+            </div>
+            <div id="achievements-earned-list" class="stack-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upcoming Milestone Targets</h2>
+                <p class="card-subtitle">Next verified milestones your child can work toward</p>
+              </div>
+            </div>
+            <div id="achievements-upcoming-list" class="stack-12"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SUPPORTING YOUR CHILD -->
+      <section id="tab-support" class="tab-panel stack-16 hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Supporting Your Child at Home</h2>
+              <p class="card-subtitle">Actionable, constructive guidance grounded in your child's actual Torch Grab activity. No peer rankings or diagnostic labels are ever used.</p>
+            </div>
+          </div>
+          <div id="support-guidance-list" class="stack-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: TEACHERS & SCHOOL CONNECTION -->
+      <section id="tab-teachers" class="tab-panel stack-16 hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Authorized School &amp; Teachers</h2>
+                <p class="card-subtitle">Only schools and teachers actively connected to your linked child are shown. Private staff contact details are never disclosed.</p>
+              </div>
+            </div>
+            <div id="teachers-list" class="stack-12"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Send Structured Teacher Contact Request</h2>
+                <p class="card-subtitle">Message an authorized teacher assigned to your child's classroom.</p>
+              </div>
+            </div>
+            <form id="teacher-contact-form" class="stack-12">
+              <div class="field-group">
+                <label for="contact-teacher-select">Select Authorized Teacher</label>
+                <select id="contact-teacher-select" class="select" required></select>
+              </div>
+              <div class="field-group">
+                <label for="contact-category">Topic Category</label>
+                <select id="contact-category" class="select">
+                  <option value="academic_support">Academic Support</option>
+                  <option value="assignment_question">Assignment Question</option>
+                  <option value="progress_discussion">Progress Discussion</option>
+                  <option value="wellbeing_support">Learning Routine &amp; Support</option>
+                  <option value="general">General Inquiry</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="contact-subject">Subject</label>
+                <input id="contact-subject" type="text" class="input" maxlength="140" placeholder="e.g., Support with Grade 8 Algebraic Expressions" required>
+              </div>
+              <div class="field-group">
+                <label for="contact-message">Message to Teacher</label>
+                <textarea id="contact-message" class="textarea" maxlength="1500" placeholder="Share your question or request clearly..." required></textarea>
+              </div>
+              <div>
+                <button type="submit" id="btn-send-teacher-contact" class="btn btn-primary">Send Contact Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Teacher Contact Request History</h2>
+              <p class="card-subtitle">Track submitted requests and read teacher replies</p>
+            </div>
+          </div>
+          <div id="contact-requests-list" class="stack-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: NOTIFICATIONS -->
+      <section id="tab-notifications" class="tab-panel stack-16 hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Parent Notifications</h2>
+              <p class="card-subtitle">Persistent notifications synced with your Torch Grab account database</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-mark-all-notifs-read" class="btn btn-outline btn-sm">Mark All as Read</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchParentTab('settings')">Notification Preferences</button>
+            </div>
+          </div>
+          <div id="notifications-list" class="stack-12"></div>
+        </div>
+      </section>
+
+      <!-- TAB 9: SETTINGS & MULTI-CHILD MANAGEMENT -->
+      <section id="tab-settings" class="tab-panel stack-16 hidden">
+        <div class="grid-2">
+          <!-- Parent Profile -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Parent Account Profile</h2>
+                <p class="card-subtitle">Real details stored on your Torch Grab parent account</p>
+              </div>
+            </div>
+            <form id="parent-profile-form" class="stack-12">
+              <div class="field-group">
+                <label for="settings-display-name">Full Name</label>
+                <input id="settings-display-name" type="text" class="input" required>
+              </div>
+              <div class="field-group">
+                <label for="settings-email">Email Address</label>
+                <input id="settings-email" type="email" class="input" disabled>
+              </div>
+              <div class="field-group">
+                <label for="settings-phone">Phone Number (Optional)</label>
+                <input id="settings-phone" type="tel" class="input" placeholder="Not provided">
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Real SQLite Notification Preferences -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Notification Preferences</h2>
+                <p class="card-subtitle">Control which updates you receive in-app and via email</p>
+              </div>
+            </div>
+            <form id="parent-notif-prefs-form" class="stack-12">
+              <div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Assignments &amp; Coursework Updates</div>
+                    <div class="item-meta">New coursework, deadlines, and marked assignments</div>
+                  </div>
+                  <input id="pref-assignments" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Quiz &amp; Assessment Results</div>
+                    <div class="item-meta">Released quiz scores and assessment summaries</div>
+                  </div>
+                  <input id="pref-quizzes" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Classroom &amp; Teacher Feedback</div>
+                    <div class="item-meta">Teacher notes and replies to contact requests</div>
+                  </div>
+                  <input id="pref-classroom" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Learning Milestones &amp; Badges</div>
+                    <div class="item-meta">Earned badges, streaks, and level milestones</div>
+                  </div>
+                  <input id="pref-milestones" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Weekly &amp; Monthly Progress Summaries</div>
+                    <div class="item-meta">Periodic learning digests</div>
+                  </div>
+                  <input id="pref-summaries" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">In-App Notifications</div>
+                    <div class="item-meta">Display alerts inside the Parent Progress Centre</div>
+                  </div>
+                  <input id="pref-inapp" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Email Notifications</div>
+                    <div class="item-meta">Receive selected updates from torchgrabservice@gmail.com</div>
+                  </div>
+                  <input id="pref-email" type="checkbox">
+                </div>
+                <div class="pref-row">
+                  <div>
+                    <div class="item-title">Essential Security Alerts <span class="pill pill-slate" style="margin-left:6px;">Mandatory</span></div>
+                    <div class="item-meta">Account linking, unlinking, and password changes cannot be disabled</div>
+                  </div>
+                  <input id="pref-security-locked" type="checkbox" checked disabled aria-label="Mandatory security alerts locked on">
+                </div>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary">Save Preferences</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Multi-Child Linked Learners Management -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Connected Children</h2>
+                <p class="card-subtitle">Manage all learner accounts linked to this parent account. Unlinking revokes access immediately.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openConnectChildModal()">+ Add Child</button>
+            </div>
+            <div id="settings-linked-children-list" class="stack-12"></div>
+          </div>
+
+          <!-- Security & Password Change -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Account Security &amp; Password</h2>
+                <p class="card-subtitle">Changing your password signs out older sessions across devices.</p>
+              </div>
+            </div>
+            <form id="parent-password-form" class="stack-12">
+              <div class="field-group">
+                <label for="pwd-current">Current Password</label>
+                <input id="pwd-current" type="password" class="input" required>
+              </div>
+              <div class="field-group">
+                <label for="pwd-new">New Password (min 6 characters)</label>
+                <input id="pwd-new" type="password" class="input" minlength="6" required>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-navy">Update Password</button>
+                <button type="button" class="btn btn-danger-outline" onclick="logoutParent()">Sign Out</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: OFFICIAL PUBLISHED RESULTS & REPORT CARDS -->
+      <section id="tab-academic-results" class="tab-panel stack-16 hidden">
+        <div id="parent-academic-results-root"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL: Connect Child -->
+  <div id="modal-connect-child" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-connect-title">
+    <div class="modal-box" style="max-width:500px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-connect-title">Connect a Child Account</h3>
+          <p class="card-subtitle">Enter the linking code from your child's Torch Grab account settings.</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-connect-child')" aria-label="Close">&times;</button>
+      </div>
+      <form id="modal-connect-form" class="stack-12">
+        <div class="field-group">
+          <label for="modal-link-code">Linking Code</label>
+          <input id="modal-link-code" type="text" class="input" placeholder="e.g., PAR-ALEX-3F9A" autocomplete="off" required>
+        </div>
+        <p id="modal-link-status" class="item-meta" style="margin:0;"></p>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-connect-child')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Verify &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Subject Detail & Topic-Level Insights -->
+  <div id="modal-subject-detail" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-subject-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-subject-title">Subject Detail</h3>
+          <p id="modal-subject-subtitle" class="card-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-subject-detail')" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-subject-body" class="stack-16"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Read-Only Assignment / Quiz Detail -->
+  <div id="modal-assessment-detail" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-assessment-title">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-assessment-title">Assessment Detail</h3>
+          <p id="modal-assessment-subtitle" class="card-subtitle">Read-only parent summary</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-assessment-detail')" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-assessment-body" class="stack-12"></div>
+    </div>
+  </div>
+
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        token: localStorage.getItem('myro_session_token') || localStorage.getItem('myro_parent_token') || localStorage.getItem('myro_token') || '',
+        activeChildUsername: localStorage.getItem('myro_parent_active_child') || '',
+        dashboard: null,
+        activeTab: 'overview',
+        currentReportPeriod: 'weekly',
+        currentReportOffset: 0
+      };
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, tone = 'info') {
+        const el = document.getElementById('toast-bar');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `toast-bar show ${tone}`;
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.className = 'toast-bar'; }, 3800);
+      }
+
+      function authHeaders(extra = {}) {
+        const h = Object.assign({ 'Content-Type': 'application/json' }, extra);
+        if (state.token) h['Authorization'] = `Bearer ${state.token}`;
+        return h;
+      }
+
+      async function apiFetch(url, options = {}) {
+        const opts = Object.assign({ credentials: 'same-origin' }, options);
+        opts.headers = authHeaders(opts.headers || {});
+        const res = await fetch(url, opts);
+        if (res.status === 401) {
+          localStorage.removeItem('myro_token');
+          window.location.href = '/login';
+          throw new Error('Session expired');
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err = new Error(data.error || `Request failed (${res.status})`);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function pillClass(tone) {
+        if (tone === 'emerald') return 'pill pill-emerald';
+        if (tone === 'teal') return 'pill pill-teal';
+        if (tone === 'amber') return 'pill pill-amber';
+        if (tone === 'rose') return 'pill pill-rose';
+        if (tone === 'blue') return 'pill pill-blue';
+        return 'pill pill-slate';
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      window.closeModal = function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      };
+
+      window.openConnectChildModal = function () {
+        document.getElementById('modal-link-code').value = '';
+        document.getElementById('modal-link-status').textContent = '';
+        openModal('modal-connect-child');
+        setTimeout(() => document.getElementById('modal-link-code')?.focus(), 50);
+      };
+
+      window.logoutParent = async function () {
+        try {
+          await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: authHeaders() });
+        } catch (_e) {}
+        ['myro_token', 'myro_session_token', 'myro_user', 'myro_admin_token', 'myro_admin_user', 'myro_teacher_token', 'myro_teacher_user', 'myro_student_token', 'myro_student_user', 'myro_independent_token', 'myro_independent_user', 'myro_parent_token', 'myro_parent_user', 'myro_parent_active_child'].forEach(k => localStorage.removeItem(k));
+        sessionStorage.clear();
+        window.location.href = '/login?portal=parent';
+      };
+
+      window.switchParentTab = function (tabName) {
+        const valid = ['overview', 'subjects', 'assignments', 'reports', 'academic-results', 'achievements', 'support', 'teachers', 'notifications', 'settings'];
+        const target = valid.includes(tabName) ? tabName : 'overview';
+        state.activeTab = target;
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === target;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== `tab-${target}`);
+        });
+        if (window.location.hash !== `#${target}`) {
+          history.replaceState(null, '', `#${target}`);
+        }
+        if (target === 'academic-results' && window.TorchGrabAcademic) {
+          const activeChild = state.activeChildUsername || (state.dashboard?.activeChild?.learnerUsername) || document.getElementById('parent-child-switcher')?.value || '';
+          window.TorchGrabAcademic.mountPublishedAcademicView('parent-academic-results-root', { role: 'parent', studentIdentifier: activeChild });
+        }
+      };
+
+      // Close modals on Escape or backdrop click
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        }
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Brand logo strictly returns parent to Parent Progress Centre Overview WITHOUT logging out
+      document.getElementById('portal-brand-logo').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchParentTab('overview');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-open-connect-child').addEventListener('click', openConnectChildModal);
+      document.getElementById('btn-parent-logout').addEventListener('click', logoutParent);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchParentTab(btn.getAttribute('data-tab')));
+      });
+
+      // Multi-child switcher change handler
+      document.getElementById('parent-child-switcher').addEventListener('change', async (e) => {
+        const chosen = e.target.value;
+        state.activeChildUsername = chosen;
+        localStorage.setItem('myro_parent_active_child', chosen);
+        await loadParentDashboard(chosen);
+        if (state.activeTab === 'academic-results' && window.TorchGrabAcademic) {
+          window.TorchGrabAcademic.mountPublishedAcademicView('parent-academic-results-root', { role: 'parent', studentIdentifier: chosen });
+        }
+        showToast('Switched active child view.', 'success');
+      });
+
+      // Connect child helper (used by both modal and unlinked onboarding card)
+      async function connectChildByCode(codeInputId, statusElId, closeOnSuccess) {
+        const input = document.getElementById(codeInputId);
+        const statusEl = document.getElementById(statusElId);
+        const code = String(input?.value || '').trim().toUpperCase();
+        if (!code) {
+          if (statusEl) statusEl.textContent = 'Please enter a valid linking code.';
+          return;
+        }
+        try {
+          if (statusEl) statusEl.textContent = 'Verifying linking code...';
+          await apiFetch('/api/parent/link/verify', {
+            method: 'POST',
+            body: JSON.stringify({ code })
+          });
+          const res = await apiFetch('/api/parent/link/redeem', {
+            method: 'POST',
+            body: JSON.stringify({ code })
+          });
+          if (res.learner?.username) {
+            state.activeChildUsername = res.learner.username;
+            localStorage.setItem('myro_parent_active_child', res.learner.username);
+          }
+          if (closeOnSuccess) closeModal('modal-connect-child');
+          showToast(res.message || 'Child account connected!', 'success');
+          await loadParentDashboard(state.activeChildUsername);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = err.message || 'Unable to verify linking code.';
+          showToast(err.message || 'Could not connect child account.', 'error');
+        }
+      }
+
+      document.getElementById('modal-connect-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        connectChildByCode('modal-link-code', 'modal-link-status', true);
+      });
+      document.getElementById('btn-inline-link-submit').addEventListener('click', () => {
+        connectChildByCode('inline-link-code', 'inline-link-msg', false);
+      });
+
+      // =========================================================================
+      // MAIN DASHBOARD LOADER & RENDERERS
+      // =========================================================================
+      window.loadParentDashboard = async function (requestedChild = '') {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Nairobi';
+        const childParam = requestedChild || state.activeChildUsername || '';
+        const url = `/api/parent/dashboard?tz=${encodeURIComponent(tz)}${childParam ? `&child=${encodeURIComponent(childParam)}` : ''}`;
+
+        try {
+          let data;
+          try {
+            data = await apiFetch(url);
+          } catch (err) {
+            // If previously cached child was unlinked, reload default authorized child cleanly
+            if (err.status === 403 && childParam) {
+              state.activeChildUsername = '';
+              localStorage.removeItem('myro_parent_active_child');
+              data = await apiFetch(`/api/parent/dashboard?tz=${encodeURIComponent(tz)}`);
+            } else {
+              throw err;
+            }
+          }
+
+          state.dashboard = data;
+          document.getElementById('parent-loading-state').classList.add('hidden');
+          renderUnreadBadge(data.unreadNotificationsCount || 0);
+
+          if (!data.linked || !data.linkedStudent) {
+            document.getElementById('parent-linked-workspace').classList.add('hidden');
+            document.getElementById('child-switcher-container').classList.add('hidden');
+            document.getElementById('parent-unlinked-state').classList.remove('hidden');
+            return;
+          }
+
+          state.activeChildUsername = data.linkedStudent.username;
+          localStorage.setItem('myro_parent_active_child', data.linkedStudent.username);
+
+          document.getElementById('parent-unlinked-state').classList.add('hidden');
+          document.getElementById('parent-linked-workspace').classList.remove('hidden');
+
+          renderChildSwitcher(data.linkedChildren || [], data.linkedStudent.username);
+          renderHeroAndOverview(data);
+          renderSubjectsTab(data);
+          renderAssignmentsTab(data);
+          renderReportView(data.weeklyReport, data.savedReports || []);
+          renderAchievementsTab(data.achievements);
+          renderSupportTab(data.supportingGuidance || []);
+          renderTeachersTab(data.teacherConnection, data.contactRequests || [], data.assignments || []);
+          renderNotificationsTab(data.parentNotifications || []);
+          renderSettingsTab(data);
+          if (state.activeTab === 'academic-results' && window.TorchGrabAcademic) {
+            window.TorchGrabAcademic.mountPublishedAcademicView('parent-academic-results-root', { role: 'parent', studentIdentifier: data.linkedStudent.username });
+          }
+        } catch (err) {
+          if (err.message !== 'Session expired') {
+            document.getElementById('parent-loading-state').innerHTML = `
+              <h2>Unable to load Parent Progress Centre</h2>
+              <p class="card-subtitle" style="margin-top:6px;">${esc(err.message)}</p>
+              <div style="margin-top:14px;"><button type="button" class="btn btn-primary" onclick="loadParentDashboard()">Retry</button></div>
+            `;
+          }
+        }
+      };
+
+      function renderUnreadBadge(count) {
+        const badge = document.getElementById('parent-notif-badge');
+        if (!badge) return;
+        const n = Number(count || 0);
+        if (n > 0) {
+          badge.textContent = n > 99 ? '99+' : String(n);
+          badge.classList.remove('hidden');
+        } else {
+          badge.textContent = '0';
+          badge.classList.add('hidden');
+        }
+      }
+
+      function renderChildSwitcher(children, activeUsername) {
+        const container = document.getElementById('child-switcher-container');
+        const select = document.getElementById('parent-child-switcher');
+        if (!children || children.length === 0) {
+          container.classList.add('hidden');
+          return;
+        }
+        container.classList.remove('hidden');
+        select.innerHTML = children.map(c => `
+          <option value="${esc(c.username)}" ${c.username === activeUsername ? 'selected' : ''}>
+            ${esc(c.displayName)} (${esc(c.grade)})
+          </option>
+        `).join('');
+      }
+
+      function renderHeroAndOverview(data) {
+        const s = data.linkedStudent;
+        const initials = String(s.displayName || 'L').trim().slice(0, 2).toUpperCase();
+        document.getElementById('hero-avatar').textContent = initials;
+        document.getElementById('hero-child-name').textContent = s.displayName || s.name;
+        document.getElementById('hero-child-grade').textContent = `${s.grade}${s.pathway ? ` • ${s.pathway}` : ''}`;
+        document.getElementById('hero-child-school').textContent = `${s.school}${s.stream && s.stream !== 'No Class Assigned' ? ` (${s.stream})` : ''}`;
+        document.getElementById('hero-child-last-active').textContent = `Last active: ${s.lastActiveFormatted || 'No activity recorded yet'}`;
+        document.getElementById('hero-child-level').textContent = `Level ${s.level} • ${s.totalXp} XP`;
+        document.getElementById('hero-child-streak').textContent = `${s.streakDays || 0}-day streak`;
+        document.getElementById('hero-child-competency').textContent = s.overallCompetency || 'Awaiting data';
+
+        // KPIs
+        document.getElementById('kpi-lessons-val').textContent = `${s.completedLessonsTotal || 0} / ${s.definedLessonsTotal || 0}`;
+        document.getElementById('kpi-lessons-sub').textContent = `${s.overallLearningCompletionPct || 0}% of grade curriculum completed`;
+        document.getElementById('kpi-avg-val').textContent = s.assessmentAverage || 'Not yet assessed';
+        document.getElementById('kpi-avg-sub').textContent = s.topicsAssessedCount > 0
+          ? `Across ${s.topicsAssessedCount} assessed subject${s.topicsAssessedCount === 1 ? '' : 's'}`
+          : (s.assessmentAverageNumeric !== null && s.assessmentAverageNumeric !== undefined
+              ? 'Based on verified marked coursework & assessments'
+              : 'No assessed quizzes or assignments yet');
+        document.getElementById('kpi-hw-val').textContent = s.homeworkFormatted || 'No coursework assigned';
+        const hb = s.homeworkBreakdown || {};
+        document.getElementById('kpi-hw-sub').textContent = `${hb.overdue || 0} overdue • ${hb.notYetDue || 0} upcoming • ${hb.completed || 0} completed`;
+        document.getElementById('kpi-time-val').textContent = `${s.studyTimeWeekMinutes || 0} min`;
+        document.getElementById('kpi-time-sub').textContent = `Today: ${s.studyTimeTodayMinutes || 0} min verified`;
+
+        // Weekly Snapshot
+        const wr = data.weeklyReport;
+        document.getElementById('overview-weekly-range').textContent = wr ? wr.periodRangeFormatted : 'Past 7 days';
+        const cur = wr?.currentPeriod || {};
+        document.getElementById('overview-weekly-body').innerHTML = `
+          <div class="grid-2" style="gap:10px;">
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">Lessons This Week</div>
+              <div class="kpi-value" style="font-size:1.25rem;">${cur.lessonsCompleted || 0}</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">Quizzes / Practice</div>
+              <div class="kpi-value" style="font-size:1.25rem;">${cur.quizzesCompleted || 0}</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">Assignments Submitted</div>
+              <div class="kpi-value" style="font-size:1.25rem;">${cur.assignmentsSubmitted || 0}</div>
+            </div>
+            <div class="kpi-card" style="padding:12px;">
+              <div class="kpi-label">XP Earned (7 Days)</div>
+              <div class="kpi-value" style="font-size:1.25rem;">${cur.xpEarned || 0} XP</div>
+            </div>
+          </div>
+          <p class="item-desc" style="margin:0;">${esc(wr?.comparisonSummary || 'No recent weekly activity recorded yet.')}</p>
+        `;
+
+        // Guidance Preview
+        const guidance = (data.supportingGuidance || []).slice(0, 2);
+        document.getElementById('overview-guidance-preview').innerHTML = guidance.length > 0
+          ? guidance.map(g => `
+              <div class="guidance-card ${esc(g.priority)}">
+                <div class="item-title">${esc(g.title)}</div>
+                <div class="item-desc">${esc(g.guidance)}</div>
+                <div class="guidance-rationale">${esc(g.rationale)}</div>
+              </div>
+            `).join('')
+          : `<div class="empty-box"><p>Helpful guidance will appear here as your child begins learning.</p></div>`;
+
+        // Stars, Badges, Strengths & Practice Areas (real server-derived records only — never invented)
+        const mx = data.metrics || {};
+        const bsum = data.badgeSummary || {};
+        const unlockedBadges = (data.badges || []).filter(b => b.unlocked).slice(0, 6);
+        const rewardsEl = document.getElementById('overview-rewards-body');
+        if (rewardsEl) {
+          rewardsEl.innerHTML = `
+            <div class="grid-2" style="gap:10px;">
+              <div class="kpi-card" style="padding:12px;"><div class="kpi-label">Stars Earned</div><div class="kpi-value" style="font-size:1.25rem;">${Number(mx.starsEarned || 0)}</div></div>
+              <div class="kpi-card" style="padding:12px;"><div class="kpi-label">Badges Unlocked</div><div class="kpi-value" style="font-size:1.25rem;">${Number(bsum.unlocked || 0)} of ${Number(bsum.total || 0)}</div></div>
+            </div>
+            ${unlockedBadges.length > 0
+              ? `<div class="item-desc" style="margin:0;"><strong>Latest badges:</strong> ${unlockedBadges.map(b => esc(b.title || b.name)).join(' • ')}</div>`
+              : `<p class="item-desc" style="margin:0;">No badges unlocked yet. Badges are earned through sustained learning over weeks and months.</p>`}
+          `;
+        }
+        const strengthsEl = document.getElementById('overview-strengths-body');
+        if (strengthsEl) {
+          const st = data.strengths || [];
+          const tp = data.topicsNeedingPractice || [];
+          strengthsEl.innerHTML = (st.length === 0 && tp.length === 0)
+            ? `<div class="empty-box"><p>Not enough answered questions yet to describe strengths or practice areas fairly. This will appear as your child learns.</p></div>`
+            : `
+              ${st.length ? `<div><div class="item-title">Doing well</div>${st.map(x => `<div class="item-desc">${esc(x.subject)} — ${Number(x.accuracyPct)}% correct across ${Number(x.attempts)} questions</div>`).join('')}</div>` : ''}
+              ${tp.length ? `<div><div class="item-title">Worth some extra practice</div>${tp.map(x => `<div class="item-desc">${esc(x.subject)} — ${Number(x.accuracyPct)}% correct across ${Number(x.attempts)} questions</div>`).join('')}</div>` : ''}
+            `;
+        }
+
+        // Recent Activity Feed
+        const feed = (data.learningActivity || []).slice(0, 7);
+        document.getElementById('overview-activity-feed').innerHTML = feed.length > 0
+          ? feed.map(item => `
+              <div class="list-item">
+                <div class="item-main">
+                  <div class="item-title">${esc(item.title || item.subject)}</div>
+                  <div class="item-meta">${esc(item.type || 'Learning Activity')} • ${esc(item.subject || '')} • ${esc(item.date || '')}</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="pill pill-teal">${esc(item.score || 'Completed')}</span>
+                  ${item.xpEarned ? `<div class="item-meta">+${Number(item.xpEarned)} XP</div>` : ''}
+                </div>
+              </div>
+            `).join('')
+          : `<div class="empty-box"><h3>No Activity Recorded Yet</h3><p>When ${esc(s.displayName)} completes lessons, quizzes, or coursework, real activity updates will appear here chronologically.</p></div>`;
+
+        // Unified Intelligent Learning Progress Summary + Recommended Revision (Synced with Student Portal)
+        const intel = data.learningIntelligence || null;
+        const recs = (data.recommendedRevision || []).slice(0, 3);
+        const intelSummaryHtml = intel ? `
+          <div class="list-item" style="background:#F0FDFA; border-color:#99F6E4; margin-bottom:10px; align-items:flex-start;">
+            <div class="item-main">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                <span class="pill pill-teal">${esc(intel.ageBand?.stageLabel || s.grade || 'CBC')}</span>
+                <span class="pill" style="background:#E0F2FE; color:#075985;">Adaptive Level: ${esc(intel.adaptiveDifficulty?.label || 'Core Grade Level')}</span>
+                <span class="pill" style="background:#FEF3C7; color:#92400E;">Trend: ${esc(intel.improvementTrend?.label || 'Building Baseline')}</span>
+              </div>
+              <div class="item-title">Intelligent Learning Summary (Evidence-Based)</div>
+              <div class="item-desc">${esc(intel.adaptiveDifficulty?.reason || '')} ${esc(intel.improvementTrend?.summary || '')}</div>
+            </div>
+          </div>
+        ` : '';
+        document.getElementById('overview-revision-preview').innerHTML = intelSummaryHtml + (recs.length > 0
+          ? recs.map(r => `
+              <div class="list-item">
+                <div class="item-main">
+                  <div class="item-title">${esc(r.subjectName)}: ${esc(r.title)}</div>
+                  <div class="item-desc">${esc(r.reason)}</div>
+                  <div class="item-meta">${esc(r.strandTitle)}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openSubjectDetail('${esc(r.subjectId)}')">Inspect Subject</button>
+              </div>
+            `).join('')
+          : `<div class="empty-box"><p>Curriculum recommendations will appear once subjects are loaded.</p></div>`);
+      }
+
+      // =========================================================================
+      // TAB 2: SUBJECTS + SUBJECT DETAIL MODAL
+      // =========================================================================
+      function renderSubjectsTab(data) {
+        const subs = data.subjectPerformance || [];
+        const grid = document.getElementById('subjects-grid');
+        if (subs.length === 0) {
+          grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><h3>No Enrolled Subjects Found</h3><p>Subjects aligned to your child's grade will appear here.</p></div>`;
+        } else {
+          grid.innerHTML = subs.map(sub => {
+            const pct = Math.max(0, Math.min(100, Number(sub.learningCompletionPct || 0)));
+            return `
+              <div class="subject-card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div>
+                    <h3 style="font-size:0.98rem;">${esc(sub.subject)}</h3>
+                    <div class="item-meta">${esc(sub.grade || '')}</div>
+                  </div>
+                  <span class="${pillClass(sub.statusTone)}">${esc(sub.status)}</span>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.79rem; margin-bottom:5px; color:var(--text-secondary);">
+                    <span>Lessons: <strong>${sub.completedLessonsCount}/${sub.totalLessons}</strong></span>
+                    <span>Avg: <strong>${sub.assessmentPerformancePct !== null ? `${sub.assessmentPerformancePct}%` : 'Not assessed'}</strong></span>
+                  </div>
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+                </div>
+                <div class="item-meta">Latest activity: ${esc(sub.latestActivityFormatted || 'No activity yet')}</div>
+                <div style="margin-top:auto;">
+                  <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="openSubjectDetail('${esc(sub.key || sub.id)}')">View Topic Insights &amp; Revision</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const recs = data.recommendedRevision || [];
+        document.getElementById('subjects-recommended-list').innerHTML = recs.length > 0
+          ? recs.map(r => `
+              <div class="list-item">
+                <div class="item-main">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="item-title">${esc(r.subjectName)} — ${esc(r.title)}</span>
+                    ${r.priority === 'high' ? '<span class="pill pill-amber">Priority Practice</span>' : '<span class="pill pill-teal">Next Step</span>'}
+                  </div>
+                  <div class="item-desc">${esc(r.reason)}</div>
+                  <div class="item-meta">Strand: ${esc(r.strandTitle)} • Lesson ID: ${esc(r.lessonId)}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openSubjectDetail('${esc(r.subjectId)}')">Open Subject Detail</button>
+              </div>
+            `).join('')
+          : `<div class="empty-box"><p>No revision recommendations available yet.</p></div>`;
+      }
+
+      window.openSubjectDetail = async function (subjectId) {
+        const body = document.getElementById('modal-subject-body');
+        document.getElementById('modal-subject-title').textContent = 'Loading Subject Detail...';
+        document.getElementById('modal-subject-subtitle').textContent = '';
+        body.innerHTML = `<p class="item-meta">Fetching topic-level progress and curriculum lessons...</p>`;
+        openModal('modal-subject-detail');
+
+        try {
+          const res = await apiFetch(`/api/parent/subject-detail?child=${encodeURIComponent(state.activeChildUsername)}&subject=${encodeURIComponent(subjectId)}`);
+          const sub = res.subject;
+          document.getElementById('modal-subject-title').textContent = `${sub.name} (${sub.grade})`;
+          document.getElementById('modal-subject-subtitle').textContent =
+            `${sub.completedLessonsCount}/${sub.totalLessons} lessons completed • Assessment average: ${sub.averageScorePct !== null ? `${sub.averageScorePct}%` : 'Not enough activity to assess'} • Latest: ${sub.latestActivityFormatted}`;
+
+          const topicsHtml = (res.topics || []).map(t => `
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">${t.index}. ${esc(t.title)}</div>
+                <div class="item-meta">${esc(t.strandTitle)} • ${t.lessonCompleted ? 'Lesson Completed' : 'Not Completed'} • ${t.attemptsCount} quiz attempt${t.attemptsCount === 1 ? '' : 's'}${t.accuracyPct !== null ? ` (${t.accuracyPct}%)` : ''}</div>
+                <div class="item-desc">${esc(t.statusNote)}</div>
+              </div>
+              <span class="${pillClass(t.statusTone)}">${esc(t.statusLabel)}</span>
+            </div>
+          `).join('');
+
+          const recsHtml = (res.recommendedRevision || []).map(r => `
+            <div class="guidance-card ${r.priority === 'high' ? 'high' : ''}">
+              <div class="item-title">Recommended Lesson: ${esc(r.title)}</div>
+              <div class="item-desc">${esc(r.reason)}</div>
+              <div class="guidance-rationale">Verified Curriculum Lesson: ${esc(r.strandTitle)} (${esc(r.lessonId)})</div>
+            </div>
+          `).join('');
+
+          body.innerHTML = `
+            <div>
+              <h4 style="margin-bottom:10px;">Personalised Recommended Revision</h4>
+              <div class="stack-12">${recsHtml || '<p class="item-meta">No specific revision flagged yet.</p>'}</div>
+            </div>
+            <div>
+              <h4 style="margin-bottom:10px;">Topic-Level Curriculum Insights (${(res.topics || []).length} topics)</h4>
+              <div class="stack-12">${topicsHtml || '<p class="item-meta">No curriculum topics available.</p>'}</div>
+            </div>
+          `;
+        } catch (err) {
+          body.innerHTML = `<div class="empty-box"><p>${esc(err.message)}</p></div>`;
+        }
+      };
+
+      // =========================================================================
+      // TAB 3: ASSIGNMENTS, QUIZZES & FILTERABLE ASSESSMENT HISTORY
+      // =========================================================================
+      function renderAssignmentsTab(data) {
+        const subFilter = document.getElementById('filter-assess-subject');
+        const subjects = data.subjectPerformance || [];
+        const currentVal = subFilter.value || 'all';
+        subFilter.innerHTML = `<option value="all">All Subjects</option>` + subjects.map(s =>
+          `<option value="${esc(s.subject)}">${esc(s.subject)}</option>`
+        ).join('');
+        subFilter.value = currentVal;
+
+        renderAssessmentItems(data.assessmentHistory?.items || []);
+      }
+
+      function renderAssessmentItems(items) {
+        document.getElementById('assessments-count-label').textContent =
+          `Showing ${items.length} record${items.length === 1 ? '' : 's'}`;
+        const list = document.getElementById('assessments-list');
+        if (!items || items.length === 0) {
+          list.innerHTML = `<div class="empty-box"><h3>No Matching Assignments or Quizzes</h3><p>No coursework, quizzes, or practice sessions match the current filters for this child.</p></div>`;
+          return;
+        }
+        list.innerHTML = items.map(item => `
+          <div class="list-item">
+            <div class="item-main">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="pill pill-slate">${esc(item.typeLabel)}</span>
+                <span class="item-title">${esc(item.title)}</span>
+              </div>
+              <div class="item-meta">${esc(item.subject)} • ${esc(item.teacher)} • ${esc(item.dateFormatted)}</div>
+              ${item.teacherFeedback ? `<div class="item-desc"><strong>Teacher feedback:</strong> ${esc(item.teacherFeedback)}</div>` : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="${pillClass(item.statusTone)}">${esc(item.statusLabel)}</span>
+              <span class="pill pill-teal">${esc(item.scoreDisplay)}</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAssessmentDetail('${esc(item.id)}')">View Details</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async function applyAssessmentFilters() {
+        const subject = document.getElementById('filter-assess-subject').value;
+        const type = document.getElementById('filter-assess-type').value;
+        const result = document.getElementById('filter-assess-result').value;
+        const from = document.getElementById('filter-assess-from').value;
+        const to = document.getElementById('filter-assess-to').value;
+        const qs = new URLSearchParams({
+          child: state.activeChildUsername,
+          subject, type, result
+        });
+        if (from) qs.set('from', from);
+        if (to) qs.set('to', to);
+        try {
+          const res = await apiFetch(`/api/parent/assessments?${qs.toString()}`);
+          renderAssessmentItems(res.items || []);
+        } catch (err) {
+          showToast(err.message || 'Unable to filter assessment history.', 'error');
+        }
+      }
+
+      document.getElementById('btn-apply-assess-filters').addEventListener('click', applyAssessmentFilters);
+      document.getElementById('btn-reset-assess-filters').addEventListener('click', () => {
+        document.getElementById('filter-assess-subject').value = 'all';
+        document.getElementById('filter-assess-type').value = 'all';
+        document.getElementById('filter-assess-result').value = 'all';
+        document.getElementById('filter-assess-from').value = '';
+        document.getElementById('filter-assess-to').value = '';
+        applyAssessmentFilters();
+      });
+
+      window.openAssessmentDetail = async function (assignmentId) {
+        const body = document.getElementById('modal-assessment-body');
+        document.getElementById('modal-assessment-title').textContent = 'Loading Assessment Detail...';
+        body.innerHTML = `<p class="item-meta">Loading read-only summary...</p>`;
+        openModal('modal-assessment-detail');
+        try {
+          const res = await apiFetch(`/api/parent/assignment-detail?child=${encodeURIComponent(state.activeChildUsername)}&assignmentId=${encodeURIComponent(assignmentId)}`);
+          const d = res.detail;
+          document.getElementById('modal-assessment-title').textContent = d.title;
+          document.getElementById('modal-assessment-subtitle').textContent = `${d.subject} • ${d.className} • ${d.teacherName}`;
+          body.innerHTML = `
+            <div class="grid-2" style="gap:10px;">
+              <div class="kpi-card" style="padding:12px;">
+                <div class="kpi-label">Score / Result</div>
+                <div class="kpi-value" style="font-size:1.15rem;">${esc(d.scoreDisplay)}</div>
+              </div>
+              <div class="kpi-card" style="padding:12px;">
+                <div class="kpi-label">Submission Status</div>
+                <div class="kpi-value" style="font-size:1.15rem;">${esc(d.status)}</div>
+              </div>
+            </div>
+            <div class="list-item"><div class="item-main">
+              <div class="item-title">Instructions / Overview</div>
+              <div class="item-desc">${esc(d.description)}</div>
+              <div class="item-meta">Due: ${esc(d.dueDate || 'Not specified')} • Submitted: ${esc(d.submittedAtFormatted || 'Not submitted')}${d.markedAtFormatted ? ` • Marked: ${esc(d.markedAtFormatted)}` : ''}</div>
+            </div></div>
+            <div class="list-item"><div class="item-main">
+              <div class="item-title">Teacher Feedback</div>
+              <div class="item-desc">${d.teacherFeedback ? esc(d.teacherFeedback) : 'No teacher comment recorded yet.'}</div>
+            </div></div>
+            <p class="item-meta" style="margin:0;">Read-only summary: parents can review coursework details and teacher feedback, but cannot edit submissions or marks.</p>
+          `;
+        } catch (err) {
+          body.innerHTML = `<div class="empty-box"><p>${esc(err.message)}</p></div>`;
+        }
+      };
+
+      // =========================================================================
+      // TAB 4: WEEKLY & MONTHLY REPORTS + PRINT / PDF EXPORT
+      // =========================================================================
+      function renderReportView(report, historyList) {
+        const container = document.getElementById('report-detail-container');
+        if (!report) {
+          container.innerHTML = `<div class="empty-box"><p>No report generated yet.</p></div>`;
+          return;
+        }
+        const cur = report.currentPeriod || {};
+        container.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="font-size:1.05rem;">${esc(report.periodLabel)}</h3>
+              <div class="item-meta">Period: ${esc(report.periodRangeFormatted)} • Generated: ${esc(report.generatedAtFormatted)}</div>
+            </div>
+            <span class="pill ${cur.hasActivity ? 'pill-emerald' : 'pill-slate'}">${cur.hasActivity ? 'Verified Activity Recorded' : 'Insufficient Activity'}</span>
+          </div>
+
+          <div class="grid-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Lessons Completed</div>
+              <div class="kpi-value">${cur.lessonsCompleted}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Quizzes / Practice</div>
+              <div class="kpi-value">${cur.quizzesCompleted}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Average Score</div>
+              <div class="kpi-value">${cur.averageScorePct !== null ? `${cur.averageScorePct}%` : 'N/A'}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tracked Study Time</div>
+              <div class="kpi-value">${cur.studyMinutes} min</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="item-main">
+              <div class="item-title">Period Trend Comparison</div>
+              <div class="item-desc">${esc(report.comparisonSummary)}</div>
+              <div class="item-meta">${esc(report.dataIntegrityNote)}</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="padding:16px;">
+              <h4 style="margin-bottom:8px;">Positive Highlights</h4>
+              ${(report.positiveAchievements || []).length > 0
+                ? `<ul style="margin:0 0 0 18px; padding:0; font-size:0.86rem;">${report.positiveAchievements.map(p => `<li style="margin-bottom:5px;">${esc(p)}</li>`).join('')}</ul>`
+                : `<p class="item-meta">No completed milestones recorded in this window yet.</p>`}
+            </div>
+            <div class="card" style="padding:16px;">
+              <h4 style="margin-bottom:8px;">Recommended Focus Areas</h4>
+              ${(report.recommendedFocusAreas || []).length > 0
+                ? `<ul style="margin:0 0 0 18px; padding:0; font-size:0.86rem;">${report.recommendedFocusAreas.map(f => `<li style="margin-bottom:5px;">${esc(f)}</li>`).join('')}</ul>`
+                : `<p class="item-meta">Keep up steady weekly study sessions.</p>`}
+            </div>
+          </div>
+        `;
+
+        const savedEl = document.getElementById('saved-reports-list');
+        if (!historyList || historyList.length === 0) {
+          savedEl.innerHTML = `<div class="empty-box"><p>Saved weekly and monthly snapshots will appear here as reports are generated.</p></div>`;
+        } else {
+          savedEl.innerHTML = historyList.map(h => `
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">${h.periodType === 'monthly' ? 'Monthly Report' : 'Weekly Report'} — ${esc(h.summary?.periodRangeFormatted || h.periodKey)}</div>
+                <div class="item-meta">Lessons: ${h.summary?.lessonsCompleted ?? 0} • Quizzes: ${h.summary?.quizzesCompleted ?? 0} • Study Time: ${h.summary?.studyMinutes ?? 0} min • Avg: ${h.summary?.averageScorePct !== null && h.summary?.averageScorePct !== undefined ? `${h.summary.averageScorePct}%` : 'N/A'}</div>
+              </div>
+              <span class="pill pill-slate">${esc(String(h.generatedAt || '').slice(0, 10))}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      async function reloadSelectedReport() {
+        const period = document.getElementById('report-period-select').value;
+        const offset = document.getElementById('report-offset-select').value;
+        state.currentReportPeriod = period;
+        state.currentReportOffset = offset;
+        try {
+          const res = await apiFetch(`/api/parent/reports?child=${encodeURIComponent(state.activeChildUsername)}&period=${encodeURIComponent(period)}&offset=${encodeURIComponent(offset)}`);
+          renderReportView(res.report, res.history || []);
+        } catch (err) {
+          showToast(err.message || 'Could not load report.', 'error');
+        }
+      }
+
+      document.getElementById('report-period-select').addEventListener('change', reloadSelectedReport);
+      document.getElementById('report-offset-select').addEventListener('change', reloadSelectedReport);
+
+      async function exportReport(format) {
+        const period = document.getElementById('report-period-select').value;
+        const offset = document.getElementById('report-offset-select').value;
+        const url = `/api/parent/reports/export?child=${encodeURIComponent(state.activeChildUsername)}&period=${encodeURIComponent(period)}&offset=${encodeURIComponent(offset)}&format=${encodeURIComponent(format)}`;
+        try {
+          const res = await fetch(url, { headers: { 'Authorization': `Bearer ${state.token}` } });
+          if (!res.ok) throw new Error('Unable to export progress report.');
+          if (format === 'html') {
+            const html = await res.text();
+            const win = window.open('', '_blank', 'noopener');
+            if (win) {
+              win.document.open();
+              win.document.write(html);
+              win.document.close();
+            } else {
+              showToast('Please allow pop-ups to open the print-ready report view.', 'error');
+            }
+          } else {
+            const blob = await res.blob();
+            const dlUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = dlUrl;
+            a.download = `torch-grab-progress-${state.activeChildUsername}-${period}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+            showToast('PDF progress report downloaded.', 'success');
+          }
+        } catch (err) {
+          showToast(err.message || 'Export failed.', 'error');
+        }
+      }
+
+      document.getElementById('btn-export-report-html').addEventListener('click', () => exportReport('html'));
+      document.getElementById('btn-export-report-pdf').addEventListener('click', () => exportReport('pdf'));
+
+      // =========================================================================
+      // TAB 5: ACHIEVEMENTS & MILESTONES
+      // =========================================================================
+      function renderAchievementsTab(ach) {
+        const earnedEl = document.getElementById('achievements-earned-list');
+        const upEl = document.getElementById('achievements-upcoming-list');
+        if (!ach) return;
+
+        const earnedCards = [
+          ...(ach.badges || []).map(b => `
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">${esc(b.title)}</div>
+                <div class="item-desc">${esc(b.description)}</div>
+                <div class="item-meta">Earned: ${esc(b.earnedAtFormatted)}</div>
+              </div>
+              <span class="pill pill-emerald">Badge</span>
+            </div>
+          `),
+          ...(ach.milestones || []).map(m => `
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">${esc(m.title)}</div>
+                <div class="item-desc">${esc(m.detail)}</div>
+              </div>
+              <span class="pill pill-teal">Milestone</span>
+            </div>
+          `)
+        ];
+
+        earnedEl.innerHTML = earnedCards.length > 0
+          ? earnedCards.join('')
+          : `<div class="empty-box"><h3>No Badges Earned Yet</h3><p>${esc(ach.emptyStateMessage || 'Achievements appear automatically as your child learns.')}</p></div>`;
+
+        const targets = ach.upcomingTargets || [];
+        upEl.innerHTML = targets.length > 0
+          ? targets.map(t => `
+              <div class="list-item">
+                <div class="item-main">
+                  <div class="item-title">${esc(t.title)}</div>
+                  <div class="item-desc">${esc(t.detail)}</div>
+                </div>
+                <span class="pill pill-slate">Upcoming</span>
+              </div>
+            `).join('')
+          : `<div class="empty-box"><p>All starter milestones achieved! Continue consistent study to earn more badges.</p></div>`;
+      }
+
+      // =========================================================================
+      // TAB 6: SUPPORTING YOUR CHILD
+      // =========================================================================
+      function renderSupportTab(tips) {
+        const el = document.getElementById('support-guidance-list');
+        if (!tips || tips.length === 0) {
+          el.innerHTML = `<div class="empty-box"><p>Support tips will appear as learning activity is recorded.</p></div>`;
+          return;
+        }
+        el.innerHTML = tips.map(t => `
+          <div class="guidance-card ${esc(t.priority)}">
+            <div class="item-title">${esc(t.title)}</div>
+            <div class="item-desc">${esc(t.guidance)}</div>
+            <div class="guidance-rationale">Why this is suggested: ${esc(t.rationale)}</div>
+          </div>
+        `).join('');
+      }
+
+      // =========================================================================
+      // TAB 7: TEACHERS & SCHOOL + STRUCTURED CONTACT REQUESTS
+      // =========================================================================
+      function renderTeachersTab(conn, requests, assignments) {
+        const listEl = document.getElementById('teachers-list');
+        const selectEl = document.getElementById('contact-teacher-select');
+        const sendBtn = document.getElementById('btn-send-teacher-contact');
+
+        const teachers = conn?.teachers || [];
+        if (!conn || !conn.connected || teachers.length === 0) {
+          listEl.innerHTML = `<div class="empty-box"><h3>Not Connected to a School Classroom</h3><p>When your child joins a verified Torch Grab school classroom, their assigned teachers and school context will appear here.</p></div>`;
+          selectEl.innerHTML = `<option value="">No authorized classroom teacher connected</option>`;
+          selectEl.disabled = true;
+          sendBtn.disabled = true;
+        } else {
+          selectEl.disabled = false;
+          sendBtn.disabled = false;
+          listEl.innerHTML = teachers.map(t => `
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">${esc(t.teacherName)} <span class="pill pill-teal" style="margin-left:6px;">${esc(t.subject)}</span></div>
+                <div class="item-desc">${esc(t.className)} • ${esc(t.schoolName)}</div>
+                <div class="item-meta">${esc(t.title)} (${esc(t.department)})</div>
+              </div>
+            </div>
+          `).join('');
+          selectEl.innerHTML = teachers.map(t =>
+            `<option value="${esc(t.teacherId)}::${esc(t.classId)}">${esc(t.teacherName)} — ${esc(t.subject)} (${esc(t.className)})</option>`
+          ).join('');
+        }
+
+        const reqEl = document.getElementById('contact-requests-list');
+        if (!requests || requests.length === 0) {
+          reqEl.innerHTML = `<div class="empty-box"><p>No teacher contact requests submitted for this child yet.</p></div>`;
+        } else {
+          reqEl.innerHTML = requests.map(r => `
+            <div class="list-item">
+              <div class="item-main">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="item-title">${esc(r.subject)}</span>
+                  <span class="${r.status === 'replied' ? 'pill pill-emerald' : 'pill pill-amber'}">${r.status === 'replied' ? 'Teacher Replied' : 'Sent — Awaiting Reply'}</span>
+                </div>
+                <div class="item-meta">To: ${esc(r.teacherName)} (${esc(r.className)}) • ${esc(String(r.createdAt || '').slice(0, 16).replace('T', ' '))}</div>
+                <div class="item-desc">${esc(r.message)}</div>
+                ${r.teacherReply ? `
+                  <div style="margin-top:8px; padding:10px 12px; background:var(--teal-50); border:1px solid #99F6E4; border-radius:9px;">
+                    <div class="item-meta" style="margin-top:0; color:var(--teal-600); font-weight:700;">Reply from ${esc(r.repliedBy || r.teacherName)}:</div>
+                    <div class="item-desc" style="margin-top:3px;">${esc(r.teacherReply)}</div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      document.getElementById('teacher-contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const combo = document.getElementById('contact-teacher-select').value;
+        if (!combo || !combo.includes('::')) {
+          showToast('Please select an authorized teacher first.', 'error');
+          return;
+        }
+        const [teacherId, classId] = combo.split('::');
+        const category = document.getElementById('contact-category').value;
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        try {
+          await apiFetch('/api/parent/contact-requests', {
+            method: 'POST',
+            body: JSON.stringify({
+              child: state.activeChildUsername,
+              teacherId,
+              classId,
+              category,
+              subject,
+              message
+            })
+          });
+          document.getElementById('contact-subject').value = '';
+          document.getElementById('contact-message').value = '';
+          showToast('Contact request sent to the teacher.', 'success');
+          await loadParentDashboard(state.activeChildUsername);
+        } catch (err) {
+          showToast(err.message || 'Unable to send contact request.', 'error');
+        }
+      });
+
+      // =========================================================================
+      // TAB 8: PERSISTENT NOTIFICATIONS (REAL SQLITE READ PERSISTENCE!)
+      // =========================================================================
+      function renderNotificationsTab(notifs) {
+        const el = document.getElementById('notifications-list');
+        if (!notifs || notifs.length === 0) {
+          el.innerHTML = `<div class="empty-box"><h3>No Notifications Yet</h3><p>Coursework updates, quiz results, teacher replies, and milestone notices will appear here.</p></div>`;
+          return;
+        }
+        el.innerHTML = notifs.map(n => {
+          const isUnread = !n.isRead && !n.read;
+          return `
+            <div class="list-item ${isUnread ? 'unread' : ''}" data-notif-id="${esc(n.id)}">
+              <div class="item-main">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="item-title">${esc(n.title)}</span>
+                  ${isUnread ? '<span class="pill pill-teal">Unread</span>' : '<span class="pill pill-slate">Read</span>'}
+                </div>
+                <div class="item-desc">${esc(n.message)}</div>
+                <div class="item-meta">${esc(n.category || 'general')} • ${esc(String(n.timestamp || '').slice(0, 16).replace('T', ' '))}</div>
+              </div>
+              <div>
+                ${(isUnread && !n.ephemeral) ? `<button type="button" class="btn btn-outline btn-sm" onclick="markParentNotifRead('${esc(n.id)}')">Mark Read</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.markParentNotifRead = async function (notifId) {
+        try {
+          const res = await apiFetch('/api/notifications/read', {
+            method: 'POST',
+            body: JSON.stringify({ ids: [notifId] })
+          });
+          renderUnreadBadge(res.unreadCount ?? 0);
+          await loadParentDashboard(state.activeChildUsername);
+          showToast('Notification marked as read.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Could not update notification.', 'error');
+        }
+      };
+
+      document.getElementById('btn-mark-all-notifs-read').addEventListener('click', async () => {
+        try {
+          const res = await apiFetch('/api/notifications/read', {
+            method: 'POST',
+            body: JSON.stringify({ markAll: true })
+          });
+          renderUnreadBadge(res.unreadCount ?? 0);
+          await loadParentDashboard(state.activeChildUsername);
+          showToast('All notifications marked as read.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Could not mark notifications read.', 'error');
+        }
+      });
+
+      // =========================================================================
+      // TAB 9: SETTINGS, SQLITE PREFERENCES & MULTI-CHILD MANAGEMENT
+      // =========================================================================
+      function renderSettingsTab(data) {
+        const pu = data.parentUser || {};
+        document.getElementById('settings-display-name').value = pu.displayName || '';
+        document.getElementById('settings-email').value = pu.email || '';
+        document.getElementById('settings-phone').value = pu.phone || '';
+
+        const prefs = data.notificationPreferences || {};
+        document.getElementById('pref-assignments').checked = prefs.assignmentsEnabled !== false;
+        document.getElementById('pref-quizzes').checked = prefs.quizzesEnabled !== false;
+        document.getElementById('pref-classroom').checked = prefs.classroomEnabled !== false;
+        document.getElementById('pref-milestones').checked = prefs.milestonesEnabled !== false;
+        document.getElementById('pref-summaries').checked = prefs.progressSummariesEnabled !== false;
+        document.getElementById('pref-inapp').checked = prefs.inAppEnabled !== false;
+        document.getElementById('pref-email').checked = prefs.emailEnabled !== false;
+
+        const children = data.linkedChildren || [];
+        const listEl = document.getElementById('settings-linked-children-list');
+        if (children.length === 0) {
+          listEl.innerHTML = `<div class="empty-box"><p>No children connected yet.</p></div>`;
+        } else {
+          listEl.innerHTML = children.map(c => `
+            <div class="list-item">
+              <div class="item-main">
+                <div class="item-title">${esc(c.displayName)} ${c.isActive ? '<span class="pill pill-teal" style="margin-left:6px;">Active View</span>' : ''}</div>
+                <div class="item-meta">${esc(c.grade)} • @${esc(c.username)} • ${esc(c.accountType === 'independent' ? 'Independent Learner' : 'School Student')}</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                ${!c.isActive ? `<button type="button" class="btn btn-outline btn-sm" onclick="selectChildFromSettings('${esc(c.username)}')">View Progress</button>` : ''}
+                <button type="button" class="btn btn-danger-outline btn-sm" onclick="unlinkSpecificChild('${esc(c.username)}', '${esc(c.displayName)}')">Disconnect</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      window.selectChildFromSettings = async function (username) {
+        state.activeChildUsername = username;
+        localStorage.setItem('myro_parent_active_child', username);
+        await loadParentDashboard(username);
+        switchParentTab('overview');
+      };
+
+      window.unlinkSpecificChild = async function (learnerUsername, displayName) {
+        if (!confirm(`Disconnect ${displayName} from your parent account? Access to their learning progress will be removed immediately.`)) {
+          return;
+        }
+        try {
+          await apiFetch('/api/parent/link/revoke', {
+            method: 'POST',
+            body: JSON.stringify({ learnerUsername })
+          });
+          if (state.activeChildUsername === learnerUsername) {
+            state.activeChildUsername = '';
+            localStorage.removeItem('myro_parent_active_child');
+          }
+          showToast(`Disconnected ${displayName}.`, 'success');
+          await loadParentDashboard('');
+        } catch (err) {
+          showToast(err.message || 'Unable to disconnect child.', 'error');
+        }
+      };
+
+      document.getElementById('parent-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/parent/settings', {
+            method: 'POST',
+            body: JSON.stringify({
+              displayName: document.getElementById('settings-display-name').value.trim(),
+              phone: document.getElementById('settings-phone').value.trim()
+            })
+          });
+          showToast('Parent profile updated.', 'success');
+          await loadParentDashboard(state.activeChildUsername);
+        } catch (err) {
+          showToast(err.message || 'Could not update profile.', 'error');
+        }
+      });
+
+      document.getElementById('parent-notif-prefs-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await apiFetch('/api/notifications/preferences', {
+            method: 'POST',
+            body: JSON.stringify({
+              assignmentsEnabled: document.getElementById('pref-assignments').checked,
+              quizzesEnabled: document.getElementById('pref-quizzes').checked,
+              classroomEnabled: document.getElementById('pref-classroom').checked,
+              milestonesEnabled: document.getElementById('pref-milestones').checked,
+              progressSummariesEnabled: document.getElementById('pref-summaries').checked,
+              inAppEnabled: document.getElementById('pref-inapp').checked,
+              emailEnabled: document.getElementById('pref-email').checked
+            })
+          });
+          showToast('Notification preferences saved to database.', 'success');
+        } catch (err) {
+          showToast(err.message || 'Could not save preferences.', 'error');
+        }
+      });
+
+      document.getElementById('parent-password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const currentPassword = document.getElementById('pwd-current').value;
+        const newPassword = document.getElementById('pwd-new').value;
+        try {
+          await apiFetch('/api/parent/password', {
+            method: 'POST',
+            body: JSON.stringify({ currentPassword, newPassword })
+          });
+          document.getElementById('pwd-current').value = '';
+          document.getElementById('pwd-new').value = '';
+          showToast('Password updated. Please sign in again with your new password.', 'success');
+          setTimeout(logoutParent, 1400);
+        } catch (err) {
+          showToast(err.message || 'Could not update password.', 'error');
+        }
+      });
+
+      // Boot
+      const initialHash = String(window.location.hash || '').replace(/^#/, '');
+      if (initialHash) switchParentTab(initialHash);
+      loadParentDashboard(state.activeChildUsername);
+    })();
+  </script>
+  <script src="/assets/js/academic-management-ui.js"></script>
+  <script src="/myro_privacy_safeguarding_ui.js"></script>
+</body>
+</html>

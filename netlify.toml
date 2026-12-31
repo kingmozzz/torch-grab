@@ -1,0 +1,343 @@
+# ==============================================================================
+# TORCH GRAB — PRODUCTION NETLIFY DEPLOYMENT CONFIGURATION
+# Updated: 2026-12-10
+#
+# SECURITY ARCHITECTURE:
+# - publish = "public" ensures ONLY public browser assets (HTML, images, allowlisted
+#   client scripts) are served on the CDN. ZERO backend modules (server.js, security
+#   services, DB modules, .env, backups) exist inside `public/`.
+# - NODE_VERSION = "24" matches local Node.js 24 LTS (native `node:sqlite` support).
+# - AUTH_TEST_MODE = "false" and MYRO_TESTING_MODE = "false" enforced by default.
+#
+# BACKEND PERSISTENCE NOTE:
+# - For durable full-scale production (SQLite WAL / PostgreSQL + background schedulers),
+#   deploy server.js on a dedicated Node 24 host (Render, Railway, Fly.io, or VPS) and
+#   switch the /api/* redirect below to:
+#     to = "https://your-node-backend.example/api/:splat"
+# - For Netlify serverless previews, enable Netlify Blobs and set
+#   REQUIRE_PERSISTENT_STORAGE=true + MYRO_SESSION_SECRET in Netlify site env vars.
+# ==============================================================================
+
+[build]
+  command = "node scripts/build_netlify_release.js --in-place"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NODE_ENV = "production"
+  AUTH_TEST_MODE = "false"
+  EMAIL_SANDBOX_MODE = "false"
+  MYRO_TESTING_MODE = "false"
+  DEVELOPMENT_EMAIL_VERIFICATION_BYPASS = "false"
+  # Private Testing Preview Mode (STRICTLY restricted by testing_mode.js to non-public
+  # *.netlify.app / *.netlify.live hosts; HARD-REFUSED on myro.education or whenever
+  # MYRO_PUBLIC_PRODUCTION = "true"). When launching public production on myro.education,
+  # set MYRO_PUBLIC_PRODUCTION = "true", MYRO_PRIVATE_TESTING_MODE = "false", and configure
+  # EMAIL_SERVICE_USER / EMAIL_SERVICE_PASSWORD in the Netlify Environment Variables dashboard.
+  MYRO_PRIVATE_TESTING_MODE = "false"
+
+[functions]
+  node_bundler = "nft"
+  included_files = [
+    "*.js",
+    "super-admin.html",
+    "admin.html",
+    "teacher.html",
+    "app.html",
+    "independent.html",
+    "parent.html",
+    "owner.html",
+    "RELEASE_MANIFEST.json",
+    "assets/images/torch-grab-favicon.png",
+    "assets/images/torch-grab-symbol.png",
+    "netlify_runtime_config.json",
+    "!test_*.js",
+    "!capture_*.js",
+    "!build_*.js",
+    "!debug_*.js",
+    "!inspect_*.js",
+    "!update_*.js",
+    "!verify_*.js",
+    "!seed_*.js",
+    "!set_owner_password.js"
+  ]
+
+# Scheduled background maintenance (explicit Netlify Functions v1 cron declaration)
+[functions."scheduled-maintenance"]
+  schedule = "*/15 * * * *"
+
+# ------------------------------------------------------------------------------
+# 1. API & PRIVATE SERVER-AUTHENTICATED REWRITES
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/super-admin"
+  to = "/.netlify/functions/api/__page__/super-admin"
+  status = 200
+
+[[redirects]]
+  from = "/super-admin/*"
+  to = "/.netlify/functions/api/__page__/super-admin"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/.netlify/functions/api/__page__/admin"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/.netlify/functions/api/__page__/admin"
+  status = 200
+
+[[redirects]]
+  from = "/admin.html"
+  to = "/.netlify/functions/api/__page__/admin"
+  status = 200
+
+[[redirects]]
+  from = "/teacher"
+  to = "/.netlify/functions/api/__page__/teacher"
+  status = 200
+
+[[redirects]]
+  from = "/teacher/*"
+  to = "/.netlify/functions/api/__page__/teacher"
+  status = 200
+
+[[redirects]]
+  from = "/teacher.html"
+  to = "/.netlify/functions/api/__page__/teacher"
+  status = 200
+
+[[redirects]]
+  from = "/app"
+  to = "/.netlify/functions/api/__page__/app"
+  status = 200
+
+[[redirects]]
+  from = "/app/*"
+  to = "/.netlify/functions/api/__page__/app"
+  status = 200
+
+[[redirects]]
+  from = "/app.html"
+  to = "/.netlify/functions/api/__page__/app"
+  status = 200
+
+[[redirects]]
+  from = "/independent"
+  to = "/.netlify/functions/api/__page__/independent"
+  status = 200
+
+[[redirects]]
+  from = "/independent/*"
+  to = "/.netlify/functions/api/__page__/independent"
+  status = 200
+
+[[redirects]]
+  from = "/independent.html"
+  to = "/.netlify/functions/api/__page__/independent"
+  status = 200
+
+[[redirects]]
+  from = "/parent"
+  to = "/.netlify/functions/api/__page__/parent"
+  status = 200
+
+[[redirects]]
+  from = "/parent/*"
+  to = "/.netlify/functions/api/__page__/parent"
+  status = 200
+
+[[redirects]]
+  from = "/parent.html"
+  to = "/.netlify/functions/api/__page__/parent"
+  status = 200
+
+[[redirects]]
+  from = "/owner"
+  to = "/.netlify/functions/api/__page__/owner"
+  status = 200
+
+[[redirects]]
+  from = "/owner/*"
+  to = "/.netlify/functions/api/__page__/owner"
+  status = 200
+
+[[redirects]]
+  from = "/owner.html"
+  to = "/.netlify/functions/api/__page__/owner"
+  status = 200
+
+[[redirects]]
+  from = "/accept-invite"
+  to = "/.netlify/functions/api/__page__/accept-invite"
+  status = 200
+
+[[redirects]]
+  from = "/forgot-password"
+  to = "/.netlify/functions/api/__page__/forgot-password"
+  status = 200
+
+[[redirects]]
+  from = "/reset-password"
+  to = "/.netlify/functions/api/__page__/reset-password"
+  status = 200
+
+# ------------------------------------------------------------------------------
+# 2. LEGAL & POLICY CLEAN URLS (Pre-rendered identically from legal_documents.js)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms-and-conditions"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/subscription-terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/cookie-policy"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/acceptable-use"
+  to = "/terms.html"
+  status = 200
+
+# ------------------------------------------------------------------------------
+# 3. PUBLIC AUTH & REGISTRATION CLEAN URLS
+# (Authenticated portals /app, /teacher, /admin, /independent, /parent, /owner
+#  are routed through /.netlify/functions/api/__page__/* above for exact RBAC parity)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/login-select"
+  to = "/login-select.html"
+  status = 200
+
+[[redirects]]
+  from = "/independent-login"
+  to = "/independent-login.html"
+  status = 200
+
+[[redirects]]
+  from = "/teacher-register"
+  to = "/teacher-register.html"
+  status = 200
+
+[[redirects]]
+  from = "/headteacher-register"
+  to = "/headteacher-register.html"
+  status = 200
+
+# ------------------------------------------------------------------------------
+# 4. PUBLIC WEBSITE CLIENT-SIDE ROUTING FALLBACK
+# Matches public marketing routes (/trial, /pricing, /login, /why-myro, etc.)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ------------------------------------------------------------------------------
+# 5. HARDENED HTTP SECURITY HEADERS
+# ------------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+[[headers]]
+  for = "/super-admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store, private"
+
+[[headers]]
+  for = "/app*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/teacher*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/independent*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/parent*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/owner*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

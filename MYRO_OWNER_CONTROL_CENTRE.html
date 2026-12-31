@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Torch Grab — Owner Control Centre Launcher & Gateway</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/assets/images/torch-grab-favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #07172B; color: #F8F9F7; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glow-teal { box-shadow: 0 0 25px rgba(18, 143, 136, 0.35); }
+    .glow-card { box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); }
+    .border-subtle { border: 1px solid rgba(255, 255, 255, 0.08); }
+    .border-teal-glow { border: 1px solid rgba(18, 143, 136, 0.4); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8">
+
+  <!-- TOP HEADER -->
+  <header class="max-w-5xl mx-auto w-full flex items-center justify-between pb-6 border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-1 shadow-lg">
+        <img src="/assets/images/torch-grab-symbol.png" alt="Torch Grab" class="h-8 w-auto object-contain">
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          Torch Grab <span class="text-xs uppercase px-2 py-0.5 rounded-full bg-[#128F88]/20 text-[#128F88] font-bold border border-[#128F88]/30">Owner Control Centre</span>
+        </h1>
+        <p class="text-xs text-slate-400">Institutional Educational Management Gateway (Kenya CBC & African Architecture)</p>
+      </div>
+    </div>
+    <div id="serverBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-300">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+      <span>Detecting Server...</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTROL CENTRE LAUNCHER -->
+  <main class="max-w-5xl mx-auto w-full py-8 flex-1 flex flex-col gap-8 justify-center">
+
+    <!-- HERO ACTION CARD -->
+    <div class="bg-gradient-to-br from-[#10243A] to-[#0A1A2F] rounded-2xl p-6 md:p-10 border-teal-glow glow-teal relative overflow-hidden">
+      <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#128F88]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10">
+          <div>
+            <span class="text-xs font-mono font-semibold text-[#128F88] tracking-widest uppercase">Primary Administrative Portal</span>
+            <h2 class="text-3xl font-extrabold text-white mt-1">Live Owner Control Centre</h2>
+            <p class="text-sm text-slate-300 mt-2 max-w-xl">
+              Connected directly to Torch Grab's authoritative server kernel, live database store (<code class="mono text-xs bg-slate-900/80 px-2 py-0.5 rounded text-emerald-400">data/db.json</code>), automated audit ledgers, and AES-256-GCM encrypted snapshot engine.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="http://localhost:3030/owner" id="launchOwnerBtn" class="px-6 py-3.5 rounded-xl bg-[#128F88] hover:bg-[#0E736D] text-white font-bold text-center flex items-center justify-center gap-2 shadow-lg shadow-teal-500/30 transition transform hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Launch Owner Control Centre</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- QUICK LOGIN HELPER -->
+        <div class="pt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-black/25 rounded-xl p-4 border border-white/5">
+            <div class="text-xs text-slate-400 uppercase font-mono">Authoritative Route</div>
+            <div class="text-sm font-bold text-white mt-1 mono text-emerald-400">http://localhost:3030/owner</div>
+            <div class="text-xs text-slate-400 mt-1">Direct URL to the master operational suite</div>
+          </div>
+          <div class="bg-black/25 rounded-xl p-4 border border-white/5">
+            <div class="text-xs text-slate-400 uppercase font-mono">Owner Account</div>
+            <div class="text-sm font-bold text-white mt-1 mono">Username: <span class="text-amber-400">kingmo</span></div>
+            <div class="text-xs text-slate-400 mt-1">Role: <span class="text-emerald-400 font-semibold">platform_owner</span> (Permanent)</div>
+          </div>
+          <div class="bg-black/25 rounded-xl p-4 border border-white/5">
+            <div class="text-xs text-slate-400 uppercase font-mono">Backend Service</div>
+            <div class="text-sm font-bold text-white mt-1 mono">Node.js Native Kernel</div>
+            <div class="text-xs text-slate-400 mt-1">Zero-dependency, port <span class="text-emerald-400 font-semibold">3030</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE DATABASE VERIFICATION & DIAGNOSTICS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- REAL-TIME TELEMETRY -->
+      <div class="bg-[#10243A]/80 rounded-2xl p-6 border-subtle glow-card">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#128F88]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Authoritative Database Telemetry
+          </h3>
+          <button onclick="checkHealth()" class="text-xs text-[#128F88] hover:underline mono">Refresh Now</button>
+        </div>
+        <div class="mt-4 space-y-3">
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Database Engine Status:</span>
+            <span id="statDbStatus" class="font-bold text-slate-300 mono">Connecting...</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Primary Store:</span>
+            <span class="font-bold text-emerald-400 mono text-xs">autommyro-desktop/data/db.json</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Teacher Store:</span>
+            <span class="font-bold text-emerald-400 mono text-xs">autommyro-desktop/data/teacher_db.json</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Registered Accounts Count:</span>
+            <span id="statUsersCount" class="font-bold text-white mono">—</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Student & Learner Profiles:</span>
+            <span id="statProfilesCount" class="font-bold text-white mono">—</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Security Audit Logs:</span>
+            <span id="statAuditCount" class="font-bold text-white mono">—</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-white/5 text-sm">
+            <span class="text-slate-400">Encrypted Backups Directory:</span>
+            <span class="font-bold text-slate-300 mono text-xs">Myro-Owner-Records/Backups</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM OPERATIONS & HOW-TO-START GUIDE -->
+      <div class="bg-[#10243A]/80 rounded-2xl p-6 border-subtle glow-card">
+        <h3 class="text-base font-bold text-white flex items-center gap-2 pb-4 border-b border-white/10">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          Startup & Access Documentation
+        </h3>
+        <div class="mt-4 space-y-4 text-sm text-slate-300">
+          <div>
+            <div class="font-semibold text-white text-xs uppercase tracking-wider font-mono text-[#128F88]">1. How to start the backend</div>
+            <p class="text-xs text-slate-400 mt-1">Double-click the startup batch script in the project directory:</p>
+            <div class="bg-black/40 px-3 py-2 rounded-lg mono text-xs text-amber-300 border border-white/10 mt-1 flex items-center justify-between">
+              <span>START_MYRO.bat</span>
+              <span class="text-[10px] text-slate-400">or: node server.js</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-semibold text-white text-xs uppercase tracking-wider font-mono text-[#128F88]">2. Authoritative Browser URL</div>
+            <div class="bg-black/40 px-3 py-2 rounded-lg mono text-xs text-emerald-300 border border-white/10 mt-1">
+              http://localhost:3030/owner
+            </div>
+          </div>
+
+          <div>
+            <div class="font-semibold text-white text-xs uppercase tracking-wider font-mono text-[#128F88]">3. Owner Authentication</div>
+            <div class="bg-black/40 px-3 py-2 rounded-lg mono text-xs text-slate-200 border border-white/10 mt-1">
+              <div>Username: <span class="text-amber-400 font-bold">kingmo</span></div>
+              <div class="mt-0.5 text-slate-400">Password: Configured platform owner password</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-semibold text-white text-xs uppercase tracking-wider font-mono text-[#128F88]">4. Sub-Portals Fast Access</div>
+            <div class="flex flex-wrap gap-2 mt-1">
+              <a href="http://localhost:3030/app" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 mono border border-slate-700">/app (Student)</a>
+              <a href="http://localhost:3030/independent" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 mono border border-slate-700">/independent</a>
+              <a href="http://localhost:3030/teacher" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 mono border border-slate-700">/teacher</a>
+              <a href="http://localhost:3030/admin" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 mono border border-slate-700">/admin (Headteacher)</a>
+              <a href="http://localhost:3030/parent" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 mono border border-slate-700">/parent</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-5xl mx-auto w-full pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+    <div>Torch Grab &copy; 2026. Kenyan Competency-Based Education (KICD CBC).</div>
+    <div class="mono text-slate-400">Platform Build: 2.5.0-launch | Protected Owner Zone</div>
+  </footer>
+
+  <script>
+    async function checkHealth() {
+      const badge = document.getElementById('serverBadge');
+      const statDb = document.getElementById('statDbStatus');
+      const statUsers = document.getElementById('statUsersCount');
+      const statProfiles = document.getElementById('statProfilesCount');
+      const statAudit = document.getElementById('statAuditCount');
+
+      badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span><span>Checking...</span>';
+
+      try {
+        const res = await fetch('http://localhost:3030/api/health', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-emerald-300 font-bold">ONLINE (Port 3030)</span>';
+        statDb.innerHTML = '<span class="text-emerald-400">HEALTHY & AUTHENTIC</span>';
+        statUsers.textContent = data.database?.usersCount ?? '—';
+        statProfiles.textContent = data.database?.profilesCount ?? '—';
+        statAudit.textContent = data.database?.auditLogsCount ?? '—';
+      } catch (e) {
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span class="text-rose-300 font-bold">OFFLINE / NOT DETECTED</span>';
+        statDb.innerHTML = '<span class="text-rose-400">Server offline — Run START_MYRO.bat</span>';
+        statUsers.textContent = 'Offline';
+        statProfiles.textContent = 'Offline';
+        statAudit.textContent = 'Offline';
+      }
+    }
+
+    // Auto-check on page load
+    document.addEventListener('DOMContentLoaded', checkHealth);
+    // Auto-poll every 10 seconds
+    setInterval(checkHealth, 10000);
+  </script>
+</body>
+</html>

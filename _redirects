@@ -1,0 +1,46 @@
+# Torch Grab — Netlify Edge Rewrites & Redirects
+# 1. API proxy rule (or replace destination with external Node 24 backend URL)
+/api/*  /.netlify/functions/api/:splat  200
+
+# 1b. Private & Auth Server-Rendered Pages (ALL routed via backend function — NEVER static public CDN)
+/super-admin  /.netlify/functions/api/__page__/super-admin  200
+/super-admin/*  /.netlify/functions/api/__page__/super-admin  200
+/admin  /.netlify/functions/api/__page__/admin  200
+/admin/*  /.netlify/functions/api/__page__/admin  200
+/admin.html  /.netlify/functions/api/__page__/admin  200
+/teacher  /.netlify/functions/api/__page__/teacher  200
+/teacher/*  /.netlify/functions/api/__page__/teacher  200
+/teacher.html  /.netlify/functions/api/__page__/teacher  200
+/app  /.netlify/functions/api/__page__/app  200
+/app/*  /.netlify/functions/api/__page__/app  200
+/app.html  /.netlify/functions/api/__page__/app  200
+/independent  /.netlify/functions/api/__page__/independent  200
+/independent/*  /.netlify/functions/api/__page__/independent  200
+/independent.html  /.netlify/functions/api/__page__/independent  200
+/parent  /.netlify/functions/api/__page__/parent  200
+/parent/*  /.netlify/functions/api/__page__/parent  200
+/parent.html  /.netlify/functions/api/__page__/parent  200
+/owner  /.netlify/functions/api/__page__/owner  200
+/owner/*  /.netlify/functions/api/__page__/owner  200
+/owner.html  /.netlify/functions/api/__page__/owner  200
+/accept-invite  /.netlify/functions/api/__page__/accept-invite  200
+/forgot-password  /.netlify/functions/api/__page__/forgot-password  200
+/reset-password  /.netlify/functions/api/__page__/reset-password  200
+
+# 2. Legal & policy clean URLs
+/privacy  /privacy.html  200
+/privacy-policy  /privacy.html  200
+/terms  /terms.html  200
+/terms-and-conditions  /terms.html  200
+/subscription-terms  /terms.html  200
+/cookie-policy  /terms.html  200
+/acceptable-use  /terms.html  200
+
+# 3. Public Auth & Registration Clean URLs
+/login-select  /login-select.html  200
+/independent-login  /independent-login.html  200
+/teacher-register  /teacher-register.html  200
+/headteacher-register  /headteacher-register.html  200
+
+# 4. Client-side SPA routing fallback
+/*  /index.html  200

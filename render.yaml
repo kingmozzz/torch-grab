@@ -1,0 +1,50 @@
+# Torch Grab — Persistent Node.js 24 Production Deployment Blueprint (Render.com)
+# RECOMMENDED for full 1:1 localhost parity:
+#  - Runs the exact `node server.js` backend 24/7 (zero serverless cold starts)
+#  - Persistent SSD disk mounted at /var/data for SQLite WAL + private receipts
+#  - Continuous background scheduler (trial expiry, 24h reminders, email outbox retries)
+#  - Full Gmail SMTP STARTTLS (:587) & SMTPS (:465) without 10s Lambda timeout limits
+services:
+  - type: web
+    name: torch-grab-platform
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install --omit=dev && npm run build
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    disk:
+      name: torch-grab-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: MYRO_DATA_DIR
+        value: /var/data
+      - key: MYRO_TESTING_MODE
+        value: "false"
+      - key: DEVELOPMENT_EMAIL_VERIFICATION_BYPASS
+        value: "false"
+      - key: EMAIL_SANDBOX_MODE
+        value: "false"
+      - key: EMAIL_SERVICE_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_SERVICE_PORT
+        value: "587"
+      - key: EMAIL_FROM_NAME
+        value: Torch Grab
+      - key: EMAIL_FROM_ADDRESS
+        value: torchgrabservice@gmail.com
+      - key: EMAIL_SERVICE_USER
+        value: torchgrabservice@gmail.com
+      - key: EMAIL_SERVICE_PASSWORD
+        sync: false
+      - key: MYRO_SESSION_SECRET
+        generateValue: true
+      - key: TG_DATA_ENCRYPTION_KEY
+        sync: false
+      - key: BASE_URL
+        sync: false

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background: #10243A; padding: 40px; font-family: sans-serif; color: white; }
+  .row { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; }
+  .label { width: 340px; font-size: 13px; font-family: monospace; }
+  .box { padding: 10px 20px; border-radius: 8px; display: inline-flex; align-items: center; }
+</style>
+</head>
+<body>
+  <h2>Testing Myro Logo on Dark Sidebar (#10243A)</h2>
+
+  <div class='row'>
+    <div class='label'>1. Original (Direct on #10243A)</div>
+    <div class='box' style='background: #10243A;'>
+      <img src='assets/images/myro-logo.png' style='height: 36px;'>
+    </div>
+  </div>
+
+  <div class='row'>
+    <div class='label'>2. invert(1) hue-rotate(180deg)</div>
+    <div class='box' style='background: #10243A;'>
+      <img src='assets/images/myro-logo.png' style='height: 36px; filter: invert(1) hue-rotate(180deg);'>
+    </div>
+  </div>
+
+  <div class='row'>
+    <div class='label'>3. invert(1) hue-rotate(185deg) contrast(1.1)</div>
+    <div class='box' style='background: #10243A;'>
+      <img src='assets/images/myro-logo.png' style='height: 36px; filter: invert(1) hue-rotate(185deg) contrast(1.1) brightness(1.1);'>
+    </div>
+  </div>
+
+  <div class='row'>
+    <div class='label'>4. brightness(0) invert(1) [monochrome]</div>
+    <div class='box' style='background: #10243A;'>
+      <img src='assets/images/myro-logo.png' style='height: 36px; filter: brightness(0) invert(1);'>
+    </div>
+  </div>
+
+  <div class='row'>
+    <div class='label'>5. Reference: myro-logo-white.png</div>
+    <div class='box' style='background: #10243A;'>
+      <img src='assets/images/myro-logo-white.png' style='height: 36px;'>
+    </div>
+  </div>
+
+  <div class='row'>
+    <div class='label'>6. Student Portal Reference (on #ffffff)</div>
+    <div class='box' style='background: #ffffff;'>
+      <img src='assets/images/myro-logo.png' style='height: 36px;'>
+    </div>
+  </div>
+</body>
+</html>

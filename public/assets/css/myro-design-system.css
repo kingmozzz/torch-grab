@@ -1,0 +1,352 @@
+/* =============================================================================
+   TORCH GRAB — UNIFIED DESIGN SYSTEM, BRAND LOCKUP & AGE-BAND TOKENS
+   Consistent professional navy (#10243A), teal (#128F88), restrained gold (#E5A93B),
+   and neutral editorial surfaces across Public Site and all Portals.
+   ============================================================================= */
+
+:root {
+  --tg-navy: #10243A;
+  --tg-navy-deep: #0B1929;
+  --tg-teal: #128F88;
+  --tg-teal-dark: #0D756F;
+  --tg-teal-soft: #F0FDFA;
+  --tg-gold: #E5A93B;
+  --tg-canvas: #F8F9F7;
+  --tg-surface: #FFFFFF;
+  --tg-border: #E2E8F0;
+  --tg-text: #0F172A;
+  --tg-muted: #475569;
+  --myro-navy: #10243A;
+  --myro-navy-deep: #0B1929;
+  --myro-teal: #128F88;
+  --myro-teal-dark: #0D756F;
+  --myro-teal-soft: #F0FDFA;
+  --myro-canvas: #F8F9F7;
+  --myro-surface: #FFFFFF;
+  --myro-border: #E2E8F0;
+  --myro-text: #0F172A;
+  --myro-muted: #475569;
+  --myro-radius-card: 16px;
+  --myro-radius-btn: 12px;
+  --myro-focus-ring: 0 0 0 3px rgba(18, 143, 136, 0.35);
+}
+
+/* Official Torch Grab Reusable Brand Lockup (Symbol + "Torch Grab" Wordmark) */
+.tg-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.tg-brand-symbol {
+  display: block;
+  width: auto;
+  height: 2.25rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.tg-brand-symbol--sm { height: 1.85rem; }
+.tg-brand-symbol--lg { height: 2.65rem; }
+.tg-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 0.65rem;
+  padding: 0.25rem 0.3rem;
+  box-shadow: 0 2px 8px rgba(7, 23, 43, 0.28);
+  flex-shrink: 0;
+}
+.tg-brand-badge .tg-brand-symbol {
+  height: 1.8rem;
+}
+.tg-brand-wordmark {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #10243A;
+  white-space: nowrap;
+  line-height: 1.05;
+}
+.tg-brand-wordmark--sm { font-size: 1.05rem; }
+.tg-brand-wordmark--lg { font-size: 1.45rem; }
+.tg-brand-wordmark--light { color: #FFFFFF; }
+@media (max-width: 420px) {
+  .tg-brand-symbol { height: 1.95rem; }
+  .tg-brand-wordmark { font-size: 1.08rem; }
+}
+
+/* Developmental Stage Subtle Tokens (Preserves Myro Identity while Adapting Experience) */
+[data-myro-age-band="grades_1_3"] {
+  --myro-radius-card: 22px;
+  --myro-radius-btn: 16px;
+}
+[data-myro-age-band="grades_4_6"] {
+  --myro-radius-card: 18px;
+  --myro-radius-btn: 14px;
+}
+[data-myro-age-band="grades_7_9"] {
+  --myro-radius-card: 16px;
+  --myro-radius-btn: 12px;
+}
+[data-myro-age-band="grades_10_12"] {
+  --myro-radius-card: 14px;
+  --myro-radius-btn: 10px;
+}
+
+/* Global Defensive Overflow & Grid Protection */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.grid > * {
+  min-width: 0;
+}
+
+/* Accessible Focus Indicators */
+:focus-visible {
+  outline: 2px solid var(--myro-teal);
+  outline-offset: 2px;
+}
+
+/* Live Connection & Low-Internet Status Banner */
+#myro-connectivity-banner {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99990;
+  max-width: min(560px, calc(100vw - 24px));
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 12px 32px rgba(16, 36, 58, 0.24);
+  border: 1px solid transparent;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+#myro-connectivity-banner.myro-net-offline {
+  background: #FEF3C7;
+  color: #78350F;
+  border-color: #F59E0B;
+}
+#myro-connectivity-banner.myro-net-online {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #10B981;
+}
+#myro-connectivity-banner.myro-net-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+}
+
+/* Age Experience & Intelligent Learning Panel Primitives */
+.myro-intel-card {
+  background: var(--myro-surface);
+  border: 1px solid var(--myro-border);
+  border-radius: var(--myro-radius-card);
+  box-shadow: 0 1px 3px rgba(16, 36, 58, 0.05);
+}
+.dark .myro-intel-card {
+  background: #0F172A;
+  border-color: #1E293B;
+}
+
+.myro-age-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.myro-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+.dark .myro-progress-track {
+  background: #1E293B;
+}
+.myro-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 400ms ease;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================================
+   UNIFIED PHONE & IPAD RESPONSIVE ERGONOMICS (Zero Desktop Regression)
+   ============================================================================= */
+.myro-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.myro-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.myro-scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.myro-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Prevent wide mathematical formulas (KaTeX) or long tokens from breaking phone screens */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.katex {
+  max-width: 100%;
+}
+
+/* Touch-first ergonomics on Phones & Tablets (prevents iOS 16px focus zoom & small hit targets) */
+@media (max-width: 1024px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+
+/* =============================================================================
+   PHASE 11 — EXECUTIVE UI/UX POLISH & INTERACTIVE RELIABILITY STANDARDS
+   ============================================================================= */
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.62;
+}
+
+table thead th {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--tg-teal) !important;
+  box-shadow: 0 0 0 3px rgba(18, 143, 136, 0.14);
+  outline: none;
+}
+
+/* Prevent accidental horizontal scroll on dense admin/teacher tables on mobile */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* =============================================================================
+   PHASE 7 & 8 — PREMIUM COMMERCIAL EDTECH MOTION & INTERACTION SYSTEM
+   Purposeful, GPU-friendly, accessible (honours prefers-reduced-motion).
+   ============================================================================= */
+@keyframes tgFadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tgModalPop {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes tgConfirmPop {
+  0% { opacity: 0; transform: scale(0.96); }
+  65% { opacity: 1; transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.tg-fade-in {
+  animation: tgFadeSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tg-confirm-pop {
+  animation: tgConfirmPop 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tg-status-pill {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 180ms ease;
+}
+
+.tg-copy-btn {
+  transition: background-color 180ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+.tg-copy-btn:active {
+  transform: scale(0.97);
+}
+.tg-copy-btn.tg-copied {
+  background-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.32);
+}
+
+/* Smooth modal entrance across all Torch Grab portals */
+[id^="modal-"]:not(.hidden) > div {
+  animation: tgModalPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle interactive elevation on clickable cards & primary action buttons */
+.btn-action {
+  transition: transform 150ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.btn-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(16, 36, 58, 0.16);
+}
+.btn-action:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Accessible Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .tg-fade-in,
+  .tg-confirm-pop,
+  [id^="modal-"]:not(.hidden) > div,
+  .admin-view,
+  .portal-view {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
